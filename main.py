@@ -1,7 +1,7 @@
 """Run this file to talk to the assistant."""
 from openai import OpenAI
 
-from single_agent import ask
+from single_agent import SPEND_LIMIT, ask, spent
 from tools import load_people
 
 people = load_people()
@@ -17,4 +17,5 @@ for step in log:
     print(step["tool"], step["args"])
 print("\n--- Answer ---")
 print(answer)
-print("\n", used)
+print(f"\nAI calls: {used['ai_calls']}. This question cost ${used['dollars']:.4f}. "
+      f"Total so far: ${spent():.4f} of ${SPEND_LIMIT:.2f}.")

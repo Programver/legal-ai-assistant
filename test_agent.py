@@ -2,11 +2,19 @@
 import json
 from types import SimpleNamespace as Obj
 
+import pytest
+
 import single_agent
 import tools
 from tools import NOT_AVAILABLE, Tools, load_people
 
 PEOPLE = load_people()
+
+
+@pytest.fixture(autouse=True)
+def pretend_money(tmp_path, monkeypatch):
+    """Tests keep their own spending file, so they never touch the real one."""
+    monkeypatch.setattr(single_agent, "SPENT_FILE", tmp_path / "spent")
 
 
 class PretendAI:
@@ -48,7 +56,16 @@ def test_nishas_ai_receives_the_document_and_calls_are_counted():
     ai = PretendAI(("list_client_documents", {}), ("read_client_document", {"document_id": "matter-a-petition"}))
     answer, log, used = single_agent.ask(ai, PEOPLE["nisha"], "How much is unpaid?")
     assert answer == "done" and "480,000" in ai.sent[-1]
-    assert used == {"ai_calls": 3, "input_tokens": 30, "output_tokens": 3}
+    assert (used["ai_calls"], used["input_tokens"], used["output_tokens"]) == (3, 30, 3)
+    assert used["dollars"] > 0 and single_agent.spent() == pytest.approx(used["dollars"])
+
+
+def test_the_ai_is_never_called_once_the_money_limit_is_reached():
+    single_agent.SPENT_FILE.write_text("0.50")
+    ai = PretendAI()
+    with pytest.raises(RuntimeError, match="spending limit"):
+        single_agent.ask(ai, PEOPLE["nisha"], "Hello")
+    assert ai.sent == []
 
 
 def test_the_ai_is_stopped_after_20_calls():
