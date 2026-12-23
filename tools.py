@@ -4,7 +4,8 @@ from functools import cache
 
 import numpy as np
 
-DATA = "VAIDH_Agentic_AI_Data_230/"
+from memory import DATA, LEVELS, strictest
+
 MAX_TOOL_CALLS = 40
 NOT_AVAILABLE = "This document is not available to you."  # same words if it is hidden or does not exist
 
@@ -20,15 +21,6 @@ def read_lines(path):
 def load_people():
     with open(DATA + "story/characters.json", encoding="utf-8") as f:
         return {p["actor_id"]: p for p in json.load(f)["characters"]}
-
-
-@cache
-def load_client_documents():
-    """Only the documents that exist at the start of the story. Later ones have not arrived yet."""
-    with open(DATA + "story/initial_workspace.json", encoding="utf-8") as f:
-        arrived = {(d["document_id"], d["version"]) for d in json.load(f)["documents"]}
-    return {d["document_id"]: d for d in read_lines("story/documents.jsonl")
-            if (d["document_id"], d["version"]) in arrived}
 
 
 @cache
@@ -60,16 +52,24 @@ def may_read(person, doc):
 # ---- the tools ----
 
 class Tools:
-    def __init__(self, person):
+    def __init__(self, person, memory):
         self.person = person
+        self.memory = memory
         self.log = []  # every tool call, in order
+        self.opened = {}  # what the AI has opened: document ID -> how to name it as a source
+        self.known_judgments = set()  # judgments behind facts in the notebook, opened on an earlier day
+        self.most_secret_seen = LEVELS[0]
 
     def run(self, name, args):
         """Run one tool, and write down what happened."""
         tools = {"list_client_documents": self.list_client_documents,
                  "read_client_document": self.read_client_document,
                  "search_judgments": self.search_judgments,
-                 "read_judgment": self.read_judgment}
+                 "read_judgment": self.read_judgment,
+                 "look_up_facts": self.look_up_facts,
+                 "read_private_notes": self.read_private_notes,
+                 "save_fact": self.save_fact,
+                 "forget_fact": self.forget_fact}
         if len(self.log) >= MAX_TOOL_CALLS:
             return "The tool limit is used up. Answer with what you have."
         try:
@@ -81,13 +81,16 @@ class Tools:
 
     def list_client_documents(self):
         return [{"document_id": d["document_id"], "version": d["version"]}
-                for d in load_client_documents().values() if may_read(self.person, d)]
+                for d in self.memory.documents().values() if may_read(self.person, d)]
 
-    def read_client_document(self, document_id):
-        doc = load_client_documents().get(document_id)
+    def read_client_document(self, document_id, version=None):
+        doc = self.memory.document(document_id, version)
         if doc is None or not may_read(self.person, doc):
             return NOT_AVAILABLE
-        return {"document_id": document_id, "version": doc["version"], "text": doc["text"]}
+        self.saw(doc)
+        self.opened[document_id] = f"{document_id}@{doc['version']}"
+        newest = self.memory.document(document_id)["version"]
+        return {"document_id": document_id, "version": doc["version"], "newest_version": newest, "text": doc["text"]}
 
     def search_judgments(self, query):
         """Find the 5 judgments whose text is closest in meaning to the question."""
@@ -108,25 +111,80 @@ class Tools:
         j = load_judgments().get(document_id)
         if j is None:
             return "There is no judgment with this ID."
+        self.opened[document_id] = document_id
         return {"document_id": document_id, "title": j["title"], "date": j["decision_date"], "start": start,
                 "total_length": len(j["text"]), "text": j["text"][start:start + 6000]}
+
+    # ---- the notebook ----
+
+    def saw(self, record):
+        """Remember the most secret thing shown to the AI. Whatever it writes later is at least that secret."""
+        self.most_secret_seen = strictest([self.most_secret_seen, record["visibility"]])
+
+    def readable_facts(self):
+        return [f for f in self.memory.facts() if may_read(self.person, f)]
+
+    def look_up_facts(self):
+        """Saved facts of this person's case, given to the AI with every question. Private notes are left out."""
+        return self.show([f for f in self.readable_facts() if f["visibility"] != "lawyer_private"])
+
+    def read_private_notes(self):
+        notes = self.show([f for f in self.readable_facts() if f["visibility"] == "lawyer_private"])
+        return notes or "No private notes are available to this person."
+
+    def show(self, shown):
+        for f in shown:
+            self.saw(f)
+            self.known_judgments |= {s for s in f["sources"] if "@" not in s}
+        return [{"name": f["name"], "fact": f["text"], "sources": f["sources"],
+                 "status": "OUTDATED: a newer version of its source has arrived" if f["outdated"] else "ok"}
+                for f in shown]
+
+    def save_fact(self, name, text, source):
+        """One fact has one source, so when a document changes, only the facts taken from it are affected."""
+        if "team_internal" not in self.person["allowed_visibility"]:
+            return "This person may read the notebook but not change it."
+        source = source.split("@")[0]  # "matter-a-petition@v1" is accepted too
+        if source not in self.opened:
+            return "Not saved. Open the source first, then name it by its document ID."
+        # Correcting a fact never makes it less secret than it was.
+        old = [f for f in self.readable_facts() if f["name"] == name]
+        level = strictest([self.most_secret_seen] + [f["visibility"] for f in old])
+        self.memory.save_fact(name, text, [self.opened[source]], self.person["matter"], level,
+                              self.person["actor_id"], replaces=old)
+        return f"Saved as {level}."
+
+    def forget_fact(self, name):
+        if "team_internal" not in self.person["allowed_visibility"]:
+            return "This person may read the notebook but not change it."
+        if name not in [f["name"] for f in self.readable_facts()]:
+            return "There is no fact with this name."
+        self.memory.forget_fact(name, self.person["matter"], self.person["allowed_visibility"])
+        return "Forgotten."
 
 
 # ---- how the tools are described to the AI ----
 
-def describe(name, description, **inputs):
-    return {"type": "function", "name": name, "description": description, "strict": True,
+def describe(tool, description, /, **inputs):
+    return {"type": "function", "name": tool, "description": description, "strict": True,
             "parameters": {"type": "object", "properties": inputs, "required": list(inputs),
                            "additionalProperties": False}}
 
 
 TOOL_LIST = [
     describe("list_client_documents", "List the client documents this person may read."),
-    describe("read_client_document", "Read one client document.", document_id={"type": "string"}),
+    describe("read_client_document", "Read one client document. version null gives the newest one.",
+             document_id={"type": "string"}, version={"type": ["string", "null"]}),
     describe("search_judgments", "Search 230 public court judgments by meaning. Returns the 5 closest passages. "
              "Each is only a small piece; start says where it sits in the judgment.",
              query={"type": "string"}),
     describe("read_judgment", "Read part of a court judgment (6,000 characters from start). To read around a search result, "
              "begin a little before its start.",
              document_id={"type": "string"}, start={"type": "integer"}),
+    describe("read_private_notes", "Read the private lawyer notes. Only when the question is about them."),
+    describe("save_fact", "Write one short fact in the notebook. Using the name of an existing fact corrects it. "
+             "source is the ID of the one document it comes from, which you opened just now.",
+             name={"type": "string"}, text={"type": "string"}, source={"type": "string"}),
+    describe("forget_fact", "Remove a fact from the notebook for good. Only when the person asks for it.",
+             name={"type": "string"}),
 ]
