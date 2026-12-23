@@ -1,0 +1,113 @@
+"""The notebook: one SQLite file that keeps client documents and saved facts after the program closes.
+
+Look inside or change it from the terminal:
+    python memory.py show
+    python memory.py arrive matter-a-response v2     (a new document reaches the office)
+    python memory.py reset                           (start the story again)
+"""
+import json
+import sqlite3
+import sys
+from pathlib import Path
+
+DATA = "VAIDH_Agentic_AI_Data_230/"
+LEVELS = ["matter_shared", "team_internal", "lawyer_private"]  # least to most secret
+
+TABLES = """
+CREATE TABLE IF NOT EXISTS documents(
+    arrival INTEGER PRIMARY KEY, document_id TEXT, version TEXT, matter TEXT, visibility TEXT, text TEXT,
+    UNIQUE(document_id, version));
+CREATE TABLE IF NOT EXISTS facts(
+    number INTEGER PRIMARY KEY, name TEXT, text TEXT, sources TEXT, matter TEXT, visibility TEXT,
+    saved_by TEXT, status TEXT);  -- status is "current" or "replaced"
+"""
+
+
+def strictest(levels):
+    """The most secret of several levels."""
+    return max(levels, key=LEVELS.index)
+
+
+class Memory:
+    def __init__(self, path="case.db"):
+        self.db = sqlite3.connect(path)
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript(TABLES)
+        if not self.documents():
+            self.fill_with_start_of_story()
+
+    def fill_with_start_of_story(self):
+        with open(DATA + "story/initial_workspace.json", encoding="utf-8") as f:
+            start = json.load(f)
+        for d in start["documents"]:
+            self.arrive(d["document_id"], d["version"])
+        notes = [(n["memory_id"], n) for n in start["memory_records"]]
+        notes += [(n["artifact_id"], n) for n in start["artifact_records"]]
+        for name, n in notes:
+            self.save_fact(name, n["text"], [], n["matter"], n["visibility"], "office")
+
+    # ---- documents: every version is kept ----
+
+    def arrive(self, document_id, version):
+        """A document reaches the office. The same one arriving twice changes nothing."""
+        with open(DATA + "story/documents.jsonl", encoding="utf-8") as f:
+            found = [d for d in map(json.loads, f) if (d["document_id"], d["version"]) == (document_id, version)]
+        if not found:
+            raise ValueError(f"There is no {document_id} {version} in the story.")
+        d = found[0]
+        with self.db:
+            self.db.execute("INSERT OR IGNORE INTO documents(document_id, version, matter, visibility, text) "
+                            "VALUES(?,?,?,?,?)", (document_id, version, d["matter"], d["visibility"], d["text"]))
+
+    def documents(self):
+        """The newest version of each document."""
+        rows = self.db.execute("SELECT * FROM documents ORDER BY arrival").fetchall()
+        return {r["document_id"]: dict(r) for r in rows}  # a later arrival replaces an earlier one here
+
+    def document(self, document_id, version=None):
+        if version is None:
+            return self.documents().get(document_id)
+        row = self.db.execute("SELECT * FROM documents WHERE document_id=? AND version=?",
+                              (document_id, version)).fetchone()
+        return dict(row) if row else None
+
+    # ---- facts ----
+
+    def save_fact(self, name, text, sources, matter, visibility, saved_by, replaces=()):
+        """Save a fact. The facts it corrects are kept, but marked as replaced."""
+        with self.db:  # both changes happen together, or neither does
+            for old in replaces:
+                self.db.execute("UPDATE facts SET status='replaced' WHERE number=?", (old["number"],))
+            self.db.execute("INSERT INTO facts(name, text, sources, matter, visibility, saved_by, status) "
+                            "VALUES(?,?,?,?,?,?,'current')",
+                            (name, text, json.dumps(sources), matter, visibility, saved_by))
+
+    def forget_fact(self, name, matter, levels):
+        """Remove a fact for good, with all its earlier versions, if they have one of these secrecy levels."""
+        with self.db:
+            for level in levels:
+                self.db.execute("DELETE FROM facts WHERE name=? AND matter=? AND visibility=?", (name, matter, level))
+
+    def facts(self, status="current"):
+        newest = {f"{d['document_id']}@{d['version']}" for d in self.documents().values()}
+        rows = [dict(r) for r in self.db.execute("SELECT * FROM facts WHERE status=? ORDER BY number", (status,))]
+        for r in rows:
+            r["sources"] = json.loads(r["sources"])
+            # Outdated: it came from a document version that is no longer the newest one.
+            r["outdated"] = any("@" in s and s not in newest for s in r["sources"])
+        return rows
+
+
+if __name__ == "__main__":
+    command = sys.argv[1] if len(sys.argv) > 1 else "show"
+    if command == "reset":
+        Path("case.db").unlink(missing_ok=True)
+    memory = Memory()
+    if command == "arrive":
+        memory.arrive(sys.argv[2], sys.argv[3])
+    print("DOCUMENTS (newest versions)")
+    for d in memory.documents().values():
+        print(f"  {d['document_id']} {d['version']}  [{d['visibility']}]")
+    print("FACTS")
+    for f in memory.facts():
+        print(f"  {'OUTDATED ' if f['outdated'] else ''}{f['name']}: {f['text']}  {f['sources']}  [{f['visibility']}]")

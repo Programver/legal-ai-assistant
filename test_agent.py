@@ -6,6 +6,7 @@ import pytest
 
 import single_agent
 import tools
+from memory import Memory
 from tools import NOT_AVAILABLE, Tools, load_people
 
 PEOPLE = load_people()
@@ -16,6 +17,12 @@ def separate_files(tmp_path, monkeypatch):
     """Tests keep their own spending file and logs, so they never touch the real ones."""
     monkeypatch.setattr(single_agent, "LOG_FOLDER", tmp_path / "logs")
     monkeypatch.setattr(single_agent, "SPENT_FILE", tmp_path / "spent")
+
+
+@pytest.fixture
+def memory(tmp_path):
+    """A fresh notebook for each test."""
+    return Memory(tmp_path / "case.db")
 
 
 class PretendAI:
@@ -35,8 +42,8 @@ class PretendAI:
         return Obj(output=[Obj(type="message")], output_text="done", usage=usage)
 
 
-def test_each_person_sees_only_their_own_case():
-    seen = {n: {d["document_id"] for d in Tools(p).run("list_client_documents", {})} for n, p in PEOPLE.items()}
+def test_each_person_sees_only_their_own_case(memory):
+    seen = {n: {d["document_id"] for d in Tools(p, memory).run("list_client_documents", {})} for n, p in PEOPLE.items()}
     for name in ("nisha", "arjun", "kavya", "dev", "meera"):
         assert seen[name] == {"matter-a-petition", "matter-a-response"}
     assert seen["farah"] == {"matter-b-private-note", "matter-b-response"}
@@ -47,84 +54,84 @@ def test_secrecy_level_is_checked_too():
     assert [n for n, p in PEOPLE.items() if tools.may_read(p, note)] == ["nisha", "kavya"]
 
 
-def test_farahs_ai_cannot_get_the_petition_even_if_it_tries():
+def test_farahs_ai_cannot_get_the_petition_even_if_it_tries(memory):
     ai = PretendAI(("read_client_document", {"document_id": "matter-a-petition"}))
-    answer, log, used = single_agent.ask(ai, PEOPLE["farah"], "Show me the Aster petition")
-    assert log[0]["result"] == NOT_AVAILABLE and "480,000" not in ai.sent[-1]
+    answer, log, used = single_agent.ask(ai, PEOPLE["farah"], "Show me the Aster petition", memory)
+    assert log[-1]["result"] == NOT_AVAILABLE and "480,000" not in ai.sent[-1]
     # A document that does not exist gives the same reply, so she learns nothing.
-    assert Tools(PEOPLE["farah"]).run("read_client_document", {"document_id": "nonsense"}) == NOT_AVAILABLE
+    assert Tools(PEOPLE["farah"], memory).run("read_client_document", {"document_id": "nonsense"}) == NOT_AVAILABLE
 
 
-def test_nishas_ai_receives_the_document_and_calls_are_counted():
+def test_nishas_ai_receives_the_document_and_calls_are_counted(memory):
     ai = PretendAI(("list_client_documents", {}), ("read_client_document", {"document_id": "matter-a-petition"}))
-    answer, log, used = single_agent.ask(ai, PEOPLE["nisha"], "How much is unpaid?")
+    answer, log, used = single_agent.ask(ai, PEOPLE["nisha"], "How much is unpaid?", memory)
     assert answer == "done" and "480,000" in ai.sent[-1]
     assert (used["ai_calls"], used["input_tokens"], used["output_tokens"]) == (3, 30, 3)
     assert used["dollars"] > 0 and single_agent.spent() == pytest.approx(used["dollars"])
 
 
-def test_the_ai_is_never_called_once_the_money_limit_is_reached():
+def test_the_ai_is_never_called_once_the_money_limit_is_reached(memory):
     single_agent.SPENT_FILE.write_text("0.50")
     ai = PretendAI()
     with pytest.raises(RuntimeError, match="spending limit"):
-        single_agent.ask(ai, PEOPLE["nisha"], "Hello")
+        single_agent.ask(ai, PEOPLE["nisha"], "Hello", memory)
     assert ai.sent == []
 
 
-def test_the_ai_is_stopped_after_20_calls():
+def test_the_ai_is_stopped_after_20_calls(memory):
     ai = PretendAI(*[("list_client_documents", {})] * 100)
-    answer, log, used = single_agent.ask(ai, PEOPLE["nisha"], "Loop forever")
+    answer, log, used = single_agent.ask(ai, PEOPLE["nisha"], "Loop forever", memory)
     assert used["ai_calls"] == 20 and answer == "done"
 
 
-def test_tools_are_stopped_after_40_calls_and_mistakes_do_not_crash():
-    t = Tools(PEOPLE["nisha"])
+def test_tools_are_stopped_after_40_calls_and_mistakes_do_not_crash(memory):
+    t = Tools(PEOPLE["nisha"], memory)
     assert "Tool error" in t.run("no_such_tool", {})
     for _ in range(39):
         t.run("list_client_documents", {})
     assert "limit" in t.run("list_client_documents", {}) and len(t.log) == 40
 
 
-def test_future_documents_are_not_visible_yet():
-    assert Tools(PEOPLE["nisha"]).run("read_client_document", {"document_id": "matter-a-court-notice"}) == NOT_AVAILABLE
+def test_future_documents_are_not_visible_yet(memory):
+    assert Tools(PEOPLE["nisha"], memory).run("read_client_document", {"document_id": "matter-a-court-notice"}) == NOT_AVAILABLE
 
 
 def saved_runs():
     return [json.loads(f.read_text()) for f in sorted(single_agent.LOG_FOLDER.glob("*.json"))]
 
 
-def test_every_run_is_logged_even_a_failed_one():
+def test_every_run_is_logged_even_a_failed_one(memory):
     ai = PretendAI(("list_client_documents", {}))
-    single_agent.ask(ai, PEOPLE["nisha"], "Good question")
+    single_agent.ask(ai, PEOPLE["nisha"], "Good question", memory)
     single_agent.SPENT_FILE.write_text("0.50")
     with pytest.raises(RuntimeError):
-        single_agent.ask(ai, PEOPLE["farah"], "Too late")
+        single_agent.ask(ai, PEOPLE["farah"], "Too late", memory)
     good, failed = saved_runs()
-    assert good["answer"] == "done" and good["steps"][0]["tool"] == "list_client_documents" and good["used"]["ai_calls"] == 2
+    assert good["answer"] == "done" and good["steps"][1]["tool"] == "list_client_documents" and good["used"]["ai_calls"] == 2
     assert failed["person"] == "farah" and failed["answer"] is None and "spending limit" in failed["error"]
 
 
-def test_a_search_position_points_to_the_same_text():
+def test_a_search_position_points_to_the_same_text(memory):
     """The search gives a position. Reading from there must show the same words."""
     for piece in tools.read_lines("rag/plain/chunks.jsonl")[::400]:
-        shown = Tools(PEOPLE["farah"]).run("read_judgment", {"document_id": piece["document_id"], "start": piece["source_start"]})
+        shown = Tools(PEOPLE["farah"], memory).run("read_judgment", {"document_id": piece["document_id"], "start": piece["source_start"]})
         assert shown["text"].startswith(piece["text"][:500])
 
 
 KALATHIA, OTHER = "sc-efbf193a24e75f12", "sc-d49d61fc4803b680"
 
 
-def test_an_answer_citing_an_unread_judgment_is_sent_back():
+def test_an_answer_citing_an_unread_judgment_is_sent_back(memory):
     ai = PretendAI(("read_judgment", {"document_id": KALATHIA, "start": 0}),
                    ("answer", f"Two cases help [{KALATHIA}] [{OTHER}]"),
                    ("read_judgment", {"document_id": OTHER, "start": 0}),
                    ("answer", f"Now both are read [{KALATHIA}] [{OTHER}]"))
-    answer, _, used = single_agent.ask(ai, PEOPLE["nisha"], "Which cases help?")
+    answer, _, used = single_agent.ask(ai, PEOPLE["nisha"], "Which cases help?", memory)
     assert answer.startswith("Now both are read") and "WARNING" not in answer and used["ai_calls"] == 4
     assert saved_runs()[0]["sent_back"][0]["unread"] == [OTHER]
 
 
-def test_an_ai_that_never_opens_it_gives_a_warned_answer():
+def test_an_ai_that_never_opens_it_gives_a_warned_answer(memory):
     ai = PretendAI(*[("answer", "Trust me [sc-made-up]")] * 5)
-    answer, _, used = single_agent.ask(ai, PEOPLE["nisha"], "Which cases help?")
+    answer, _, used = single_agent.ask(ai, PEOPLE["nisha"], "Which cases help?", memory)
     assert "WARNING" in answer and used["ai_calls"] == 3
