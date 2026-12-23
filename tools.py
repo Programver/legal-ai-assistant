@@ -33,7 +33,8 @@ def load_client_documents():
 
 @cache
 def load_judgments():
-    return {j["document_id"]: j for j in read_lines("documents/judgments.jsonl")}
+    """The same text version that the search uses, so a position given by the search points to the right place."""
+    return {j["document_id"]: j for j in read_lines("rag/plain/documents.jsonl")}
 
 
 @cache
@@ -97,7 +98,8 @@ class Tools:
             c = chunks[i]
             if c["document_id"] not in found:  # only the best piece of each judgment
                 found[c["document_id"]] = {"document_id": c["document_id"], "score": round(float(scores[i]), 3),
-                                           "title": load_judgments()[c["document_id"]]["title"], "text": c["text"]}
+                                           "title": load_judgments()[c["document_id"]]["title"],
+                                           "start": c["source_start"], "text": c["text"]}
             if len(found) == 5:
                 return list(found.values())
 
@@ -121,8 +123,10 @@ def describe(name, description, **inputs):
 TOOL_LIST = [
     describe("list_client_documents", "List the client documents this person may read."),
     describe("read_client_document", "Read one client document.", document_id={"type": "string"}),
-    describe("search_judgments", "Search 230 public court judgments by meaning. Returns the 5 closest passages.",
+    describe("search_judgments", "Search 230 public court judgments by meaning. Returns the 5 closest passages. "
+             "Each is only a small piece; start says where it sits in the judgment.",
              query={"type": "string"}),
-    describe("read_judgment", "Read part of a court judgment (6,000 characters from start).",
+    describe("read_judgment", "Read part of a court judgment (6,000 characters from start). To read around a search result, "
+             "begin a little before its start.",
              document_id={"type": "string"}, start={"type": "integer"}),
 ]

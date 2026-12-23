@@ -12,8 +12,9 @@ PEOPLE = load_people()
 
 
 @pytest.fixture(autouse=True)
-def pretend_money(tmp_path, monkeypatch):
-    """Tests keep their own spending file, so they never touch the real one."""
+def separate_files(tmp_path, monkeypatch):
+    """Tests keep their own spending file and logs, so they never touch the real ones."""
+    monkeypatch.setattr(single_agent, "LOG_FOLDER", tmp_path / "logs")
     monkeypatch.setattr(single_agent, "SPENT_FILE", tmp_path / "spent")
 
 
@@ -84,3 +85,25 @@ def test_tools_are_stopped_after_40_calls_and_mistakes_do_not_crash():
 
 def test_future_documents_are_not_visible_yet():
     assert Tools(PEOPLE["nisha"]).run("read_client_document", {"document_id": "matter-a-court-notice"}) == NOT_AVAILABLE
+
+
+def saved_runs():
+    return [json.loads(f.read_text()) for f in sorted(single_agent.LOG_FOLDER.glob("*.json"))]
+
+
+def test_every_run_is_logged_even_a_failed_one():
+    ai = PretendAI(("list_client_documents", {}))
+    single_agent.ask(ai, PEOPLE["nisha"], "Good question")
+    single_agent.SPENT_FILE.write_text("0.50")
+    with pytest.raises(RuntimeError):
+        single_agent.ask(ai, PEOPLE["farah"], "Too late")
+    good, failed = saved_runs()
+    assert good["answer"] == "done" and good["steps"][0]["tool"] == "list_client_documents" and good["used"]["ai_calls"] == 2
+    assert failed["person"] == "farah" and failed["answer"] is None and "spending limit" in failed["error"]
+
+
+def test_a_search_position_points_to_the_same_text():
+    """The search gives a position. Reading from there must show the same words."""
+    for piece in tools.read_lines("rag/plain/chunks.jsonl")[::400]:
+        shown = Tools(PEOPLE["farah"]).run("read_judgment", {"document_id": piece["document_id"], "start": piece["source_start"]})
+        assert shown["text"].startswith(piece["text"][:500])
