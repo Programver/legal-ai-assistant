@@ -13,7 +13,7 @@ if name not in people:
 question = input("Your question: ")
 
 memory = Memory()
-answer, log, used = ask(OpenAI(), people[name], question, memory)
+answer, log, used = ask(OpenAI(max_retries=0), people[name], question, memory)
 
 print("\n--- What the AI did ---")
 for step in log:

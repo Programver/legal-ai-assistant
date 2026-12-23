@@ -10,7 +10,8 @@ import sqlite3
 import sys
 from pathlib import Path
 
-DATA = "VAIDH_Agentic_AI_Data_230/"
+ROOT = str(Path(__file__).parent) + "/"
+DATA = ROOT + "VAIDH_Agentic_AI_Data_230/"
 LEVELS = ["matter_shared", "team_internal", "lawyer_private"]  # least to most secret
 
 TABLES = """
@@ -29,7 +30,7 @@ def strictest(levels):
 
 
 class Memory:
-    def __init__(self, path="case.db"):
+    def __init__(self, path=ROOT + "case.db"):
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(TABLES)
@@ -104,7 +105,7 @@ class Memory:
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else "show"
     if command == "reset":
-        Path("case.db").unlink(missing_ok=True)
+        Path(ROOT + "case.db").unlink(missing_ok=True)
     memory = Memory()
     if command == "arrive":
         memory.arrive(sys.argv[2], sys.argv[3])
