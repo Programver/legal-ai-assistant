@@ -1,37 +1,21 @@
-import json
+"""Run this file to talk to the assistant."""
 from openai import OpenAI
 
-STORY = "VAIDH_Agentic_AI_Data_230/story/"
+from single_agent import SPEND_LIMIT, ask, spent
+from tools import load_people
 
-# Part 1: who is asking?
+people = load_people()
 name = input("Who are you? ").strip().lower()
-people = {p["actor_id"]: p for p in json.load(open(STORY + "characters.json", encoding="utf-8"))["characters"]}
 if name not in people:
     exit("I do not know this person.")
-person = people[name]
-
-# Part 2: get the petition
-for line in open(STORY + "documents.jsonl", encoding="utf-8"):
-    doc = json.loads(line)
-    if doc["document_id"] == "matter-a-petition":
-        break
-
-# Part 3: the guard. Both checks must pass, before anything is sent to the AI.
-right_case = doc["matter"] in person["allowed_matters"]
-right_secrecy = doc["visibility"] in person["allowed_visibility"]
-if not (right_case and right_secrecy):
-    exit("This document is not available to you.")
-
-# Part 4: get your question
 question = input("Your question: ")
 
-# Part 5: send both to the AI
-client = OpenAI()
-response = client.responses.create(
-    model="gpt-6-luna",
-    instructions="Answer only from the document. If the answer is not there, say so.",
-    input=f"Document:\n{doc['text']}\n\nQuestion: {question}",
-)
+answer, log, used = ask(OpenAI(), people[name], question)
 
-# Part 6: show the answer
-print(response.output_text)
+print("\n--- What the AI did ---")
+for step in log:
+    print(step["tool"], step["args"])
+print("\n--- Answer ---")
+print(answer)
+print(f"\nAI calls: {used['ai_calls']}. This question cost ${used['dollars']:.4f}. "
+      f"Total so far: ${spent():.4f} of ${SPEND_LIMIT:.2f}.")
