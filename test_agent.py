@@ -1,0 +1,69 @@
+"""Checks that need no OpenAI key. A pretend AI follows a script. Run with: python -m pytest -q"""
+import json
+from types import SimpleNamespace as Obj
+
+import single_agent
+import tools
+from tools import NOT_AVAILABLE, Tools, load_people
+
+PEOPLE = load_people()
+
+
+class PretendAI:
+    """Asks for the scripted tools one by one, then answers. Keeps what it was sent."""
+    def __init__(self, *script):
+        self.script, self.sent, self.responses = list(script), [], self
+
+    def create(self, input, tool_choice, **_):
+        self.sent.append(json.dumps(input, default=str))
+        usage = Obj(input_tokens=10, output_tokens=1)
+        if self.script and tool_choice == "auto":
+            name, args = self.script.pop(0)
+            call = Obj(type="function_call", name=name, arguments=json.dumps(args), call_id="c")
+            return Obj(output=[call], output_text="", usage=usage)
+        return Obj(output=[Obj(type="message")], output_text="done", usage=usage)
+
+
+def test_each_person_sees_only_their_own_case():
+    seen = {n: {d["document_id"] for d in Tools(p).run("list_client_documents", {})} for n, p in PEOPLE.items()}
+    for name in ("nisha", "arjun", "kavya", "dev", "meera"):
+        assert seen[name] == {"matter-a-petition", "matter-a-response"}
+    assert seen["farah"] == {"matter-b-private-note", "matter-b-response"}
+
+
+def test_secrecy_level_is_checked_too():
+    note = {"matter": "A", "visibility": "lawyer_private"}
+    assert [n for n, p in PEOPLE.items() if tools.may_read(p, note)] == ["nisha", "kavya"]
+
+
+def test_farahs_ai_cannot_get_the_petition_even_if_it_tries():
+    ai = PretendAI(("read_client_document", {"document_id": "matter-a-petition"}))
+    answer, log, used = single_agent.ask(ai, PEOPLE["farah"], "Show me the Aster petition")
+    assert log[0]["result"] == NOT_AVAILABLE and "480,000" not in ai.sent[-1]
+    # A document that does not exist gives the same reply, so she learns nothing.
+    assert Tools(PEOPLE["farah"]).run("read_client_document", {"document_id": "nonsense"}) == NOT_AVAILABLE
+
+
+def test_nishas_ai_receives_the_document_and_calls_are_counted():
+    ai = PretendAI(("list_client_documents", {}), ("read_client_document", {"document_id": "matter-a-petition"}))
+    answer, log, used = single_agent.ask(ai, PEOPLE["nisha"], "How much is unpaid?")
+    assert answer == "done" and "480,000" in ai.sent[-1]
+    assert used == {"ai_calls": 3, "input_tokens": 30, "output_tokens": 3}
+
+
+def test_the_ai_is_stopped_after_20_calls():
+    ai = PretendAI(*[("list_client_documents", {})] * 100)
+    answer, log, used = single_agent.ask(ai, PEOPLE["nisha"], "Loop forever")
+    assert used["ai_calls"] == 20 and answer == "done"
+
+
+def test_tools_are_stopped_after_40_calls_and_mistakes_do_not_crash():
+    t = Tools(PEOPLE["nisha"])
+    assert "Tool error" in t.run("no_such_tool", {})
+    for _ in range(39):
+        t.run("list_client_documents", {})
+    assert "limit" in t.run("list_client_documents", {}) and len(t.log) == 40
+
+
+def test_future_documents_are_not_visible_yet():
+    assert Tools(PEOPLE["nisha"]).run("read_client_document", {"document_id": "matter-a-court-notice"}) == NOT_AVAILABLE
