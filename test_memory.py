@@ -5,8 +5,9 @@ import sys
 
 import pytest
 
+from guard import load_people
 from memory import Memory
-from tools import Tools, load_people
+from tools import Tools
 
 PEOPLE = load_people()
 PRIVATE, INTERNAL = "A-COUNSEL-739", "A-DRAFT-482"  # texts hidden in Nisha's private note and the internal draft
