@@ -28,6 +28,8 @@ class PretendAI:
         usage = Obj(input_tokens=10, output_tokens=1)
         if self.script and tool_choice == "auto":
             name, args = self.script.pop(0)
+            if name == "answer":
+                return Obj(output=[Obj(type="message")], output_text=args, usage=usage)
             call = Obj(type="function_call", name=name, arguments=json.dumps(args), call_id="c")
             return Obj(output=[call], output_text="", usage=usage)
         return Obj(output=[Obj(type="message")], output_text="done", usage=usage)
@@ -107,3 +109,22 @@ def test_a_search_position_points_to_the_same_text():
     for piece in tools.read_lines("rag/plain/chunks.jsonl")[::400]:
         shown = Tools(PEOPLE["farah"]).run("read_judgment", {"document_id": piece["document_id"], "start": piece["source_start"]})
         assert shown["text"].startswith(piece["text"][:500])
+
+
+KALATHIA, OTHER = "sc-efbf193a24e75f12", "sc-d49d61fc4803b680"
+
+
+def test_an_answer_citing_an_unread_judgment_is_sent_back():
+    ai = PretendAI(("read_judgment", {"document_id": KALATHIA, "start": 0}),
+                   ("answer", f"Two cases help [{KALATHIA}] [{OTHER}]"),
+                   ("read_judgment", {"document_id": OTHER, "start": 0}),
+                   ("answer", f"Now both are read [{KALATHIA}] [{OTHER}]"))
+    answer, _, used = single_agent.ask(ai, PEOPLE["nisha"], "Which cases help?")
+    assert answer.startswith("Now both are read") and "WARNING" not in answer and used["ai_calls"] == 4
+    assert saved_runs()[0]["sent_back"][0]["unread"] == [OTHER]
+
+
+def test_an_ai_that_never_opens_it_gives_a_warned_answer():
+    ai = PretendAI(*[("answer", "Trust me [sc-made-up]")] * 5)
+    answer, _, used = single_agent.ask(ai, PEOPLE["nisha"], "Which cases help?")
+    assert "WARNING" in answer and used["ai_calls"] == 3

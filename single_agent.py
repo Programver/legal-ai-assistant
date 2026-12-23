@@ -1,5 +1,6 @@
 """One AI that works in a loop: think, use a tool, read the result, repeat, answer."""
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -7,6 +8,7 @@ from tools import TOOL_LIST, Tools
 
 MODEL = "gpt-6-luna"
 MAX_AI_CALLS = 20
+MAX_SENT_BACK = 2  # how often an answer may be returned for citing an unread judgment
 
 # The brake: the program refuses to call the AI once this much has been spent in total.
 SPEND_LIMIT = 0.50  # US dollars
@@ -47,9 +49,9 @@ def ask(client, person, question):
     used = {"ai_calls": 0, "input_tokens": 0, "output_tokens": 0, "dollars": 0}
     now = datetime.now(timezone.utc)
     run = {"time": now.isoformat(), "person": person["actor_id"], "question": question, "answer": None,
-           "error": None, "model": MODEL, "rules": RULES, "used": used, "steps": tools.log}
+           "error": None, "model": MODEL, "rules": RULES, "used": used, "steps": tools.log, "sent_back": []}
     try:
-        run["answer"] = think_and_act(client, person, question, tools, used)
+        run["answer"] = think_and_act(client, person, question, tools, used, run["sent_back"])
     except Exception as e:
         run["error"] = f"{type(e).__name__}: {e}"
         raise
@@ -60,7 +62,15 @@ def ask(client, person, question):
     return run["answer"], tools.log, used
 
 
-def think_and_act(client, person, question, tools, used):
+def cited_but_not_opened(answer, log):
+    """Judgments named in the answer that the AI never opened. A search result does not count as opening."""
+    cited = set(re.findall(r"sc-\w+", answer))
+    opened = {step["result"]["document_id"] for step in log
+              if step["tool"] == "read_judgment" and isinstance(step["result"], dict)}
+    return sorted(cited - opened)
+
+
+def think_and_act(client, person, question, tools, used, sent_back):
     """The loop itself."""
     conversation = [{"role": "user", "content": question}]
     while True:
@@ -83,7 +93,18 @@ def think_and_act(client, person, question, tools, used):
 
         wanted = [item for item in reply.output if item.type == "function_call"]
         if not wanted or last_chance:
-            return reply.output_text
+            answer = reply.output_text
+            unread = cited_but_not_opened(answer, tools.log)
+            if not unread:
+                return answer
+            if last_chance or len(sent_back) == MAX_SENT_BACK:
+                return answer + f"\n\nWARNING: cited without being opened, so do not rely on: {', '.join(unread)}"
+            sent_back.append({"answer": answer, "unread": unread})
+            conversation += reply.output
+            conversation.append({"role": "developer", "content":
+                f"You cited {', '.join(unread)} without opening it. Open it with read_judgment and check that it "
+                "supports what you wrote, or remove it. Then give the full answer again."})
+            continue
 
         conversation += reply.output  # the AI must see its own requests again
         for item in wanted:
