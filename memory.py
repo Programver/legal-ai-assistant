@@ -71,6 +71,11 @@ class Memory:
                               (document_id, version)).fetchone()
         return dict(row) if row else None
 
+    def is_outdated(self, sources):
+        """True if something came from a document version that is no longer the newest one."""
+        newest = {f"{d['document_id']}@{d['version']}" for d in self.documents().values()}
+        return any("@" in s and s not in newest for s in sources)
+
     # ---- facts ----
 
     def save_fact(self, name, text, sources, matter, visibility, saved_by, replaces=()):
@@ -89,12 +94,10 @@ class Memory:
                 self.db.execute("DELETE FROM facts WHERE name=? AND matter=? AND visibility=?", (name, matter, level))
 
     def facts(self, status="current"):
-        newest = {f"{d['document_id']}@{d['version']}" for d in self.documents().values()}
         rows = [dict(r) for r in self.db.execute("SELECT * FROM facts WHERE status=? ORDER BY number", (status,))]
         for r in rows:
             r["sources"] = json.loads(r["sources"])
-            # Outdated: it came from a document version that is no longer the newest one.
-            r["outdated"] = any("@" in s and s not in newest for s in r["sources"])
+            r["outdated"] = self.is_outdated(r["sources"])
         return rows
 
 

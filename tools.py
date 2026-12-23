@@ -4,6 +4,8 @@ from functools import cache
 
 import numpy as np
 
+from actions import Actions
+from guard import may_read
 from memory import DATA, LEVELS, strictest
 
 MAX_TOOL_CALLS = 40
@@ -15,12 +17,6 @@ NOT_AVAILABLE = "This document is not available to you."  # same words if it is 
 def read_lines(path):
     with open(DATA + path, encoding="utf-8") as f:
         return [json.loads(line) for line in f]
-
-
-@cache
-def load_people():
-    with open(DATA + "story/characters.json", encoding="utf-8") as f:
-        return {p["actor_id"]: p for p in json.load(f)["characters"]}
 
 
 @cache
@@ -42,19 +38,13 @@ def load_search():
     return read_lines("rag/plain/chunks.jsonl"), vectors, model
 
 
-# ---- the guard ----
-
-def may_read(person, doc):
-    """Both must be true: the right case, and an allowed secrecy level."""
-    return doc["matter"] in person["allowed_matters"] and doc["visibility"] in person["allowed_visibility"]
-
-
 # ---- the tools ----
 
 class Tools:
     def __init__(self, person, memory):
         self.person = person
         self.memory = memory
+        self.actions = Actions(memory)
         self.log = []  # every tool call, in order
         self.opened = {}  # what the AI has opened: document ID -> how to name it as a source
         self.known_judgments = set()  # judgments behind facts in the notebook, opened on an earlier day
@@ -69,13 +59,18 @@ class Tools:
                  "look_up_facts": self.look_up_facts,
                  "read_private_notes": self.read_private_notes,
                  "save_fact": self.save_fact,
-                 "forget_fact": self.forget_fact}
+                 "forget_fact": self.forget_fact,
+                 "look_up_calendar": self.look_up_calendar,
+                 "propose_reminder": self.propose_reminder,
+                 "save_approved_reminder": self.save_approved_reminder}
         if len(self.log) >= MAX_TOOL_CALLS:
             return "The tool limit is used up. Answer with what you have."
         try:
             result = tools[name](**args)
         except (KeyError, TypeError, ValueError) as e:  # the AI asked for something that does not work
             result = f"Tool error: {type(e).__name__}: {e}"
+        except TimeoutError:
+            result = "No reply came back. It may or may not have been saved. Look at the calendar before doing anything."
         self.log.append({"tool": name, "args": args, "result": result})
         return result
 
@@ -162,6 +157,24 @@ class Tools:
         self.memory.forget_fact(name, self.person["matter"], self.person["allowed_visibility"])
         return "Forgotten."
 
+    # ---- reminders (the rules are in actions.py) ----
+
+    def look_up_calendar(self):
+        found = self.actions.look_up(self.person)
+        for row in self.actions.rows("calendar", self.person) + self.actions.rows("proposals", self.person):
+            self.saw(row)
+        return found
+
+    def propose_reminder(self, title, owner, remind_at, hearing_at, location, source):
+        source = source.split("@")[0]
+        if "@" not in self.opened.get(source, ""):
+            return "Not proposed. Open the client document that confirms the hearing first, then name it as source."
+        details = {"title": title, "owner": owner, "remind_at": remind_at, "hearing_at": hearing_at, "location": location}
+        return self.actions.propose(self.person, details, self.opened[source], self.most_secret_seen)
+
+    def save_approved_reminder(self, number):
+        return self.actions.save(self.person, number)
+
 
 # ---- how the tools are described to the AI ----
 
@@ -187,4 +200,11 @@ TOOL_LIST = [
              name={"type": "string"}, text={"type": "string"}, source={"type": "string"}),
     describe("forget_fact", "Remove a fact from the notebook for good. Only when the person asks for it.",
              name={"type": "string"}),
+    describe("look_up_calendar", "See the saved calendar entries, and the proposed reminders with their status."),
+    describe("propose_reminder", "Propose a hearing reminder. It is not saved until a person approves it. "
+             "owner is an ID like 'nisha'. Times look like 2026-01-31T10:00:00+05:30. "
+             "source is the document that confirms the hearing, which you opened just now.",
+             title={"type": "string"}, owner={"type": "string"}, remind_at={"type": "string"},
+             hearing_at={"type": "string"}, location={"type": "string"}, source={"type": "string"}),
+    describe("save_approved_reminder", "Save a reminder that a person has already approved.", number={"type": "integer"}),
 ]

@@ -6,8 +6,9 @@ import pytest
 
 import single_agent
 import tools
+from guard import load_people
 from memory import Memory
-from tools import NOT_AVAILABLE, Tools, load_people
+from tools import NOT_AVAILABLE, Tools
 
 PEOPLE = load_people()
 
