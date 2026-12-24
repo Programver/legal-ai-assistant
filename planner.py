@@ -21,6 +21,12 @@ MAX_CHANGES = 2  # how often the plan may change
 MAX_STEP_CALLS = 8
 TOO_SMALL_TO_PLAN = 5  # with fewer AI calls than this, planning costs more than it helps
 
+# The fixed plan, for comparison: always the same four steps, one after the other, never changed.
+FIXED_PLAN = ["Read the client documents and write down what each side claims, as far as the question needs it.",
+              "Search the judgments for authorities that matter for the question.",
+              "Open the most useful judgments and check what the court itself decided.",
+              "Write down which evidence is missing, what is still open, and useful next steps."]
+
 PLAN_JOB = """
 Your job now is ONLY to make the plan. Do not answer yet.
 - Write at most {steps} steps. Each step is done by a separate worker, who sees the goal, what is saved in the office,
@@ -70,12 +76,15 @@ class Position(TypedDict):
 class OneAtATime:
     """Parallel steps share one office. Only one of them may use a tool at any moment."""
 
-    def __init__(self, tools, lock):
-        self.tools, self.lock = tools, lock
+    def __init__(self, tools, lock, step=None):
+        self.tools, self.lock, self.step = tools, lock, step
 
     def run(self, name, args):
         with self.lock:
-            return self.tools.run(name, args)
+            result = self.tools.run(name, args)
+            if self.step and getattr(self.tools, "log", None):
+                self.tools.log[-1]["step"] = self.step  # so the log shows who did what
+            return result
 
     def __getattr__(self, name):
         return getattr(self.tools, name)
@@ -125,7 +134,8 @@ def tidy(steps, results):
 
 
 def plan_and_act(client, tools, used, sent_back, rules, context, tool_list, max_calls=MAX_AI_CALLS, answer_format=None,
-                 after_call=lambda: None, note=lambda event, **what: None, news=lambda: [], save_file=None, name="goal"):
+                 after_call=lambda: None, note=lambda event, **what: None, news=lambda: [], save_file=None, name="goal",
+                 fixed_plan=None):
     """Does the same job as think_and_act. `context` is a function that gives the goal and the saved state of now."""
     lock = threading.RLock()
     tools = OneAtATime(tools, lock)
@@ -155,6 +165,11 @@ def plan_and_act(client, tools, used, sent_back, rules, context, tool_list, max_
     # ---- the boxes ----
 
     def plan(position):
+        if fixed_plan:
+            steps = [{"id": f"step-{i}", "task": t, "needs": [f"step-{n}" for n in range(1, i)]}
+                     for i, t in enumerate(fixed_plan, 1)]
+            tell("plan", steps=steps)
+            return {"steps": steps, "results": {}, "changes": MAX_CHANGES, "news_seen": len(news()), "answer": ""}
         job = PLAN_JOB.format(steps=MAX_STEPS, tools="\n".join(f"  {t['name']}: {t['description']}" for t in tool_list))
         steps = tidy(ask_for(record(steps=STEPS), job, now())["steps"], {})
         tell("plan", steps=steps)
@@ -174,7 +189,7 @@ def plan_and_act(client, tools, used, sent_back, rules, context, tool_list, max_
                 needed = {n: results[n] for n in step["needs"] if n in results}
                 message = now() + (f"\n\nReports of earlier steps:\n{json.dumps(needed, ensure_ascii=False)}" if needed else "")
                 back = []
-                report = think_and_act(client, tools, mine, back, rules + "\n" + STEP_JOB.format(
+                report = think_and_act(client, OneAtATime(tools.tools, lock, step["id"]), mine, back, rules + "\n" + STEP_JOB.format(
                     task=step["task"], others=job["others"] or "nobody", calls=share), message,
                     tool_list=tool_list, max_calls=share, after_call=after_step_call)
                 sent_back.extend(back)
@@ -233,7 +248,7 @@ def plan_and_act(client, tools, used, sent_back, rules, context, tool_list, max_
     def after_check(position):
         return END if position["answer"] else next_move(position)
 
-    if max_calls - used["ai_calls"] < TOO_SMALL_TO_PLAN:
+    if not fixed_plan and max_calls - used["ai_calls"] < TOO_SMALL_TO_PLAN:
         tell("no_plan", reason="Too few AI calls are left for planning.")
         return alone()
 

@@ -52,6 +52,8 @@ RULES = """You help a law firm. The person asking is {name}, {role}.
 - Names, invoice numbers and amounts can be the same in different cases. Check which case a document is about.
 - A search result is only a small piece of a judgment. Before you rely on a judgment, open the text around that
   piece and check whether the court is stating its own view, repeating an argument, or describing older law.
+- For who decided a case, its result, the cases it cites or who is speaking in a passage, use read_analysis: it is
+  cheaper than reading the judgment. It was made by a model. For what the court held, read the court's own words.
 - Name the judgment where you read the words. If it is quoting another judgment, say so.
 - The notebook holds facts saved earlier. Use them, and name their sources, instead of reading everything again.
 - Never use a fact marked OUTDATED. Read the newest version of its source, then save the corrected fact under the
@@ -70,27 +72,38 @@ RULES = """You help a law firm. The person asking is {name}, {role}.
 LOG_FOLDER = Path(__file__).parent / "logs" / "development"  # practice runs. Final runs go to results/
 
 
-def ask(client, person, question, memory):
-    """Returns the answer, the tool log, and how much AI was used. Every run is saved, also a failed one."""
+def ask(client, person, question, memory, system="single", file=None):
+    """system: "single" (this file's loop), "fixed" or "adaptive" (planner.py). Returns the answer, the tool log, and how much AI was used. Every run is saved, also a failed one."""
     tools = Tools(person, memory)
     used = {"ai_calls": 0, "input_tokens": 0, "output_tokens": 0, "dollars": 0}
     now = datetime.now(timezone.utc)
     run = {"time": now.isoformat(), "person": person["actor_id"], "question": question, "answer": None,
-           "error": None, "seconds": None, "model": MODEL, "reasoning_effort": "low",
+           "error": None, "system": system, "events": [], "seconds": None, "model": MODEL, "reasoning_effort": "low",
            "max_ai_calls": MAX_AI_CALLS, "rules": RULES, "used": used, "steps": tools.log, "sent_back": []}
     try:
         notebook = json.dumps(tools.run("look_up_facts", {}), ensure_ascii=False)
-        run["answer"] = think_and_act(client, tools, used, run["sent_back"],
-                                      RULES.format(name=person["name"], role=person["role"]),
-                                      f"Notebook:\n{notebook}\n\nQuestion: {question}")
+        rules = RULES.format(name=person["name"], role=person["role"])
+        if system == "single":
+            run["answer"] = think_and_act(client, tools, used, run["sent_back"], rules,
+                                          f"Notebook:\n{notebook}\n\nQuestion: {question}")
+        else:
+            from planner import FIXED_PLAN, plan_and_act
+
+            def context():  # the notebook as it is at this moment
+                return f"Notebook:\n{json.dumps(tools.look_up_facts(), ensure_ascii=False)}\n\nQuestion: {question}"
+
+            def note(event, **what):
+                run["events"].append({"time": datetime.now(timezone.utc).isoformat(), "event": event, **what})
+            run["answer"] = plan_and_act(client, tools, used, run["sent_back"], rules, context, TOOL_LIST, note=note,
+                                         fixed_plan=FIXED_PLAN if system == "fixed" else None)
     except Exception as e:
         run["error"] = f"{type(e).__name__}: {e}"
         raise
     finally:
         run["seconds"] = round((datetime.now(timezone.utc) - now).total_seconds(), 2)
         run["saved_after"] = {"facts": memory.facts(), **tools.actions.everything()}  # what is really stored now
-        LOG_FOLDER.mkdir(parents=True, exist_ok=True)
-        file = LOG_FOLDER / f"{now:%Y-%m-%d_%H-%M-%S-%f}_{person['actor_id']}.json"
+        file = file or LOG_FOLDER / f"{now:%Y-%m-%d_%H-%M-%S-%f}_{person['actor_id']}.json"
+        file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(json.dumps(run, ensure_ascii=False, indent=2), encoding="utf-8")
     return run["answer"], tools.log, used
 

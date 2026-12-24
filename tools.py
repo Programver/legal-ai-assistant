@@ -26,6 +26,28 @@ def load_judgments():
     return {j["document_id"]: j for j in read_lines("rag/plain/documents.jsonl")}
 
 
+ANALYSES = {  # name -> what it is good for
+    "metadata": "case name and number, date, court, judges, author, parties",
+    "document_type": "whether it is a judgment or an order",
+    "ner": "names of people, organisations, places, dates and laws",
+    "citations": "the earlier cases it mentions",
+    "rhetorical_roles": "who is speaking in each passage: a side's argument, the court's reasoning, the ruling",
+    "extractive_summaries": "a short summary made of the court's own sentences",
+    "abstractive_summaries": "a longer summary in new words",
+    "conclusions": "the result of the case",
+}
+ROLES = {"ISSUE": "question before the court", "FAC": "facts", "ARG_PETITIONER": "petitioner's argument",
+         "ARG_RESPONDENT": "respondent's argument", "PRE_RELIED": "earlier case relied on",
+         "PRE_NOT_RELIED": "earlier case not relied on", "STA": "law discussed", "RLC": "lower court's ruling",
+         "ANALYSIS": "this court's reasoning", "RATIO": "legal principle", "RPC": "this court's ruling"}
+
+
+@cache
+def load_analysis(name):
+    """One of the 8 saved analyses. Each is its own file, so a problem with one does not touch the others."""
+    return {r["document_id"]: r for r in read_lines(f"annotations/{name}.jsonl")}
+
+
 @cache
 def load_search():
     """The 3,262 text pieces, their saved numbers, and the model that turns a question into numbers."""
@@ -57,6 +79,7 @@ class Tools:
                  "read_client_document": self.read_client_document,
                  "search_judgments": self.search_judgments,
                  "read_judgment": self.read_judgment,
+                 "read_analysis": self.read_analysis,
                  "look_up_facts": self.look_up_facts,
                  "read_private_notes": self.read_private_notes,
                  "save_fact": self.save_fact,
@@ -110,6 +133,30 @@ class Tools:
         self.opened[document_id] = document_id
         return {"document_id": document_id, "title": j["title"], "date": j["decision_date"], "start": start,
                 "total_length": len(j["text"]), "text": j["text"][start:start + 6000]}
+
+    def read_analysis(self, document_id, analysis, role=None):
+        """One saved analysis of one judgment, with where it comes from. At most 6,000 characters."""
+        if analysis not in ANALYSES:
+            return f"There is no such analysis. Choose from: {list(ANALYSES)}"
+        found = load_analysis(analysis).get(document_id)
+        if found is None:
+            return "There is no judgment with this ID."
+        data = found["data"]
+        if analysis == "rhetorical_roles":
+            if role not in ROLES:
+                return {"choose_a_role": {r: f"{ROLES[r]} ({n} passages)" for r in ROLES
+                                          if (n := sum(p["label"] == r for p in data))}}
+            data = [p["text"] for p in data if p["label"] == role]
+            self.opened[document_id] = document_id  # these are the judgment's own words
+        elif analysis == "citations":
+            data = [{k: c.get(k) for k in ("case_name", "text", "scope")} for c in data]
+        elif isinstance(data, dict):  # leave out the long lists of positions
+            data = data.get("entities_map") or {k: v for k, v in data.items() if k in (
+                "text", "outcome", "finality", "label") or analysis == "metadata"}
+        text = json.dumps(data, ensure_ascii=False)
+        return {"analysis": analysis, "document_id": document_id, "source_version": found["source_version"],
+                "source_text_sha256": found["source_text_sha256"], "made_by": "a model, so it can be wrong or incomplete",
+                "cut_off": len(text) > 6000, "result": text[:6000] if data else "This analysis is empty for this judgment."}
 
     # ---- the notebook ----
 
@@ -195,6 +242,11 @@ TOOL_LIST = [
     describe("read_judgment", "Read part of a court judgment (6,000 characters from start). To read around a search result, "
              "begin a little before its start.",
              document_id={"type": "string"}, start={"type": "integer"}),
+    describe("read_analysis", "Read a saved analysis of one judgment. Much shorter than the judgment. "
+             + "; ".join(f"{a}: {d}" for a, d in ANALYSES.items())
+             + ". role is only for rhetorical_roles, and null otherwise: " + ", ".join(f"{r} ({d})" for r, d in ROLES.items()),
+             document_id={"type": "string"}, analysis={"type": "string", "enum": list(ANALYSES)},
+             role={"type": ["string", "null"], "enum": [*ROLES, None]}),
     describe("read_private_notes", "Read the private lawyer notes. Only when the question is about them."),
     describe("save_fact", "Write one short fact in the notebook. Using the name of an existing fact corrects it. "
              "source is the ID of the one document it comes from, which you opened just now.",

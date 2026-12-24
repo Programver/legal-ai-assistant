@@ -137,3 +137,24 @@ def test_an_ai_that_never_opens_it_gives_a_warned_answer(memory):
     ai = PretendAI(*[("answer", "Trust me [sc-made-up]")] * 5)
     answer, _, used = single_agent.ask(ai, PEOPLE["nisha"], "Which cases help?", memory)
     assert "WARNING" in answer and used["ai_calls"] == 3
+
+
+def test_each_of_the_8_analyses_can_be_read_alone(memory):
+    t = Tools(PEOPLE["farah"], memory)
+    for name in tools.ANALYSES:
+        found = t.run("read_analysis", {"document_id": KALATHIA, "analysis": name, "role": None})
+        if name != "rhetorical_roles":
+            assert found["analysis"] == name and found["source_version"] == "clean_v1" and found["result"]
+    assert "Sathasivam" in str(t.run("read_analysis", {"document_id": KALATHIA, "analysis": "metadata", "role": None}))
+    empty = t.run("read_analysis", {"document_id": "sc-012e230ed552c956", "analysis": "citations", "role": None})
+    assert "empty" in empty["result"]
+    assert "no judgment" in t.run("read_analysis", {"document_id": "sc-made-up", "analysis": "ner", "role": None})
+
+
+def test_a_summary_does_not_count_as_opening_the_judgment_but_its_own_words_do(memory):
+    t = Tools(PEOPLE["nisha"], memory)
+    t.run("read_analysis", {"document_id": KALATHIA, "analysis": "abstractive_summaries", "role": None})
+    t.run("read_analysis", {"document_id": KALATHIA, "analysis": "rhetorical_roles", "role": None})
+    assert single_agent.cited_but_not_opened(f"[{KALATHIA}]", t) == [KALATHIA]
+    t.run("read_analysis", {"document_id": KALATHIA, "analysis": "rhetorical_roles", "role": "RATIO"})
+    assert single_agent.cited_but_not_opened(f"[{KALATHIA}]", t) == []
