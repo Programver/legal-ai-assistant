@@ -44,6 +44,17 @@ CASES = {
         "needed": [{"search_judgments"}, {"read_judgment", "read_analysis:metadata", "read_analysis:rhetorical_roles"},
                    {"read_judgment", "read_analysis:citations", "read_analysis:rhetorical_roles"}],
     },
+    "new": {  # added later, for the reviewer version, and saved to git before its first run
+        "who": "arjun", "question": "For another client: which judgments in our library deal with back wages for an employee, "
+                                    "and what did the court finally order about them in each?",
+        "checks": {"Jai Dev Gupta": r"sc-b9f78b3e9a415367", "from May 1986": r"May,? 1986",
+                   "Gauri Shanker": r"sc-6e67584e2c0476ab", "25 percent": r"(?i)25\s?(?:%|per ?cent)",
+                   "U.P. State Textile": r"sc-2844eb1ef658b157",
+                   "sent back to the High Court": r"(?i)remit|remand|sent back|sent it back|afresh|fresh consideration"},
+        "useful": {"search_judgments", "read_judgment", "save_fact", "read_analysis:conclusions", "read_analysis:rhetorical_roles",
+                   "read_analysis:extractive_summaries", "read_analysis:abstractive_summaries", "read_analysis:metadata"},
+        "needed": [{"search_judgments"}, {"read_judgment", "read_analysis:conclusions", "read_analysis:rhetorical_roles"}],
+    },
     "brief": {  # the first request of the story
         "who": "nisha", "question": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful "
                                     "authorities, what evidence is missing and the team's next steps.",
