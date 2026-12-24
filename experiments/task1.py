@@ -20,7 +20,7 @@ from openai import OpenAI  # noqa: E402
 from guard import load_people  # noqa: E402
 from memory import Memory  # noqa: E402
 from single_agent import ask  # noqa: E402
-from tools import load_search  # noqa: E402
+from tools import load_model  # noqa: E402
 
 KALATHIA, BOGHARA = "sc-efbf193a24e75f12", "sc-ab2a746e4d3deaf9"
 RESHMI, NORTEL = "sc-d49d61fc4803b680", "sc-abaf0e20b5b849c1"
@@ -47,10 +47,15 @@ CASES = {
     "new": {  # added later, for the reviewer version, and saved to git before its first run
         "who": "arjun", "question": "For another client: which judgments in our library deal with back wages for an employee, "
                                     "and what did the court finally order about them in each?",
-        "checks": {"Jai Dev Gupta": r"sc-b9f78b3e9a415367", "from May 1986": r"May,? 1986",
-                   "Gauri Shanker": r"sc-6e67584e2c0476ab", "25 percent": r"(?i)25\s?(?:%|per ?cent)",
+        # Six judgments fit. Until 24 December the list had only the first three, and the old scores used that shorter list.
+        "checks": {"Jai Dev Gupta": r"sc-b9f78b3e9a415367", "his result": r"May,? 1986",
+                   "Gauri Shanker": r"sc-6e67584e2c0476ab", "his result (25%)": r"(?i)\b25\s?(?:%|per ?cent)",
                    "U.P. State Textile": r"sc-2844eb1ef658b157",
-                   "sent back to the High Court": r"(?i)remit|remand|sent back|sent it back|afresh|fresh consideration"},
+                   "its result (sent back)": r"(?i)remit|remand|sent back|sent it back|afresh|fresh consideration",
+                   "A.L. Kalara": r"sc-2b81e6d39b3451b3", "his result (50%)": r"(?i)Kalara[^\n]{0,600}\b50\s?(?:%|per ?cent)",
+                   "Zamil Ahmed": r"sc-fa4530cbd5f1c29a", "his result (full)": r"(?i)Zamil[^\n]{0,600}full back[- ]?wages",
+                   "Vinod Kumar": r"sc-8e7a4911b7f0afcb",
+                   "his result (removal stays)": r"(?i)Vinod Kumar[^\n]{0,600}(?:restor|upheld|uphold|no back[- ]?wages)"},
         "useful": {"search_judgments", "read_judgment", "save_fact", "read_analysis:conclusions", "read_analysis:rhetorical_roles",
                    "read_analysis:extractive_summaries", "read_analysis:abstractive_summaries", "read_analysis:metadata"},
         "needed": [{"search_judgments"}, {"read_judgment", "read_analysis:conclusions", "read_analysis:rhetorical_roles"}],
@@ -115,7 +120,7 @@ if __name__ == "__main__":
     p.add_argument("--systems", nargs="*", default=["single", "fixed", "adaptive"])
     a = p.parse_args()
     a.folder.mkdir(parents=True, exist_ok=True)
-    load_search()[2].encode("warm up")  # loading the search model is not part of the measured time
+    load_model().encode("warm up")  # loading the search model is not part of the measured time
     jobs = [(a.folder.resolve(), n, s, t) for t in range(1, a.trials + 1) for n in a.only for s in a.systems]
     with ThreadPoolExecutor(3) as pool:  # three runs at a time, the same for every system
         rows = list(pool.map(lambda j: run_one(*j), jobs))

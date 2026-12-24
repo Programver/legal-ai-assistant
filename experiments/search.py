@@ -11,14 +11,13 @@ import json
 import random
 import sys
 import time
-from functools import cache
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
-from tools import DATA, load_judgments, load_search, read_lines  # noqa: E402
+from tools import load_judgments, load_model, load_search  # noqa: E402
 
 LABELS = Path(__file__).parent / "search_labels.json"
 RESULTS = ROOT / "results" / "development" / "search"
@@ -51,18 +50,12 @@ QUESTIONS = {  # topic: [everyday words, legal words]
 }
 
 
-@cache
-def vectors(version):
-    v = np.load(DATA + f"rag/{version}/embeddings.npy")
-    return read_lines(f"rag/{version}/chunks.jsonl"), v / np.linalg.norm(v, axis=1, keepdims=True)
-
-
 # Every method gives all judgments it knows, best first: a list of (judgment ID, its best piece of text).
 
 def meaning(q, version="plain"):
-    chunks, v = vectors(version)
+    chunks, v = load_search(version)
     best = {}
-    for i in np.argsort(-(v @ load_search()[2].encode(q, normalize_embeddings=True))):
+    for i in np.argsort(-(v @ load_model().encode(q, normalize_embeddings=True))):
         best.setdefault(chunks[i]["document_id"], chunks[i]["text"])
     return list(best.items())
 

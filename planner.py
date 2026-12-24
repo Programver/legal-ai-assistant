@@ -2,7 +2,7 @@
 
 The draft and every helper use the simple loop of single_agent.py, with the same guarded tools.
 LangGraph runs the flow and saves the position, so finished work is not repeated after a restart.
-It can also run a fixed plan, for comparison: the same four steps every time, without draft and review.
+It can also run a fixed plan: steps that are given, without draft and review.
 """
 import json
 import operator
@@ -22,11 +22,18 @@ MAX_REVIEWS = 2  # the second one happens only if a new document arrives or a he
 MAX_STEP_CALLS = 8
 KEEP_FOR_REVIEW = 8  # AI calls that the draft leaves over: the review, the helpers and the final answer
 
+
+def in_order(tasks):
+    """A plan in which every step waits for all steps before it."""
+    return [{"id": f"step-{i}", "task": t, "needs": [f"step-{n}" for n in range(1, i)]} for i, t in enumerate(tasks, 1)]
+
+
 # The fixed plan, for comparison: always the same four steps, one after the other, never changed.
-FIXED_PLAN = ["Read the client documents and write down what each side claims, as far as the question needs it.",
-              "Search the judgments for authorities that matter for the question.",
-              "Open the most useful judgments and check what the court itself decided.",
-              "Write down which evidence is missing, what is still open, and useful next steps."]
+FIXED_PLAN = in_order([
+    "Read the client documents and write down what each side claims, as far as the question needs it.",
+    "Search the judgments for authorities that matter for the question.",
+    "Open the most useful judgments and check what the court itself decided.",
+    "Write down which evidence is missing, what is still open, and useful next steps."])
 
 REVIEW_JOB = """
 Your job now is to review a colleague's draft, as a senior does. Do not write the answer yourself. Compare:
@@ -184,10 +191,8 @@ def plan_and_act(client, tools, used, sent_back, rules, context, tool_list, max_
         """The fixed plan, or the draft by the simple agent."""
         start = {"draft": "", "steps": [], "results": {}, "reviews": 0, "news_seen": len(news()), "answer": ""}
         if fixed_plan:
-            steps = [{"id": f"step-{i}", "task": t, "needs": [f"step-{n}" for n in range(1, i)]}
-                     for i, t in enumerate(fixed_plan, 1)]
-            tell("plan", steps=steps)
-            return {**start, "steps": steps}
+            tell("plan", steps=fixed_plan)
+            return {**start, "steps": fixed_plan}
         plenty = max_calls - used["ai_calls"] >= 2 * KEEP_FOR_REVIEW
         draft = think_and_act(client, tools, used, sent_back, rules, now(), tool_list=tool_list, after_call=after_call,
                               max_calls=max_calls - KEEP_FOR_REVIEW if plenty else max_calls, answer_format=answer_format)

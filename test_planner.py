@@ -149,7 +149,7 @@ def test_the_reviewer_sees_what_was_found_but_never_opened():
 
 
 def test_the_agent_does_not_know_the_scoring():
-    for file in ("planner.py", "single_agent.py", "tools.py", "benchmark.py", "sandbox.py"):
+    for file in ("planner.py", "investigate.py", "single_agent.py", "tools.py", "benchmark.py", "sandbox.py"):
         text = open(file).read()
         assert not any(w in text for w in ("expected.json", "reference_evidence", "experiments", "checks_passed", "Kalathia"))
 
@@ -170,6 +170,6 @@ def test_after_a_real_crash_finished_steps_are_not_repeated(play):  # noqa: F811
 
 
 def test_the_fixed_plan_runs_in_order_without_draft_and_review():
-    r = go(None, lambda task, n: f"report of {task}", fixed_plan=["one", "two", "three"])
+    r = go(None, lambda task, n: f"report of {task}", fixed_plan=planner.in_order(["one", "two", "three"]))
     assert r.started == ["step-1", "step-2", "step-3"] and r.answer == "FINAL" and r.reviews == []
     assert r.used["ai_calls"] == 4
