@@ -51,4 +51,6 @@ One run each, unless noted. All of them were made while we were still changing t
 | [round4_proposed](../../results/development/round4_proposed.json) | Planner, first run | 11 of 12 | 79 | 126 | 0.0156 |
 | [round4_proposed_C01_after_fix](../../results/development/round4_proposed_C01_after_fix.json) | Planner, only case C01, three runs, after telling it to use fewer repair steps | 3 of 3 | 47 | 68 | 0.0100 |
 
-The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.0818.
+Practice runs for Task 1 are in [results/development/task1](../../results/development/task1/README.md): 9 runs, 104 AI calls, $0.0750.
+
+The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.1568.

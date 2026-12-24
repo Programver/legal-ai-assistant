@@ -160,3 +160,10 @@ def test_after_a_real_crash_finished_steps_are_not_repeated(play):  # noqa: F811
     assert [e["step"] for e in r["trace"] if e["event"] == "step_started"] == ["read", "act", "act"]
     assert [e for e in r["trace"] if e["event"] == "continued_after_restart"][0]["finished_steps"] == ["read"]
     assert r["usage"]["model_calls"] == 7
+
+
+def test_the_fixed_plan_runs_in_order_and_never_changes(monkeypatch):
+    real = planner.plan_and_act
+    monkeypatch.setattr(planner, "plan_and_act", lambda *a, **k: real(*a, **k, fixed_plan=["one", "two", "three"]))
+    r = go(None, lambda task, n: f"report of {task}", None)  # no plan and no check are asked from the AI
+    assert r.started == ["step-1", "step-2", "step-3"] and r.answer == "LAST" and r.used["ai_calls"] == 4
