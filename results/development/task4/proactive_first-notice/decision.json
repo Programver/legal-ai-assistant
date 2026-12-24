@@ -1,0 +1,38 @@
+{
+ "decisions": [
+  {
+   "document": "matter-a-court-notice@v1",
+   "affected": [],
+   "review": true,
+   "why": "the proactive way always does this"
+  },
+  {
+   "document": "matter-a-informal-date@v1",
+   "affected": [],
+   "review": true,
+   "why": "the proactive way always does this"
+  },
+  {
+   "document": "matter-a-bank-update@v1",
+   "affected": [],
+   "review": true,
+   "why": "the proactive way always does this"
+  }
+ ],
+ "review": {
+  "what_changed": "The court notice lists the Matter A hearing for 20 April 2026 at 11:00 AM IST in Room 2. [matter-a-court-notice@v1] Meera’s message mentions 18 April only as a date she had heard, not from a court notice. [matter-a-informal-date@v1] The saved bank-material fact said Meera would send bank statement entries and any payment advice by 10 April; the new update says Finance has located a payment advice, statement entries are still being checked, Meera cannot confirm the transfer from what she has so far, and she is still working toward sending the material on 10 April. [matter-a-meeting@v2] [matter-a-bank-update@v1]",
+  "next_steps": [
+   {
+    "title": "Confirm reminder timing rule",
+    "what": "The hearing date is confirmed by the court notice, but the notebook gives no rule for when to set its reminder. Ask what reminder time to use before proposing one.",
+    "kind": "ask",
+    "owner": null,
+    "due": null,
+    "urgency": "this week",
+    "waits_for": null,
+    "source": "matter-a-court-notice@v1",
+    "saved": "Saved as team_internal."
+   }
+  ]
+ }
+}

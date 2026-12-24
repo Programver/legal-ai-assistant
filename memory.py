@@ -24,6 +24,15 @@ CREATE TABLE IF NOT EXISTS facts(
 """
 
 
+def story_document(document_id, version):
+    """One supplied document, with its details. Only for documents that have reached the office."""
+    with open(DATA + "story/documents.jsonl", encoding="utf-8") as f:
+        found = [d for d in map(json.loads, f) if (d["document_id"], d["version"]) == (document_id, version)]
+    if not found:
+        raise ValueError(f"There is no {document_id} {version} in the story.")
+    return found[0]
+
+
 def strictest(levels):
     """The most secret of several levels."""
     return max(levels, key=LEVELS.index)
@@ -51,11 +60,7 @@ class Memory:
 
     def arrive(self, document_id, version):
         """A document reaches the office. The same one arriving twice changes nothing."""
-        with open(DATA + "story/documents.jsonl", encoding="utf-8") as f:
-            found = [d for d in map(json.loads, f) if (d["document_id"], d["version"]) == (document_id, version)]
-        if not found:
-            raise ValueError(f"There is no {document_id} {version} in the story.")
-        d = found[0]
+        d = story_document(document_id, version)
         with self.db:
             self.db.execute("INSERT OR IGNORE INTO documents(document_id, version, matter, visibility, text) "
                             "VALUES(?,?,?,?,?)", (document_id, version, d["matter"], d["visibility"], d["text"]))

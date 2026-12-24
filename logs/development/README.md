@@ -61,4 +61,6 @@ Practice runs for Task 1: [planning first](../../results/development/task1/READM
 
 Practice runs for Task 3 are in [results/development/task3](../../results/development/task3/README.md): 10 investigations.
 
-The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.4595.
+Practice runs for Task 4 are in [results/development/task4](../../results/development/task4/README.md): 9 stories.
+
+The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.4851.

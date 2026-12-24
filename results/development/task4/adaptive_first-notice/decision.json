@@ -1,0 +1,38 @@
+{
+ "decisions": [
+  {
+   "document": "matter-a-court-notice@v1",
+   "affected": [],
+   "review": true,
+   "why": "a new formal document"
+  },
+  {
+   "document": "matter-a-informal-date@v1",
+   "affected": [],
+   "review": false,
+   "why": "an informal message, and nothing saved depends on it. It is there when somebody asks"
+  },
+  {
+   "document": "matter-a-bank-update@v1",
+   "affected": [],
+   "review": false,
+   "why": "an informal message, and nothing saved depends on it. It is there when somebody asks"
+  }
+ ],
+ "review": {
+  "what_changed": "Court notice CN-A-01 lists Aster Components v Horizon Assemblies for a hearing on 20 April 2026 at 11:00 AM IST in Room 2. [matter-a-court-notice@v1] I saved this hearing information in the notebook. [matter-a-court-notice@v1]",
+  "next_steps": [
+   {
+    "title": "Confirm reminder timing",
+    "what": "The hearing is listed, but the notebook contains no rule for when its reminder should be set. Please provide the reminder timing rule before a reminder is proposed.",
+    "kind": "ask",
+    "owner": null,
+    "due": null,
+    "urgency": "this week",
+    "waits_for": null,
+    "source": "matter-a-court-notice@v1",
+    "saved": "Saved as team_internal."
+   }
+  ]
+ }
+}

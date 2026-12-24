@@ -1,0 +1,15 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "It asks for the reminder timing rule before proposing a reminder for the 20 April hearing.",
+   "label": "needed"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 341,
+  "output_tokens": 40,
+  "dollars": 6.2625e-05
+ }
+}

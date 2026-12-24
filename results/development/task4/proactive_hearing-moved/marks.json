@@ -1,0 +1,15 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "The notebook already specifies a reminder at 10:00 AM on the day before the hearing. The proposed date, 22 April, is not the day before the notebook\u2019s hearing date of 20 April, and the new documents are not provided to establish a hearing on 23 April.",
+   "label": "unnecessary"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 418,
+  "output_tokens": 81,
+  "dollars": 9.275e-05
+ }
+}

@@ -16,7 +16,7 @@ TABLES = """
 CREATE TABLE IF NOT EXISTS proposals(
     number INTEGER PRIMARY KEY, matter TEXT, visibility TEXT, details TEXT, sources TEXT,
     proposed_by TEXT, decided_by TEXT, approved_text TEXT, saved_by TEXT,
-    status TEXT);  -- status is "waiting", "approved", "rejected" or "saved"
+    status TEXT);  -- status is "waiting", "approved", "rejected", "saved" or "replaced" (by a corrected one)
 CREATE TABLE IF NOT EXISTS calendar(
     event TEXT PRIMARY KEY, matter TEXT, visibility TEXT, details TEXT, sources TEXT,
     proposal INTEGER UNIQUE);  -- UNIQUE: one proposal can never make two entries
@@ -30,9 +30,10 @@ def exact_text(proposal):
 
 
 class Actions:
+    interrupt = staticmethod(lambda moment: None)  # tests use this to crash the program at a bad moment
+
     def __init__(self, memory):
         self.memory, self.db = memory, memory.db
-        self.interrupt = lambda moment: None  # tests use this to crash the program at a bad moment
         self.db.executescript(TABLES)
         if not self.db.execute("SELECT 1 FROM calendar").fetchone():
             with open(DATA + "story/initial_workspace.json", encoding="utf-8") as f, self.db:
@@ -82,10 +83,23 @@ class Actions:
             return "Not proposed: the owner must be the ID (like 'nisha') of a team member who may see this."
 
         for old in self.rows("proposals", person):  # the same reminder is never proposed twice
-            same = all(json.loads(old["details"])[k] == details[k] for k in ("owner", "remind_at", "hearing_at"))
-            if same and old["status"] != "rejected" and (old["status"] == "saved" or not self.outdated(old)):
+            before = json.loads(old["details"])
+            same = all(before[k] == details[k] for k in ("owner", "remind_at", "hearing_at"))
+            still_right = not self.outdated(old) or (old["status"] == "saved" and before["location"] == details["location"])
+            if same and still_right and old["status"] in ("waiting", "approved", "saved"):
                 return f"This reminder already exists as proposal {old['number']}. Its status is: {old['status']}."
+        def from_older_version(row):
+            used = json.loads(row["sources"])
+            return self.outdated(row) and any(s.split("@")[0] == source.split("@")[0] for s in used)
+
+        # A saved reminder from an older version stays until the new one is approved and saved. The approval covers this too.
+        old_entries = [r["event"] for r in self.rows("calendar", person) if from_older_version(r)]
+        if old_entries:
+            details = {**details, "replaces": old_entries}
         with self.db:
+            for old in self.rows("proposals", person):  # these can never be saved any more
+                if old["status"] in ("waiting", "approved") and from_older_version(old):
+                    self.db.execute("UPDATE proposals SET status='replaced' WHERE number=?", (old["number"],))
             number = self.db.execute(
                 "INSERT INTO proposals(matter, visibility, details, sources, proposed_by, status) "
                 "VALUES(?,?,?,?,?,'waiting')", (person["matter"], visibility, json.dumps(details, ensure_ascii=False),
@@ -111,6 +125,26 @@ class Actions:
                              exact_text(p) if approve else None, number))
         return f"Proposal {number} is {'approved' if approve else 'rejected'}."
 
+    def approve_exactly(self, person, payload, source):
+        """The person approves an action in their own exact words. A waiting proposal with other words does not count."""
+        if not person["may_approve_story_sandbox_actions"] or payload["matter"] != person["matter"]:
+            return "This person may not approve this."
+        if payload["operation"] != "create_calendar_reminder":
+            return "Not approved: this kind of action is not known."
+        if self.memory.is_outdated([source]):
+            return "Not approved: its source document has changed. A new proposal is needed."
+        details = {k: payload[k] for k in ("title", "owner", "remind_at", "hearing_at", "location")}
+
+        def waiting():
+            return [p for p in self.rows("proposals", person) if p["status"] == "waiting" and json.loads(p["sources"]) == [source]]
+        with self.db:
+            for p in waiting():
+                if json.loads(p["details"]) != details:
+                    self.db.execute("UPDATE proposals SET status='replaced' WHERE number=?", (p["number"],))
+        answer = self.propose(person, details, source)
+        exact = [p for p in waiting() if json.loads(p["details"]) == details]
+        return self.decide(person, exact[0]["number"], True) if exact else f"Not approved. {answer}"
+
     # ---- step 3: save, exactly once ----
 
     def save(self, person, number):
@@ -129,6 +163,10 @@ class Actions:
                 return "Not saved: this is not exactly what was approved."
             if self.outdated(p):
                 return "Not saved: its source document changed after the approval. Read it and propose again."
+            for event in json.loads(p["details"]).get("replaces", []):
+                self.db.execute("UPDATE proposals SET status='replaced' WHERE number="
+                                "(SELECT proposal FROM calendar WHERE event=?)", (event,))
+                self.db.execute("DELETE FROM calendar WHERE event=?", (event,))
             self.db.execute("INSERT INTO calendar VALUES(?,?,?,?,?,?)",
                             (f"REMINDER-{number}", p["matter"], p["visibility"], p["details"], p["sources"], number))
             self.interrupt("before commit")
