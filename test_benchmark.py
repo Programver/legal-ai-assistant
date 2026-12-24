@@ -67,9 +67,9 @@ def play(tmp_path, monkeypatch):
     monkeypatch.setenv("NO_PROXY", "127.0.0.1")
     monkeypatch.setattr(benchmark, "RUNS", tmp_path)
 
-    def run(the_case, *steps):
+    def run(the_case, *steps, system="baseline"):
         script[:] = steps
-        result = benchmark.run_case(the_case, "test")
+        result = benchmark.run_case(the_case, system)
         result["ai_saw"] = seen
         assert not script, "the pretend AI was called fewer times than expected"
         return result

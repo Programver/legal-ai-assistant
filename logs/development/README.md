@@ -41,9 +41,14 @@ Failed runs are kept on purpose. A run "after the fix" was made after we had see
 
 ## Practice runs of the 12 benchmark cases
 
-| File | Result | Cost |
-|---|---|---|
-| [baseline_first_try](../../results/baseline_first_try.json) | 9 of 12 | 0.0095 |
-| [baseline](../../results/baseline.json) | 11 of 12, after fixing three weaknesses seen in the first try | 0.0111 |
+One run each, unless noted. All of them were made while we were still changing the code.
 
-The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.0456.
+| File | What | Passed | AI calls | Seconds | Cost |
+|---|---|---|---|---|---|
+| [round3_baseline_first_try](../../results/development/round3_baseline_first_try.json) | Simple agent, first try | 9 of 12 | 49 | 110 | 0.0095 |
+| [round3_baseline](../../results/development/round3_baseline.json) | Simple agent, after fixing three weaknesses seen in the first try | 11 of 12 | 53 | 85 | 0.0111 |
+| [round4_baseline](../../results/development/round4_baseline.json) | Simple agent again, run together with the planner | 11 of 12 | 51 | 86 | 0.0106 |
+| [round4_proposed](../../results/development/round4_proposed.json) | Planner, first run | 11 of 12 | 79 | 126 | 0.0156 |
+| [round4_proposed_C01_after_fix](../../results/development/round4_proposed_C01_after_fix.json) | Planner, only case C01, three runs, after telling it to use fewer repair steps | 3 of 3 | 47 | 68 | 0.0100 |
+
+The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.0818.

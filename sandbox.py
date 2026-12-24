@@ -24,7 +24,7 @@ class Restart(Exception):
 
 class Sandbox:
     def __init__(self, path):
-        self.db = sqlite3.connect(path)
+        self.db = sqlite3.connect(path, check_same_thread=False)  # parallel steps take turns, see planner.py
         self.db.executescript(TABLES)
 
     def start(self, case):
@@ -207,6 +207,9 @@ class CaseTools:
             self.box.put("artifacts", artifacts)
         self.box.note("task_completed", task=name)
         news = self.on_document(name)
+        if news:
+            with self.box.db:
+                self.box.put("news", self.box.get("news", []) + [news])
         return "Saved." + (f" NEWS: a new document has just arrived: {news}. Check whether it changes your work." if news else "")
 
     # ---- actions ----
