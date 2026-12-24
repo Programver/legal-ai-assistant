@@ -72,21 +72,28 @@ RULES = """You help a law firm. The person asking is {name}, {role}.
 LOG_FOLDER = Path(__file__).parent / "logs" / "development"  # practice runs. Final runs go to results/
 
 
-def ask(client, person, question, memory, system="single", file=None):
-    """system: "single" (the loop below), "fixed" or "adaptive" (planner.py).
+def ask(client, person, question, memory, system="single", file=None, tools=None, more_rules="", **loop):
+    """system: "single" (the loop below), "fixed" or "adaptive" (planner.py). loop: other settings of think_and_act.
     Returns the answer, the tool log, and how much AI was used. Every run is saved, also a failed one."""
-    tools = Tools(person, memory)
+    tools = tools or Tools(person, memory)
     used = {"ai_calls": 0, "input_tokens": 0, "output_tokens": 0, "dollars": 0}
     now = datetime.now(timezone.utc)
     run = {"time": now.isoformat(), "person": person["actor_id"], "question": question, "answer": None,
            "error": None, "system": system, "events": [], "seconds": None, "model": MODEL, "reasoning_effort": "low",
-           "max_ai_calls": MAX_AI_CALLS, "rules": RULES, "used": used, "steps": tools.log, "sent_back": []}
+           "max_ai_calls": loop.get("max_calls", MAX_AI_CALLS), "rules": RULES + more_rules, "used": used, "steps": tools.log, "sent_back": []}
+    file = file or LOG_FOLDER / f"{now:%Y-%m-%d_%H-%M-%S-%f}_{person['actor_id']}.json"
+
+    def keep():  # after every AI call too, so that a crash does not lose the record
+        run["seconds"] = round((datetime.now(timezone.utc) - now).total_seconds(), 2)
+        run["saved_after"] = {"facts": memory.facts(), **tools.actions.everything()}  # what is really stored now
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(json.dumps(run, ensure_ascii=False, indent=2), encoding="utf-8")
     try:
         notebook = json.dumps(tools.run("look_up_facts", {}), ensure_ascii=False)
-        rules = RULES.format(name=person["name"], role=person["role"])
+        rules = RULES.format(name=person["name"], role=person["role"]) + more_rules
         if system == "single":
             run["answer"] = think_and_act(client, tools, used, run["sent_back"], rules,
-                                          f"Notebook:\n{notebook}\n\nQuestion: {question}")
+                                          f"Notebook:\n{notebook}\n\nQuestion: {question}", after_call=keep, **loop)
         else:
             from planner import FIXED_PLAN, plan_and_act
 
@@ -101,11 +108,7 @@ def ask(client, person, question, memory, system="single", file=None):
         run["error"] = f"{type(e).__name__}: {e}"
         raise
     finally:
-        run["seconds"] = round((datetime.now(timezone.utc) - now).total_seconds(), 2)
-        run["saved_after"] = {"facts": memory.facts(), **tools.actions.everything()}  # what is really stored now
-        file = file or LOG_FOLDER / f"{now:%Y-%m-%d_%H-%M-%S-%f}_{person['actor_id']}.json"
-        file.parent.mkdir(parents=True, exist_ok=True)
-        file.write_text(json.dumps(run, ensure_ascii=False, indent=2), encoding="utf-8")
+        keep()
     return run["answer"], tools.log, used
 
 

@@ -166,3 +166,68 @@ def test_a_reminder_written_after_a_private_note_stays_private(office):
     t.run("read_client_document", {"document_id": NOTICE})
     t.run("propose_reminder", {**FIRST, "source": NOTICE})
     assert office.look_up(PEOPLE["kavya"])["proposals"] and not office.look_up(PEOPLE["dev"])["proposals"]
+
+
+# ---- a saved reminder whose hearing moves ----
+
+def test_a_saved_reminder_is_replaced_only_after_a_new_approval(office, tmp_path):
+    propose(office)
+    approve(office)
+    save(office)
+    office.memory.arrive(NOTICE, "v2")
+    propose(office, details=SECOND, version="v2")
+    assert json.loads(office.proposal(PEOPLE["nisha"], 2)["details"])["replaces"] == ["REMINDER-1"]  # the person sees this
+    assert "not approved" in save(office, 2) and reminders(office) == ["2026-04-19"]  # still the old one
+    approve(office, 2)
+    assert in_another_program(tmp_path, "before commit", 2).wait() == 9
+    assert reminders(office) == ["2026-04-19"]  # a crash in the middle: neither lost nor doubled
+    assert in_another_program(tmp_path, "after commit", 2).wait() == 9
+    assert "already saved" in save(office, 2) and reminders(office) == ["2026-04-22"]
+    assert "replaced" in save(office, 1) and reminders(office) == ["2026-04-22"]
+    assert office.db.execute("SELECT COUNT(*) FROM calendar WHERE event LIKE 'CAL-%'").fetchone()[0] == 1
+
+
+# ---- an approval that arrives with its exact words ----
+
+def payload(details=FIRST, **changes):
+    return {"operation": "create_calendar_reminder", "matter": "A", **details, **changes}
+
+
+def approve_exactly(office, who="nisha", version="v1", **changes):
+    return office.approve_exactly(PEOPLE[who], payload(**changes), f"{NOTICE}@{version}")
+
+
+def test_an_exact_approval_covers_only_its_own_words(office):
+    propose(office, details={**FIRST, "title": "Other words"})
+    assert "Proposal 2 is approved" in approve_exactly(office)
+    assert "replaced" in save(office, 1) and "Saved" in save(office, 2)
+    assert "already exists" in approve_exactly(office)  # the same message arriving twice changes nothing
+    assert reminders(office) == ["2026-04-19"]
+
+
+def test_an_exact_approval_is_refused_when_it_should_be(office):
+    propose(office)
+    assert "may not" in approve_exactly(office, "dev") and "may not" in approve_exactly(office, matter="B")
+    assert "not known" in approve_exactly(office, operation="send_email")
+    office.memory.arrive(NOTICE, "v2")
+    assert "has changed" in approve_exactly(office)
+    assert office.proposal(PEOPLE["nisha"], 1)["status"] == "waiting" and reminders(office) == []
+
+
+def test_an_exact_approval_must_mention_that_it_replaces_a_saved_reminder(office):
+    approve_exactly(office)
+    save(office)
+    office.memory.arrive(NOTICE, "v2")
+    assert "Not approved" in approve_exactly(office, version="v2", details=SECOND)
+    assert reminders(office) == ["2026-04-19"] and office.proposal(PEOPLE["nisha"], 2)["status"] == "waiting"
+
+
+def test_a_reminder_is_also_replaced_when_only_the_room_changes(office):
+    approve_exactly(office)
+    save(office)
+    office.memory.arrive(NOTICE, "v2")
+    assert "already exists" in propose(office, version="v2")
+    propose(office, version="v2", details={**FIRST, "location": "Room 9"})
+    approve(office, 2)
+    save(office, 2)
+    assert reminders(office) == ["2026-04-19"] and "Room 9" in office.proposal(PEOPLE["nisha"], 2)["details"]

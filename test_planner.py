@@ -149,7 +149,7 @@ def test_the_reviewer_sees_what_was_found_but_never_opened():
 
 
 def test_the_agent_does_not_know_the_scoring():
-    for file in ("planner.py", "investigate.py", "single_agent.py", "tools.py", "benchmark.py", "sandbox.py"):
+    for file in ("planner.py", "investigate.py", "workflow.py", "single_agent.py", "tools.py", "benchmark.py", "sandbox.py"):
         text = open(file).read()
         assert not any(w in text for w in ("expected.json", "reference_evidence", "experiments", "checks_passed", "Kalathia"))
 
