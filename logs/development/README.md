@@ -50,7 +50,13 @@ One run each, unless noted. All of them were made while we were still changing t
 | [round4_baseline](../../results/development/round4_baseline.json) | Simple agent again, run together with the planner | 11 of 12 | 51 | 86 | 0.0106 |
 | [round4_proposed](../../results/development/round4_proposed.json) | Planner, first run | 11 of 12 | 79 | 126 | 0.0156 |
 | [round4_proposed_C01_after_fix](../../results/development/round4_proposed_C01_after_fix.json) | Planner, only case C01, three runs, after telling it to use fewer repair steps | 3 of 3 | 47 | 68 | 0.0100 |
+| [round4_proposed_reviewer](../../results/development/round4_proposed_reviewer.json) | Reviewer version, first run | 11 of 12 | 90 | 159 | 0.0199 |
+| [round4_proposed_reviewer_after_fix](../../results/development/round4_proposed_reviewer_after_fix.json) | Reviewer version, after its work log also lists what was opened | 11 of 12 | 85 | 142 | 0.0182 |
 
-Practice runs for Task 1 are in [results/development/task1](../../results/development/task1/README.md): 9 runs, 104 AI calls, $0.0750.
+C06 failed in the runs without a reviewer, except the very first one, and passed in both runs with it. C11 allows only 3 AI
+calls, so there is no review: the simple agent sometimes forgets to prepare the message. It is not solved.
 
-The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.1568.
+Practice runs for Task 1: [planning first](../../results/development/task1/README.md) (9 runs) and
+[with the reviewer](../../results/development/task1_reviewer/README.md) (13 runs).
+
+The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.2877.

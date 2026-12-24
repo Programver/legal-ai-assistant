@@ -73,7 +73,8 @@ LOG_FOLDER = Path(__file__).parent / "logs" / "development"  # practice runs. Fi
 
 
 def ask(client, person, question, memory, system="single", file=None):
-    """system: "single" (this file's loop), "fixed" or "adaptive" (planner.py). Returns the answer, the tool log, and how much AI was used. Every run is saved, also a failed one."""
+    """system: "single" (the loop below), "fixed" or "adaptive" (planner.py).
+    Returns the answer, the tool log, and how much AI was used. Every run is saved, also a failed one."""
     tools = Tools(person, memory)
     used = {"ai_calls": 0, "input_tokens": 0, "output_tokens": 0, "dollars": 0}
     now = datetime.now(timezone.utc)
