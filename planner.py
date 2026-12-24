@@ -138,7 +138,7 @@ def work_log(tools):
     for entry in getattr(tools, "log", []):
         calls.append(f"{entry['tool']} {json.dumps(entry['args'], ensure_ascii=False)} -> {str(entry['result'])[:150]}")
         if entry["tool"] == "search_judgments" and isinstance(entry["result"], list):
-            unopened.update({j["document_id"]: {"title": j["title"], "passage": j["text"][:500]}
+            unopened.update({j["document_id"]: {"title": j["title"], "passage": j["text"][:250]}
                              for j in entry["result"] if j["document_id"] not in tools.opened})
     return json.dumps({"tool_calls (results cut short)": calls, "opened": sorted(tools.opened),
                        "found_but_never_opened": unopened}, ensure_ascii=False)

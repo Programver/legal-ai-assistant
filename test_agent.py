@@ -158,3 +158,12 @@ def test_a_summary_does_not_count_as_opening_the_judgment_but_its_own_words_do(m
     assert single_agent.cited_but_not_opened(f"[{KALATHIA}]", t) == [KALATHIA]
     t.run("read_analysis", {"document_id": KALATHIA, "analysis": "rhetorical_roles", "role": "RATIO"})
     assert single_agent.cited_but_not_opened(f"[{KALATHIA}]", t) == []
+
+
+def test_a_search_gives_10_judgments_but_not_more_text_than_before(memory, monkeypatch):
+    pieces = [{"document_id": d, "source_start": 0, "text": "x" * 2000} for d in list(tools.load_judgments())[:12] for _ in "ab"]
+    vectors = tools.np.array([[1 - i / 100] for i in range(24)])
+    model = type("Model", (), {"encode": lambda self, q, normalize_embeddings: tools.np.array([1.0])})()
+    monkeypatch.setattr(tools, "load_search", lambda: (pieces, vectors, model))
+    found = Tools(PEOPLE["farah"], memory).run("search_judgments", {"query": "q"})
+    assert len({j["document_id"] for j in found}) == len(found) == 10 and sum(len(j["text"]) for j in found) == 10_000

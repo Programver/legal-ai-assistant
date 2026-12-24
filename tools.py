@@ -112,7 +112,7 @@ class Tools:
         return {"document_id": document_id, "version": doc["version"], "newest_version": newest, "text": doc["text"]}
 
     def search_judgments(self, query):
-        """Find the 5 judgments whose text is closest in meaning to the question."""
+        """Find the 10 judgments closest in meaning, with a short passage each. With 5, too many good ones were missed."""
         chunks, vectors, model = load_search()
         scores = vectors @ model.encode(query, normalize_embeddings=True)
         found = {}
@@ -121,8 +121,8 @@ class Tools:
             if c["document_id"] not in found:  # only the best piece of each judgment
                 found[c["document_id"]] = {"document_id": c["document_id"], "score": round(float(scores[i]), 3),
                                            "title": load_judgments()[c["document_id"]]["title"],
-                                           "start": c["source_start"], "text": c["text"]}
-            if len(found) == 5:
+                                           "start": c["source_start"], "text": c["text"][:1000]}
+            if len(found) == 10:
                 return list(found.values())
 
     def read_judgment(self, document_id, start=0):
@@ -236,8 +236,8 @@ TOOL_LIST = [
     describe("list_client_documents", "List the client documents this person may read."),
     describe("read_client_document", "Read one client document. version null gives the newest one.",
              document_id={"type": "string"}, version={"type": ["string", "null"]}),
-    describe("search_judgments", "Search 230 public court judgments by meaning. Returns the 5 closest passages. "
-             "Each is only a small piece; start says where it sits in the judgment.",
+    describe("search_judgments", "Search 230 public court judgments by meaning. Returns the 10 closest judgments, each with "
+             "the start of its closest passage; start says where it sits. Some may not fit. Legal words work better than everyday words.",
              query={"type": "string"}),
     describe("read_judgment", "Read part of a court judgment (6,000 characters from start). To read around a search result, "
              "begin a little before its start.",
