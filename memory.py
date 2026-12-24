@@ -31,7 +31,7 @@ def strictest(levels):
 
 class Memory:
     def __init__(self, path=ROOT + "case.db"):
-        self.db = sqlite3.connect(path)
+        self.db = sqlite3.connect(path, check_same_thread=False)  # parallel steps take turns, see planner.py
         self.db.row_factory = sqlite3.Row
         self.db.executescript(TABLES)
         if not self.documents():

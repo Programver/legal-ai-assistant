@@ -21,7 +21,11 @@ PRICE_IN, PRICE_OUT = 0.125, 0.50  # dollars per million tokens, using the highe
 
 
 def spent():
-    return float(SPENT_FILE.read_text()) if SPENT_FILE.exists() else 0.0
+    if not SPENT_FILE.exists():
+        return 0.0
+    with open(SPENT_FILE) as f:
+        fcntl.flock(f, fcntl.LOCK_SH)  # wait while another step or program is writing
+        return float(f.read() or 0)
 
 
 def add_cost(usage):
@@ -32,6 +36,7 @@ def add_cost(usage):
         total = float(f.read() or 0) + cost
         f.truncate(0)
         f.write(str(total))
+        f.flush()
     return cost
 
 
@@ -97,45 +102,47 @@ def cited_but_not_opened(answer, tools):
     return sorted(cited - set(tools.opened) - tools.known_judgments)
 
 
-def think_and_act(client, tools, used, sent_back, rules, first_message,
-                  tool_list=TOOL_LIST, max_calls=MAX_AI_CALLS, answer_format=None, after_call=lambda: None):
-    """The loop itself. The story and the benchmark both use it, each with its own rules and tools."""
-    conversation = [{"role": "user", "content": first_message}]
-    extra = {"text": {"format": answer_format}} if answer_format else {}
+def call_ai(client, used, max_calls, after_call, **request):
+    """One call to the AI, counted and added to the cost. A failed try counts as a call too."""
     while True:
         if spent() >= SPEND_LIMIT:
             raise RuntimeError(f"Stopped: the ${SPEND_LIMIT:.2f} spending limit is reached.")
         used["ai_calls"] += 1
         after_call()
         last_chance = used["ai_calls"] >= max_calls
+        if "tools" in request:
+            request["tool_choice"] = "none" if last_chance else "auto"
         try:
-            reply = client.responses.create(
-                model=MODEL,
-                instructions=rules,
-                input=conversation,
-                tools=tool_list,
-                tool_choice="none" if last_chance else "auto",  # the last call must be an answer
-                reasoning={"effort": "low"},  # less hidden thinking, lower cost
-                max_output_tokens=4000,
-                **extra,
-            )
+            reply = client.responses.create(model=MODEL, reasoning={"effort": "low"},  # less hidden thinking, lower cost
+                                            max_output_tokens=4000, **request)
         except (openai.APIConnectionError, openai.InternalServerError, openai.RateLimitError):
             if last_chance:
                 raise
-            time.sleep(2)  # a short problem at OpenAI: try again. The failed try counts as a call
+            time.sleep(2)  # a short problem at OpenAI: try again
             continue
         used["input_tokens"] += reply.usage.input_tokens
         used["output_tokens"] += reply.usage.output_tokens
         used["dollars"] += add_cost(reply.usage)
         after_call()
+        return reply
 
+
+def think_and_act(client, tools, used, sent_back, rules, first_message,
+                  tool_list=TOOL_LIST, max_calls=MAX_AI_CALLS, answer_format=None, after_call=lambda: None):
+    """The loop itself. The story and the benchmark both use it, each with its own rules and tools."""
+    conversation = [{"role": "user", "content": first_message}]
+    extra = {"text": {"format": answer_format}} if answer_format else {}
+    while True:
+        # The last call may not ask for tools: it must be an answer.
+        reply = call_ai(client, used, max_calls, after_call, instructions=rules, input=conversation, tools=tool_list, **extra)
+        last_chance = used["ai_calls"] >= max_calls
         wanted = [item for item in reply.output if item.type == "function_call"]
         if not wanted or last_chance:
             answer = reply.output_text
             unread = cited_but_not_opened(answer, tools)
             if not unread:
                 return answer
-            if last_chance or len(sent_back) == MAX_SENT_BACK:
+            if last_chance or len(sent_back) >= MAX_SENT_BACK:
                 return answer + f"\n\nWARNING: cited without being opened, so do not rely on: {', '.join(unread)}"
             sent_back.append({"answer": answer, "unread": unread})
             conversation += reply.output

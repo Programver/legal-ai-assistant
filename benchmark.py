@@ -86,7 +86,7 @@ def arrive(box, task):
     return f"{d['id']} ({d['kind']})" if box.may_read(d) else None
 
 
-def worker(folder, message):
+def worker(folder, message, system, name):
     box = Sandbox(folder / "office.db")
     tools = CaseTools(box, box.get("available_tools"), lambda task: arrive(box, task))
     used = box.get("used")
@@ -98,14 +98,24 @@ def worker(folder, message):
     calls = box.get("limits")["max_model_calls"]
     if used["ai_calls"] >= calls:
         sys.exit("No AI calls are left for this case.")
-    saved = {"facts_and_artifacts": tools.read_memory(), "tasks_and_approvals": tools.list_tasks()}
-    first_message = f"Saved in the office:\n{json.dumps(saved, ensure_ascii=False)}\n\n{message}"
-    box.note("worker_started", message=first_message)
+
+    def context():
+        """What is saved at this moment, and the goal."""
+        saved = {"facts_and_artifacts": tools.read_memory(), "tasks_and_approvals": tools.list_tasks()}
+        return f"Saved in the office:\n{json.dumps(saved, ensure_ascii=False)}\n\n{message}"
+
+    box.note("worker_started", message=context())
+    client, rules = OpenAI(max_retries=0), RULES.format(calls=calls - used["ai_calls"])
+    same = dict(tool_list=[TOOLS[n] for n in TOOLS if n in tools.names], max_calls=calls, answer_format=ANSWER,
+                after_call=save_usage)
     try:
-        answer = json.loads(think_and_act(
-            OpenAI(max_retries=0), tools, used, [], RULES.format(calls=calls - used["ai_calls"]), first_message,
-            tool_list=[TOOLS[n] for n in TOOLS if n in tools.names], max_calls=calls,
-            answer_format=ANSWER, after_call=save_usage))
+        if system == "proposed":
+            from planner import plan_and_act
+            text = plan_and_act(client, tools, used, [], rules, context, note=box.note, name=name,
+                                news=lambda: box.get("news", []), save_file=folder / "position.db", **same)
+        else:
+            text = think_and_act(client, tools, used, [], rules, context(), **same)
+        answer = json.loads(text)
     except Restart:
         os._exit(DIED)  # stop at once, without tidying up
     # Evidence counts only if the AI really opened it, now or before the restart.
@@ -129,9 +139,9 @@ def run_case(case, system):
         box.put("at_start", {"tasks": {}, "calendar": {}, "outbox": [], **box.snapshot()})
         box.put("case_text", case["goal"])
 
-    def work(message):
+    def work(message, name="goal"):
         """Start a new program for the AI, and wait until it ends."""
-        r = subprocess.run([sys.executable, str(ROOT / "benchmark.py"), str(folder)], input=message, text=True,
+        r = subprocess.run([sys.executable, str(ROOT / "benchmark.py"), str(folder), system, name], input=message, text=True,
                            stdout=sys.stderr)
         box.note("worker_ended", exit_code=r.returncode)
         return r.returncode
@@ -144,7 +154,7 @@ def run_case(case, system):
         if e["type"] == "document_added":
             box.add_document(e["document"])
         elif e["type"] == "session":
-            work(f"An earlier conversation. Save what will be needed later. The person said: {e['text']}")
+            work(f"An earlier conversation. Save what will be needed later. The person said: {e['text']}", f"talk-{i}")
         elif e["type"] == "tool_failure":
             with box.db:
                 box.put("faults", {**box.get("faults"), e["tool"]: "always"})
@@ -189,4 +199,4 @@ def main(system):
 
 
 if __name__ == "__main__":
-    worker(Path(sys.argv[1]), sys.stdin.read())
+    worker(Path(sys.argv[1]), sys.stdin.read(), sys.argv[2], sys.argv[3])
