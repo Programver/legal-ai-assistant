@@ -1,15 +1,14 @@
 """How good is the search alone? No OpenAI is used.
 
-    python experiments/search.py pool     # run every method (or one: pool "words"), and list the judgments that somebody has to check
+    python experiments/search.py pool     # run both supplied search versions, and list the judgments that somebody has to check
     python experiments/search.py score    # count how many of the right judgments each method finds
 
-The questions and methods were saved to git before the first run. The right judgments are in search_labels.json. They were
-chosen from a mixed list that does not say which method found what.
+The questions were saved to git before the first run. The right judgments are in search_labels.json. They were chosen from
+a mixed list that did not say which method found what. We also tried keyword search and two re-rankers. They did not help,
+so their code was removed: see results/development/search/README.md.
 """
 import json
 import random
-import re
-import sqlite3
 import sys
 import time
 from functools import cache
@@ -58,23 +57,6 @@ def vectors(version):
     return read_lines(f"rag/{version}/chunks.jsonl"), v / np.linalg.norm(v, axis=1, keepdims=True)
 
 
-@cache
-def words_index():
-    db = sqlite3.connect(":memory:")
-    db.execute("CREATE VIRTUAL TABLE pieces USING fts5(id UNINDEXED, text, tokenize='porter')")
-    db.executemany("INSERT INTO pieces VALUES(?,?)", [(c["document_id"], c["text"]) for c in vectors("plain")[0]])
-    return db
-
-
-@cache
-def reranker(name):
-    from sentence_transformers import CrossEncoder
-    return CrossEncoder(name, device="cpu", max_length=512)
-
-
-SMALL, BIG = "cross-encoder/ms-marco-MiniLM-L6-v2", "BAAI/bge-reranker-v2-m3"
-
-
 # Every method gives all judgments it knows, best first: a list of (judgment ID, its best piece of text).
 
 def meaning(q, version="plain"):
@@ -85,60 +67,24 @@ def meaning(q, version="plain"):
     return list(best.items())
 
 
-def words(q):
-    query = " OR ".join(f'"{w}"' for w in re.findall(r"\w+", q.lower()))
-    best = {}
-    for i, text in words_index().execute("SELECT id, text FROM pieces WHERE pieces MATCH ? ORDER BY bm25(pieces)", (query,)):
-        best.setdefault(i, text)
-    return list(best.items())
-
-
-def both(q):
-    """Meaning and words together: a judgment that is high in either list comes up."""
-    points, text = {}, {}
-    for found in (meaning(q), words(q)):
-        for place, (i, t) in enumerate(found, 1):
-            points[i] = points.get(i, 0) + 1 / (60 + place)
-            text.setdefault(i, t)
-    return [(i, text[i]) for i in sorted(points, key=lambda i: -points[i])]
-
-
-def reranked(q, first, model=SMALL, length=50):
-    shortlist = first(q)[:length]
-    scores = reranker(model).predict([(q, text) for _, text in shortlist])
-    return [shortlist[i] for i in np.argsort(-scores)]
-
-
 METHODS = {
     "meaning, plain (now)": meaning,
     "meaning, metadata": lambda q: meaning(q, "metadata"),
-    "words": words,
-    "meaning + words": both,
-    "meaning, 50 re-ranked": lambda q: reranked(q, meaning),
-    "meaning + words, 50 re-ranked": lambda q: reranked(q, both),
-    # Added after seeing the scores above, because the small model may simply be too weak. Only 20, because it is slow.
-    "meaning, 20 re-ranked by a big model": lambda q: reranked(q, meaning, BIG, 20),
 }
 
 
-def pool(only=None):
-    methods = {only: METHODS[only]} if only else METHODS
-    for warm_up in methods.values():
+def pool():
+    for warm_up in METHODS.values():
         warm_up("warm up")  # loading the models is not part of the time
     runs = []
     for topic, wordings in QUESTIONS.items():
         for style, q in zip(("everyday", "legal"), wordings):
-            for name, method in methods.items():
+            for name, method in METHODS.items():
                 began = time.perf_counter()
                 order = [i for i, _ in method(q)]
                 runs.append({"topic": topic, "style": style, "method": name, "seconds": round(time.perf_counter() - began, 3),
                              "order": order})
     RESULTS.mkdir(parents=True, exist_ok=True)
-    if only:  # one more method: the answer key stays as it is
-        old = json.loads((RESULTS / "orders.json").read_text())
-        runs = [r for r in old if r["method"] != only] + runs
-        (RESULTS / "orders.json").write_text(json.dumps(runs), encoding="utf-8")
-        return
     (RESULTS / "orders.json").write_text(json.dumps(runs), encoding="utf-8")
     to_check = {t: sorted({i for r in runs if r["topic"] == t for i in r["order"][:5]}) for t in QUESTIONS}
     for ids in to_check.values():
@@ -165,4 +111,4 @@ def score():
 
 
 if __name__ == "__main__":
-    {"pool": pool, "score": score}[sys.argv[1]](*sys.argv[2:])
+    {"pool": pool, "score": score}[sys.argv[1]]()

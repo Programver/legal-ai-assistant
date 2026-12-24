@@ -1,7 +1,10 @@
 # Search test (no OpenAI used)
 
 How many of the right judgments does each search method put near the top?
-Command: `python experiments/search.py pool`, then `score`. Computer: 4 CPU cores, no graphics card.
+Command: `python experiments/search.py pool`, then `score`. It now covers only the two supplied versions. Keyword search
+and the re-rankers did not help, so their code was removed. The full code behind this table is in git commit a1d5b5b, and
+the raw results of all methods are in `orders_all_methods.json`.
+Computer: 4 CPU cores, no graphics card.
 
 - 12 topics, each asked once in everyday words and once in legal words: 24 searches.
 - 46 right judgments for 12 topics, among 230. So "both" counts to 92.
