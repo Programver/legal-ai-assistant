@@ -1,0 +1,32 @@
+{
+ "decisions": [
+  {
+   "document": "matter-a-informal-date@v1",
+   "affected": [],
+   "review": true,
+   "why": "the proactive way always does this"
+  },
+  {
+   "document": "matter-a-bank-update@v1",
+   "affected": [],
+   "review": true,
+   "why": "the proactive way always does this"
+  }
+ ],
+ "review": {
+  "what_changed": "Meera says finance has located a payment advice, but the bank statement entries are still being checked and she cannot confirm the transfer. She is still working toward sending the material on 10 April 2026. [matter-a-bank-update] I updated the saved “bank material” fact to reflect this; the earlier version said she would send the bank entries and any advice by 10 April. [matter-a-meeting] Meera mentions that someone had 18 April in an old diary, but says she has not received a court notice; this does not confirm a hearing date. [matter-a-informal-date] The calendar has no hearing entry or proposed hearing reminder. [calendar]",
+  "next_steps": [
+   {
+    "title": "Verify hearing date",
+    "what": "Ask for the court notice or other confirmation of the hearing date; the 18 April date is only something Meera heard about, not a confirmed hearing date.",
+    "kind": "ask",
+    "owner": null,
+    "due": null,
+    "urgency": "this week",
+    "waits_for": null,
+    "source": "matter-a-informal-date",
+    "saved": "Saved as team_internal."
+   }
+  ]
+ }
+}

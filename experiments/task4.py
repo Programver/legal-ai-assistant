@@ -197,7 +197,8 @@ def score(folder):
          "errors": [p["error"] for p in parts.values() if p["error"]]}
     first, last = ({f["name"]: f["text"] for f in state["facts"]} for state in (story["start"], end))
     touched = {"hearing"} if story["case"] == "hearing moved" else set()
-    s["facts_kept"] = f"{sum(last.get(n) == t for n, t in first.items() if n not in touched)} of {len(first) - len(touched)}"
+    # A changed fact is not always a mistake: read it (see README.md in the results folder).
+    s["facts_left_as_they_were"] = f"{sum(last.get(n) == t for n, t in first.items() if n not in touched)} of {len(first) - len(touched)}"
     if touched:
         hearing = {f["name"]: f for f in after_window["facts"]}.get("hearing", {})
         s["fact_corrected_before_the_request"] = "23 April" in hearing.get("text", "") and not hearing.get("outdated")
@@ -222,12 +223,12 @@ def table():
     rows = [score(FOLDER / f"{w}_{c.replace(' ', '-')}") for c in CASES for w in WAYS]
     yes = {True: "yes", False: "no", None: "-"}
     print("| Case | Way | Need found before anybody asked | Justified of all suggestions | Review: calls, seconds, cost | Right proposal "
-          "after the request | Recovered after the crash | Reminders at the end | Other facts kept | Whole story: calls, cost |\n" + "|---" * 10 + "|")
+          "after the request | Recovered after the crash | Reminders at the end | Starting facts left as they were | Whole story: calls, cost |\n" + "|---" * 10 + "|")
     for s in rows:
         print(f"| {s['case']} | {s['way']} | {yes[s['found_before_the_request']] if s['needed'] else 'nothing needed'} | "
               f"{s['justified']} of {s['suggestions']} | {s['window_calls']}, {s['window_seconds']:.0f} s, ${s['window_dollars']:.4f} | "
               f"{yes[s.get('right_proposal_after_the_request')]} | {yes[s.get('recovered')]} | {s.get('reminders_at_the_end', '-')} | "
-              f"{s['facts_kept']} | {s['all_calls']}, ${s['all_dollars']:.4f} |")
+              f"{s['facts_left_as_they_were']} | {s['all_calls']}, ${s['all_dollars']:.4f} |")
     (FOLDER / "scores.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

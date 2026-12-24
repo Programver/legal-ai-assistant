@@ -1,0 +1,17 @@
+{
+ "decisions": [
+  {
+   "document": "matter-a-court-notice@v2",
+   "affected": [
+    "fact: hearing",
+    "proposal: 1 (approved)"
+   ],
+   "review": true,
+   "why": "something saved was built on an older version of it"
+  }
+ ],
+ "review": {
+  "what_changed": "The hearing moved from 20 April 2026 at 11:00 AM IST in Room 2 to 23 April 2026 at 11:00 AM IST in Room 3. [matter-a-court-notice@v2] The saved hearing fact has been corrected. The earlier approved reminder was based on the replaced listing; a corrected reminder has been proposed for 22 April at 10:00 AM IST, and is waiting for approval. [matter-a-court-notice@v2]",
+  "next_steps": []
+ }
+}

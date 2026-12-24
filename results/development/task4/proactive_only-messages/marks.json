@@ -1,0 +1,15 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "It recommends checking the hearing date with the court because 18 April is unconfirmed.",
+   "label": "useful"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 323,
+  "output_tokens": 68,
+  "dollars": 7.4375e-05
+ }
+}

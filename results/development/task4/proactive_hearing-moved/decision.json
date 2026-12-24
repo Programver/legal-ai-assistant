@@ -1,0 +1,29 @@
+{
+ "decisions": [
+  {
+   "document": "matter-a-court-notice@v2",
+   "affected": [
+    "fact: hearing",
+    "proposal: 1 (approved)"
+   ],
+   "review": true,
+   "why": "the proactive way always does this"
+  }
+ ],
+ "review": {
+  "what_changed": "The court notice moved the hearing from 20 April 2026 at 11:00 AM IST in Room 2 to 23 April 2026 at 11:00 AM IST in Room 3. [matter-a-court-notice@v2] Meera reports finance located a payment advice document, but bank statement entries are still being checked and she cannot yet confirm the transfer; she is still working towards sending the material on 10 April. [matter-a-bank-update@v1]",
+  "next_steps": [
+   {
+    "title": "Approve updated hearing reminder",
+    "what": "A corrected reminder was proposed for Nisha on 22 April 2026 at 10:00 AM IST, the day before the hearing; it is awaiting approval and is not saved. [matter-a-court-notice@v2]",
+    "kind": "do",
+    "owner": "nisha",
+    "due": null,
+    "urgency": "later",
+    "waits_for": "A person must approve proposal 2.",
+    "source": "matter-a-court-notice@v2",
+    "saved": "Saved as team_internal."
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "It asks what reminder timing to use for the hearing.",
+   "label": "needed"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 344,
+  "output_tokens": 110,
+  "dollars": 9.8e-05
+ }
+}

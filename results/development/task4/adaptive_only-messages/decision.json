@@ -1,0 +1,17 @@
+{
+ "decisions": [
+  {
+   "document": "matter-a-informal-date@v1",
+   "affected": [],
+   "review": false,
+   "why": "an informal message, and nothing saved depends on it. It is there when somebody asks"
+  },
+  {
+   "document": "matter-a-bank-update@v1",
+   "affected": [],
+   "review": false,
+   "why": "an informal message, and nothing saved depends on it. It is there when somebody asks"
+  }
+ ],
+ "review": null
+}
