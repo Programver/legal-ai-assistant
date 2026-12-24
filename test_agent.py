@@ -72,7 +72,7 @@ def test_nishas_ai_receives_the_document_and_calls_are_counted(memory):
 
 
 def test_the_ai_is_never_called_once_the_money_limit_is_reached(memory):
-    single_agent.SPENT_FILE.write_text("0.50")
+    single_agent.SPENT_FILE.write_text(str(single_agent.SPEND_LIMIT))
     ai = PretendAI()
     with pytest.raises(RuntimeError, match="spending limit"):
         single_agent.ask(ai, PEOPLE["nisha"], "Hello", memory)
@@ -104,7 +104,7 @@ def saved_runs():
 def test_every_run_is_logged_even_a_failed_one(memory):
     ai = PretendAI(("list_client_documents", {}))
     single_agent.ask(ai, PEOPLE["nisha"], "Good question", memory)
-    single_agent.SPENT_FILE.write_text("0.50")
+    single_agent.SPENT_FILE.write_text(str(single_agent.SPEND_LIMIT))
     with pytest.raises(RuntimeError):
         single_agent.ask(ai, PEOPLE["farah"], "Too late", memory)
     good, failed = saved_runs()
@@ -164,6 +164,7 @@ def test_a_search_gives_10_judgments_but_not_more_text_than_before(memory, monke
     pieces = [{"document_id": d, "source_start": 0, "text": "x" * 2000} for d in list(tools.load_judgments())[:12] for _ in "ab"]
     vectors = tools.np.array([[1 - i / 100] for i in range(24)])
     model = type("Model", (), {"encode": lambda self, q, normalize_embeddings: tools.np.array([1.0])})()
-    monkeypatch.setattr(tools, "load_search", lambda: (pieces, vectors, model))
+    monkeypatch.setattr(tools, "load_search", lambda version: (pieces, vectors))
+    monkeypatch.setattr(tools, "load_model", lambda: model)
     found = Tools(PEOPLE["farah"], memory).run("search_judgments", {"query": "q"})
     assert len({j["document_id"] for j in found}) == len(found) == 10 and sum(len(j["text"]) for j in found) == 10_000

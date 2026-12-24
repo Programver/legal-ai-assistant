@@ -49,22 +49,28 @@ def load_analysis(name):
 
 
 @cache
-def load_search():
-    """The 3,262 text pieces, their saved numbers, and the model that turns a question into numbers."""
+def load_model():
+    """The model that turns a question into numbers."""
     from sentence_transformers import SentenceTransformer
     with open(DATA + "rag/encoder.json", encoding="utf-8") as f:
         settings = json.load(f)
-    model = SentenceTransformer(settings["model_id"], device="cpu",
-                                revision=settings["compatible_query_encoder_revision"])
-    vectors = np.load(DATA + "rag/plain/embeddings.npy")
-    vectors = vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
-    return read_lines("rag/plain/chunks.jsonl"), vectors, model
+    return SentenceTransformer(settings["model_id"], device="cpu", revision=settings["compatible_query_encoder_revision"])
+
+
+@cache
+def load_search(version="plain"):
+    """The 3,262 text pieces and their saved numbers. There are two supplied versions: "plain" and "metadata"."""
+    vectors = np.load(DATA + f"rag/{version}/embeddings.npy")
+    return read_lines(f"rag/{version}/chunks.jsonl"), vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
 
 
 # ---- the tools ----
 
 class Tools:
-    def __init__(self, person, memory):
+    def __init__(self, person, memory, search="plain", shown=10, passage=1000, searches=None):
+        """search: which supplied search version. shown, passage: how many judgments a search shows, and how many
+        characters of each. searches: how many searches are allowed, None for no limit."""
+        self.search, self.shown, self.passage, self.searches_left = search, shown, passage, searches
         self.person = person
         self.memory = memory
         self.actions = Actions(memory)
@@ -113,16 +119,20 @@ class Tools:
 
     def search_judgments(self, query):
         """Find the 10 judgments closest in meaning, with a short passage each. With 5, too many good ones were missed."""
-        chunks, vectors, model = load_search()
-        scores = vectors @ model.encode(query, normalize_embeddings=True)
+        if self.searches_left is not None:
+            if self.searches_left == 0:
+                return "No more searches are allowed. Work with what you have found."
+            self.searches_left -= 1
+        chunks, vectors = load_search(self.search)
+        scores = vectors @ load_model().encode(query, normalize_embeddings=True)
         found = {}
         for i in np.argsort(-scores):
             c = chunks[i]
             if c["document_id"] not in found:  # only the best piece of each judgment
                 found[c["document_id"]] = {"document_id": c["document_id"], "score": round(float(scores[i]), 3),
                                            "title": load_judgments()[c["document_id"]]["title"],
-                                           "start": c["source_start"], "text": c["text"][:1000]}
-            if len(found) == 10:
+                                           "start": c["source_start"], "text": c["text"][:self.passage]}
+            if len(found) == self.shown:
                 return list(found.values())
 
     def read_judgment(self, document_id, start=0):
