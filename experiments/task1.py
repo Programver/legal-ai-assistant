@@ -1,4 +1,4 @@
-"""Task 1: three ways to organise the work, on three requests of different size.
+"""Task 1: three ways to organise the work, on requests of different size.
 
     python experiments/task1.py --folder results/development/task1 [--trials 1] [--only brief] [--systems single]
 
@@ -88,7 +88,8 @@ def score(case, run):
         "useful_selections": sum(k in case["useful"] for k in kinds), "selections": len(kinds),
         "needed_found": sum(any(k in group for k in kinds) for group in case["needed"]), "needed": len(case["needed"]),
         "repeated_calls": len(calls) - len(set(calls)), "steps_done": len(begun),
-        "plan_changes": sum(e["event"] == "plan_changed" for e in run["events"]),
+        "reviews": sum(e["event"] == "review" for e in run["events"]),
+        "gaps_found": sum(len(e["steps"]) for e in run["events"] if e["event"] == "review"),
         "ai_calls": run["used"]["ai_calls"], "tool_calls": len(steps), "input_tokens": run["used"]["input_tokens"],
         "output_tokens": run["used"]["output_tokens"], "dollars": round(run["used"]["dollars"], 6), "seconds": run["seconds"]}
 
@@ -118,4 +119,6 @@ if __name__ == "__main__":
     jobs = [(a.folder.resolve(), n, s, t) for t in range(1, a.trials + 1) for n in a.only for s in a.systems]
     with ThreadPoolExecutor(3) as pool:  # three runs at a time, the same for every system
         rows = list(pool.map(lambda j: run_one(*j), jobs))
-    (a.folder / "scores.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    scores, new = a.folder / "scores.json", {r["file"] for r in rows}
+    old = json.loads(scores.read_text()) if scores.exists() else []
+    scores.write_text(json.dumps([r for r in old if r["file"] not in new] + rows, ensure_ascii=False, indent=1), encoding="utf-8")

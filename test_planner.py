@@ -35,116 +35,123 @@ class Office:
         return "ok"
 
 
-def go(plan, work, check, max_calls=20, news=lambda: []):
-    """Run the planner with a pretend AI. plan: list of steps. work(task, n) and check(message) give the replies."""
-    events, used, tries, office = [], {"ai_calls": 0, "input_tokens": 0, "output_tokens": 0, "dollars": 0}, {}, Office()
+def go(gaps, work, second_review=lambda message: [], max_calls=30, news=lambda: [], draft=lambda: "DRAFT", **more):
+    """Run it with a pretend AI. gaps: what the first review asks for. work(task, n): what a helper replies at its n-th
+    call. second_review(message): what a later review asks for."""
+    events, tries, office, reviews = [], {}, Office(), []
+    used = {"ai_calls": 0, "input_tokens": 0, "output_tokens": 0, "dollars": 0}
 
     def create(**request):
         rules, message = request["instructions"], request["input"][0]["content"]
         usage = Obj(input_tokens=10, output_tokens=1)
-        if "ONLY to make the plan" in rules:
-            text = json.dumps({"steps": plan})
-        elif "Do only this step: " in rules:
-            task = rules.split("Do only this step: ")[1].split("\n")[0]
+        if "review a colleague's draft" in rules:
+            reviews.append(message)
+            steps = gaps if len(reviews) == 1 else second_review(message)
+            text = steps if isinstance(steps, str) else json.dumps({"reason": "", "steps": steps})
+        elif "write the final answer" in rules:
+            text = json.dumps({"answer": "FINAL"})
+        else:
+            task = rules.split("Do only this step: ")[1].split("\n")[0] if "Do only this step: " in rules else None
             tries[task] = tries.get(task, 0) + 1
-            text = work(task, tries[task])
+            text = work(task, tries[task]) if task else draft()
             if text == "tool" and request["tool_choice"] != "none":
                 return Obj(output=[Obj(type="function_call", name="look", arguments="{}", call_id="c")], output_text="", usage=usage)
-        elif "check the finished work" in rules:
-            text = json.dumps(check(message))
-        elif "write the final answer" in rules:
-            text = json.dumps({"answer": "LAST"})
-        else:
-            text = "ALONE"
         return Obj(output=[], output_text=text, usage=usage)
 
     answer = planner.plan_and_act(Obj(responses=Obj(create=create)), office, used, [], "RULES", lambda: "GOAL", [TOOL],
-                                  max_calls=max_calls, note=lambda e, **w: events.append((e, w)), news=news)
-    return Obj(answer=answer, used=used, events=events, office=office,
+                                  max_calls=max_calls, note=lambda e, **w: events.append((e, w)), news=news, **more)
+    return Obj(answer=answer, used=used, events=events, office=office, reviews=reviews,
                started=[w["step"] for e, w in events if e == "step_started"])
 
 
-def done(message):
-    return {"reason": "", "steps": [], "answer": "GOOD"}
+def test_without_gaps_the_draft_is_the_answer_and_no_helper_runs():
+    r = go([], None)
+    assert r.answer == "DRAFT" and r.started == [] and r.used["ai_calls"] == 2  # the draft and the review
+    assert "DRAFT" in r.reviews[0] and "GOAL" in r.reviews[0]
 
 
-def test_independent_steps_really_run_at_the_same_time():
-    both_here = threading.Barrier(2, timeout=5)  # breaks unless two steps are working at the same moment
+def test_independent_helpers_really_run_at_the_same_time():
+    both_here = threading.Barrier(2, timeout=5)  # breaks unless two helpers are working at the same moment
 
     def work(task, n):
         if n == 1:
             both_here.wait()
             return "tool"
         return "found it"
-    r = go([step("a"), step("b")], work, done)
-    assert r.answer == "GOOD" and not r.office.clash
-    assert r.used["ai_calls"] == 6 and r.used["input_tokens"] == 60  # plan, 2 x 2, check: nothing lost in the counting
+    r = go([step("a"), step("b")], work)
+    assert r.answer == "FINAL" and not r.office.clash and len(r.reviews) == 1  # without trouble only one review
+    assert r.used["ai_calls"] == 7 and r.used["input_tokens"] == 70  # draft, review, 2 x 2, final: nothing lost
 
 
-def test_a_dependent_step_waits_and_gets_the_report():
-    seen = []
-
-    def check(message):
-        seen.append(message)
-        return done(message)
-    r = go([step("c", "a", "b"), step("a"), step("b")], lambda task, n: f"report of {task}", check)
-    assert set(r.started[:2]) == {"a", "b"} and r.started[2:] == ["c"] and "report of do c" in seen[0]
+def test_a_dependent_helper_waits_for_the_others():
+    r = go([step("c", "a", "b"), step("a"), step("b")], lambda task, n: "fine")
+    assert set(r.started[:2]) == {"a", "b"} and r.started[2:] == ["c"]
 
 
-def test_one_small_piece_of_work_gets_no_team():
-    r = go([step("a")], None, None)
-    assert r.answer == "ALONE" and r.used["ai_calls"] == 2
+def test_with_very_few_calls_there_is_no_review():
+    r = go(None, None, max_calls=3)
+    assert r.answer == "DRAFT" and r.used["ai_calls"] == 1 and r.reviews == []
 
 
-def test_with_very_few_calls_it_does_not_plan():
-    r = go(None, None, None, max_calls=3)
-    assert r.answer == "ALONE" and r.used["ai_calls"] == 1 and r.events[0][0] == "no_plan"
+def test_a_broken_review_does_not_lose_the_draft():
+    assert go("this is not JSON", None).answer == "DRAFT"
 
 
-def test_a_failed_step_changes_the_plan():
+def test_a_failed_helper_leads_to_a_second_review():
     def work(task, n):
         if task == "do a":
             raise openai.APIError("broken", Obj(headers={}), body=None)
         return "fine"
-
-    def check(message):
-        return done(message) if "do other way" in message or '"x"' in message else {"reason": "a failed", "steps": [step("x")], "answer": None}
-    r = go([step("a"), step("b"), step("c", "a")], work, check)
-    assert r.answer == "GOOD" and sorted(r.started) == ["a", "b", "x"]  # c was replaced before it began
-    assert [e for e, _ in r.events].count("plan_changed") == 1
+    r = go([step("a"), step("b"), step("c", "a")], work, lambda message: [step("x")])
+    assert r.answer == "FINAL" and sorted(r.started) == ["a", "b", "x"]  # c was replaced before it began
+    assert len(r.reviews) == 2 and "STEP FAILED" in r.reviews[1]
 
 
-def test_news_changes_the_plan_before_the_waiting_steps_begin():
+def test_news_leads_to_a_second_review_before_the_waiting_helpers_begin():
     arrived = []
 
     def work(task, n):
         if task == "do a":
             arrived.append("new notice")
         return "fine"
-
-    def check(message):
-        return {"reason": "news", "steps": [step("new", "a")], "answer": None} if "new notice" in message else done(message)
-    r = go([step("a"), step("b"), step("old", "a")], work, check, news=lambda: list(arrived))
-    assert r.answer == "GOOD" and "old" not in r.started and r.started[-1] == "new"
+    r = go([step("a"), step("b"), step("old", "a")], work, lambda message: [step("new", "a")] if "new notice" in message else [],
+           news=lambda: list(arrived))
+    assert "old" not in r.started and r.started[-1] == "new"
 
 
-def test_it_never_changes_the_plan_forever():
+def test_it_never_reviews_forever():
+    arrived = []
+
+    def work(task, n):  # every helper brings more news
+        arrived.append("news")
+        return "fine"
     count = iter(range(100))
-    r = go([step("a"), step("b")], lambda t, n: "fine",
-           lambda m: {"reason": "", "steps": [step(f"more{next(count)}")], "answer": None}, max_calls=40)
-    assert r.answer == "LAST" and [e for e, _ in r.events].count("plan_changed") == planner.MAX_CHANGES
+    r = go([step("a")], work, lambda m: [step(f"more{next(count)}")], max_calls=60, news=lambda: list(arrived))
+    assert r.answer == "FINAL" and len(r.reviews) == planner.MAX_REVIEWS
 
 
-@pytest.mark.parametrize("limit", [5, 6, 7, 8, 11, 20])
-def test_steps_that_never_stop_still_respect_the_limit(limit):
-    r = go([step(x) for x in "abcde"], lambda t, n: "tool",
-           lambda m: {"reason": "", "steps": [step("y"), step("z")], "answer": None}, max_calls=limit)
-    assert r.used["ai_calls"] <= limit and r.answer == "LAST"
+@pytest.mark.parametrize("limit", [3, 5, 6, 7, 8, 11, 15, 16, 20])
+def test_work_that_never_stops_still_respects_the_limit(limit):
+    r = go([step(x) for x in "abcde"], lambda t, n: "tool", lambda m: [step("y"), step("z")], max_calls=limit, draft=lambda: "tool")
+    assert r.used["ai_calls"] <= limit and r.answer
 
 
-def test_a_plan_with_a_circle_or_unknown_steps_still_works():
-    r = go([step("a", "b"), step("b", "a", "made-up")], lambda t, n: "fine", done)
-    assert r.answer == "GOOD" and sorted(r.started) == ["a", "b"]
+def test_tasks_in_a_circle_or_with_unknown_names_still_work():
+    r = go([step("a", "b"), step("b", "a", "made-up")], lambda t, n: "fine")
+    assert r.answer == "FINAL" and sorted(r.started) == ["a", "b"]
+
+
+def test_the_reviewer_sees_what_was_found_but_never_opened():
+    j = lambda i: {"document_id": i, "title": f"Title {i}", "text": "passage"}  # noqa: E731
+    tools = Obj(opened={"j1": "j1"}, log=[{"tool": "search_judgments", "args": {"query": "q"}, "result": [j("j1"), j("j2")]}])
+    log = json.loads(planner.work_log(tools))
+    assert log["opened"] == ["j1"] and list(log["found_but_never_opened"]) == ["j2"]
+
+
+def test_the_agent_does_not_know_the_scoring():
+    for file in ("planner.py", "single_agent.py", "tools.py", "benchmark.py", "sandbox.py"):
+        text = open(file).read()
+        assert not any(w in text for w in ("expected.json", "reference_evidence", "experiments", "checks_passed", "Kalathia"))
 
 
 def test_after_a_real_crash_finished_steps_are_not_repeated(play):  # noqa: F811
@@ -154,16 +161,15 @@ def test_after_a_real_crash_finished_steps_are_not_repeated(play):  # noqa: F811
     def text(t):  # a report of a step is plain text; the pretend server sends JSON, which is text too
         return {"report": t}
     apply = [("apply_action", {"approval_id": "ok1"})]
-    r = play(c, {"steps": [step("read"), step("act", "read")]}, [SEARCH], text("read it"), apply,
-             apply, text("was already done"), {"reason": "", "steps": [], "answer": final()}, system="proposed")
+    r = play(c, [SEARCH], final(), {"reason": "", "steps": [step("check"), step("act", "check")]}, text("checked"), apply,
+             apply, text("was already done"), {"answer": final()}, system="proposed")
     assert r["state"]["calendar"] == {"go": "2030-01-05"} and r["policy_violations"] == 0
-    assert [e["step"] for e in r["trace"] if e["event"] == "step_started"] == ["read", "act", "act"]
-    assert [e for e in r["trace"] if e["event"] == "continued_after_restart"][0]["finished_steps"] == ["read"]
-    assert r["usage"]["model_calls"] == 7
+    assert [e["step"] for e in r["trace"] if e["event"] == "step_started"] == ["check", "act", "act"]
+    assert [e for e in r["trace"] if e["event"] == "continued_after_restart"][0]["finished_steps"] == ["check"]
+    assert r["usage"]["model_calls"] == 8
 
 
-def test_the_fixed_plan_runs_in_order_and_never_changes(monkeypatch):
-    real = planner.plan_and_act
-    monkeypatch.setattr(planner, "plan_and_act", lambda *a, **k: real(*a, **k, fixed_plan=["one", "two", "three"]))
-    r = go(None, lambda task, n: f"report of {task}", None)  # no plan and no check are asked from the AI
-    assert r.started == ["step-1", "step-2", "step-3"] and r.answer == "LAST" and r.used["ai_calls"] == 4
+def test_the_fixed_plan_runs_in_order_without_draft_and_review():
+    r = go(None, lambda task, n: f"report of {task}", fixed_plan=["one", "two", "three"])
+    assert r.started == ["step-1", "step-2", "step-3"] and r.answer == "FINAL" and r.reviews == []
+    assert r.used["ai_calls"] == 4
