@@ -109,6 +109,7 @@ def test_every_run_is_logged_even_a_failed_one(memory):
         single_agent.ask(ai, PEOPLE["farah"], "Too late", memory)
     good, failed = saved_runs()
     assert good["answer"] == "done" and good["steps"][1]["tool"] == "list_client_documents" and good["used"]["ai_calls"] == 2
+    assert good["seconds"] is not None and good["steps"][1]["time"] and good["saved_after"]["calendar"]
     assert failed["person"] == "farah" and failed["answer"] is None and "spending limit" in failed["error"]
 
 
