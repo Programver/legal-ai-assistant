@@ -59,4 +59,6 @@ calls, so there is no review: the simple agent sometimes forgets to prepare the 
 Practice runs for Task 1: [planning first](../../results/development/task1/README.md) (9 runs) and
 [with the reviewer](../../results/development/task1_reviewer/README.md) (13 runs).
 
-The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.2877.
+Practice runs for Task 3 are in [results/development/task3](../../results/development/task3/README.md): 10 investigations.
+
+The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.4595.

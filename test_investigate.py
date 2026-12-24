@@ -68,6 +68,13 @@ def test_a_quote_is_found_in_spite_of_spaces_and_signs():
     assert text[slice(*place)] == 'No\nDue   Certificate," and' and investigate.find("yes", text) is None
 
 
+def test_joined_letters_count_as_two():
+    """Some client documents write fi and fl as one sign. Before this was handled, correct quotes were rejected."""
+    text = "Two con\ufb02icting accounts of the certi\ufb01cate."
+    place = investigate.find("conflicting accounts of the certificate", text)
+    assert text[slice(*place)] == "con\ufb02icting accounts of the certi\ufb01cate"
+
+
 def test_it_knows_who_is_speaking():
     assert investigate.who_speaks(KALATHIA, REAL) == "legal principle"
     assert investigate.who_speaks(KALATHIA, "the question involved was whether a dispute raised by an insured") == "earlier case relied on"

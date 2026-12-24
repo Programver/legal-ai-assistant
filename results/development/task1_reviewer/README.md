@@ -38,3 +38,16 @@ if they do not need each other). The earlier version, which planned first, is in
 4. It can miss a gap. In brief run 1 it judged that the unopened judgment (Kalathia) was not clearly relevant.
 5. It cannot see what the search never returned. No search of any system returned Jai Dev Gupta, so nobody found it.
 6. In brief run 2 two helpers worked at the same time. One of them repaired a saved fact that mixed both parties' claims.
+
+## Correction, 24 December: the list for "new" was incomplete
+
+Six judgments in the library fit the back wages question, but our list had only three. The scores above used the short
+list and stay as they are. The same saved answers, marked with the full list (12 points, `experiments/task1.py`):
+
+| Run | Full list |
+|---|---|
+| single, run 1 | 0 of 12 |
+| single, run 2 | 6 of 12 |
+| adaptive, run 1 | 6 of 12 |
+| adaptive, run 2 | 4 of 12 |
+| fixed, run 1 | 6 of 12 |

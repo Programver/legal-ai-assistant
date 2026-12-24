@@ -1,7 +1,8 @@
 """Task 3: three ways to investigate, on the assignment's questions R01 and R02.
 
     python experiments/task3.py run     # does the runs that are not there yet, and marks them
-    python experiments/task3.py table   # shows the results
+    python experiments/task3.py recheck # repeats only the check and the marks, on the saved reports (see README there)
+    python experiments/task3.py table [folder]   # shows the results
 
 Only this file reads research/reference_evidence.json, after a run is finished. The marks come from
 - code: are the quotes real, were the reference passages used, whose words are they;
@@ -21,13 +22,14 @@ sys.path.insert(0, str(ROOT))
 from openai import OpenAI  # noqa: E402
 
 from guard import load_people  # noqa: E402
-from investigate import find, investigate  # noqa: E402
+from investigate import check, find, investigate  # noqa: E402
 from memory import Memory  # noqa: E402
 from planner import record  # noqa: E402
 from single_agent import call_ai  # noqa: E402
-from tools import load_judgments, load_model, read_lines  # noqa: E402
+from tools import Tools, load_judgments, load_model, read_lines  # noqa: E402
 
 FOLDER = ROOT / "results" / "development" / "task3"
+AFTER_FIX = FOLDER / "after_fix"
 
 # name: (way, search settings). The main comparison is the first three. The last two change only the search. They use the
 # way "once", because there everything depends on one search.
@@ -95,6 +97,26 @@ def run_one(name, q):
         file.write_text(json.dumps(run, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def recheck_one(file):
+    """The same investigation, but checked again with the corrected quote finder. The old file stays as it is."""
+    run, new_file = json.loads(file.read_text()), AFTER_FIX / file.name
+    question = next(q for q in read_lines("research/questions.jsonl") if q["question_id"] == file.name[:3])
+    report = run["report"]
+    report["claims"] = [{k: c[k] for k in ("claim", "side", "source", "quote")} for c in report["claims"] + report["rejected_claims"]]
+    report["conclusion"] = report.pop("conclusion_before_check")
+    del report["rejected_claims"], run["marks"]
+    with tempfile.TemporaryDirectory() as clean:
+        tools = Tools(load_people()[question["actor_id"]], office_for(question, Path(clean)))
+        for s in run["steps"]:  # what was opened in the original run
+            if s["tool"] in ("read_client_document", "read_judgment") or s["args"].get("role"):
+                tools.opened[s["args"]["document_id"]] = True
+        run["recheck_used"] = {"ai_calls": 0, "input_tokens": 0, "output_tokens": 0, "dollars": 0}
+        check(OpenAI(max_retries=0), tools, report, run["recheck_used"])
+    run["marks"] = mark(report, question["question_id"])
+    AFTER_FIX.mkdir(exist_ok=True)
+    new_file.write_text(json.dumps(run, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def mark(report, question_id):
     ref, _ = reference(question_id)
     findings, claims = [f["finding"] for f in ref["required_findings"]], [c["claim"] for c in ref["checked_claims"]]
@@ -148,14 +170,14 @@ def score(run, question_id):
         "seconds": run["seconds"], "dollars": run["used"]["dollars"], "marking_dollars": marks["used"]["dollars"]}
 
 
-def table():
+def table(folder=FOLDER):
     print("| Way | Question | Findings stated (+ partly) | Wrong claims accepted | Right claims not accepted | Reference judgments "
           "cited | Reference passages used | Links followed | Claims published of written | Quotes not real | AI calls | Tokens | "
           "Seconds | Cost |\n" + "|---" * 14 + "|")
     rows = []
     for name in RUNS:
         for question_id in ("R01", "R02"):
-            file = FOLDER / f"{question_id}_{name.replace(', ', '_').replace(' ', '-')}.json"
+            file = folder / f"{question_id}_{name.replace(', ', '_').replace(' ', '-')}.json"
             run = json.loads(file.read_text())
             if not run["report"]:
                 print(f"| {name} | {question_id} | FAILED: {run['error']} |")
@@ -168,7 +190,7 @@ def table():
                   f"{s['reference_passages']} | {s['links_followed']} of {s['links']} | {s['claims_published']} of "
                   f"{s['claims_written']} | {s['quotes_not_real']} | {s['ai_calls']} | {s['tokens']} | {s['seconds']:.0f} | "
                   f"{s['dollars']:.4f} |")
-    (FOLDER / "scores.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    (folder / "scores.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":
@@ -177,4 +199,7 @@ if __name__ == "__main__":
         questions = [q for q in read_lines("research/questions.jsonl") if q["question_id"] in ("R01", "R02")]
         with ThreadPoolExecutor(3) as pool:
             list(pool.map(lambda job: run_one(*job), [(name, q) for name in RUNS for q in questions]))
-    table()
+    if sys.argv[1] == "recheck":
+        with ThreadPoolExecutor(5) as pool:
+            list(pool.map(recheck_one, sorted(FOLDER.glob("R0*.json"))))
+    table(Path(sys.argv[2]) if len(sys.argv) > 2 else AFTER_FIX if sys.argv[1] == "recheck" else FOLDER)

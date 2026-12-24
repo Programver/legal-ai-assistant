@@ -6,6 +6,7 @@
 """
 import json
 from datetime import datetime, timezone
+from unicodedata import normalize
 
 from guard import may_read
 from planner import plan_and_act, record
@@ -63,12 +64,16 @@ CHECK = {"type": "json_schema", "name": "check", "strict": True, "schema": recor
 
 # ---- the check ----
 
+def letters(text):
+    """Every letter and digit in lower case, with its position. The one sign \ufb01 counts as f and i."""
+    return [(small, i) for i, c in enumerate(text) for small in normalize("NFKC", c).lower() if small.isalnum()]
+
+
 def find(quote, text):
     """Where the quote stands in the text, ignoring spaces, punctuation and capital letters. None if it is not there."""
-    letters = [i for i, c in enumerate(text) if c.isalnum()]
-    wanted = "".join(c for c in quote if c.isalnum()).lower()
-    at = "".join(text[i].lower()[0] for i in letters).find(wanted) if wanted else -1
-    return None if at < 0 else (letters[at], letters[at + len(wanted) - 1] + 1)
+    there, wanted = letters(text), "".join(c for c, _ in letters(quote))
+    at = "".join(c for c, _ in there).find(wanted) if wanted else -1
+    return None if at < 0 else (there[at][1], there[at + len(wanted) - 1][1] + 1)
 
 
 def who_speaks(document_id, quote):
