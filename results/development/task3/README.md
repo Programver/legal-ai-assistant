@@ -55,8 +55,9 @@ First results, before the fix:
 2. "gaps" did best: it cited all reference judgments, accepted all right claims and stated 5 of 6 findings. It also cost the
    most: $0.056 for both questions, against $0.029 for "sides" and $0.021 for "once".
 3. In both questions the reviewer noticed a judgment that was found but not opened, and sent a helper to read it.
-4. We were wrong about "sides". It stated only 2 of 6 findings, because its short reports lost details on the way to the
-   final answer.
+4. We were wrong about "sides". It stated only 2 of 6 findings. We looked for the reason in the saved reports: in R02 at
+   least one side wrote about economic pressure and negotiated settlements, but the referee and the final report left it out.
+   In R01 neither side found the missing point. This is one run for each question, so it is an observation, not a proof.
 5. "metadata" search cited more reference judgments than "plain" on R01 (4 against 3) and the same number on R02, but its
    reports stated fewer findings. No clear winner.
 6. Ten short results or five long ones: the same number of findings (4 of 6). Five long ones cited one more reference
