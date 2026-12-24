@@ -1,5 +1,6 @@
 """The tools the AI may use. Every tool call goes through Tools.run()."""
 import json
+from datetime import datetime, timezone
 from functools import cache
 
 import numpy as np
@@ -71,7 +72,7 @@ class Tools:
             result = f"Tool error: {type(e).__name__}: {e}"
         except TimeoutError:
             result = "No reply came back. It may or may not have been saved. Look at the calendar before doing anything."
-        self.log.append({"tool": name, "args": args, "result": result})
+        self.log.append({"time": datetime.now(timezone.utc).isoformat(), "tool": name, "args": args, "result": result})
         return result
 
     def list_client_documents(self):

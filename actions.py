@@ -60,6 +60,10 @@ class Actions:
                 "proposals": [{"number": r["number"], "status": r["status"], **show(r)}
                               for r in self.rows("proposals", person)]}
 
+    def everything(self):
+        """The whole calendar and all proposals, for the log. Never shown to the AI."""
+        return {t: [dict(r) for r in self.db.execute(f"SELECT * FROM {t}")] for t in ("calendar", "proposals")}
+
     # ---- step 1: propose ----
 
     def propose(self, person, details, source, most_secret_seen="team_internal"):
