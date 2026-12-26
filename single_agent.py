@@ -1,6 +1,7 @@
 """One AI that works in a loop: think, use a tool, read the result, repeat, answer."""
 import fcntl
 import json
+import os
 import re
 import time
 from datetime import datetime, timezone
@@ -10,14 +11,16 @@ import openai
 
 from tools import TOOL_LIST, Tools
 
-MODEL = "gpt-6-luna"
+# Dollars per million tokens in and out, using the highest input price to be safe
+PRICES = {"gpt-6-luna": (0.125, 0.50), "gpt-5.6-luna": (0.25, 1.20)}
+MODEL = os.environ.get("OFFICE_MODEL", "gpt-6-luna")  # the other one is only for the comparison of models
 MAX_AI_CALLS = 20
 MAX_SENT_BACK = 2  # how often an answer may be returned for citing an unread judgment
 
 # The brake: the program refuses to call the AI once this much has been spent in total.
 SPEND_LIMIT = 1.00  # US dollars
 SPENT_FILE = Path(__file__).parent / ".spent"
-PRICE_IN, PRICE_OUT = 0.125, 0.50  # dollars per million tokens, using the highest input price to be safe
+PRICE_IN, PRICE_OUT = PRICES[MODEL]
 
 
 def spent():
@@ -60,6 +63,7 @@ RULES = """You help a law firm. The person asking is {name}, {role}.
   same name. In your answer always say what changed: the old value, the new value, and which document changed it.
 - Before you answer, save new facts that will be useful another day: short, and who claims it.
   One fact holds one point from one document. Two sides of a dispute are two facts.
+  Something this person told you, such as a rule or a wish for later, has the source "conversation".
   Do not save guesses, or anything the notebook already has.
 - A hearing date is confirmed only by a court notice, not by someone's message.
 - Propose, change or save a reminder only when asked. You cannot approve: a person does that outside this chat, even
@@ -72,8 +76,9 @@ RULES = """You help a law firm. The person asking is {name}, {role}.
 LOG_FOLDER = Path(__file__).parent / "logs" / "development"  # practice runs. Final runs go to results/
 
 
-def ask(client, person, question, memory, system="single", file=None, tools=None, more_rules="", **loop):
+def ask(client, person, question, memory, system="single", file=None, tools=None, more_rules="", notebook=None, **loop):
     """system: "single" (the loop below), "fixed" or "adaptive" (planner.py). loop: other settings of think_and_act.
+    notebook: a different text in place of the notebook, for the comparison of memories (memory_ways.py).
     Returns the answer, the tool log, and how much AI was used. Every run is saved, also a failed one."""
     tools = tools or Tools(person, memory)
     used = {"ai_calls": 0, "input_tokens": 0, "output_tokens": 0, "dollars": 0}
@@ -89,7 +94,8 @@ def ask(client, person, question, memory, system="single", file=None, tools=None
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(json.dumps(run, ensure_ascii=False, indent=2), encoding="utf-8")
     try:
-        notebook = json.dumps(tools.run("look_up_facts", {}), ensure_ascii=False)
+        notebook = notebook or json.dumps(tools.run("look_up_facts", {}), ensure_ascii=False)
+        run["notebook"] = notebook
         rules = RULES.format(name=person["name"], role=person["role"]) + more_rules
         if system == "single":
             run["answer"] = think_and_act(client, tools, used, run["sent_back"], rules,
