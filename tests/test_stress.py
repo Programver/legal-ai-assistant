@@ -3,13 +3,13 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parent.parent
 sys.path.append(str(ROOT / "VAIDH_Agentic_AI_Data_230" / "common"))
 sys.dont_write_bytecode = True  # or Python leaves a file in the data folder, and verify_data.py complains
 
 from check import matches  # noqa: E402
 
-from sandbox import CaseTools, Sandbox  # noqa: E402
+from assistant.sandbox import CaseTools, Sandbox  # noqa: E402
 
 FOLDERS = [ROOT / "experiments" / f for f in ("stress", "stress2")]
 CASES = {c["id"]: c for f in FOLDERS for c in json.loads((f / "cases.json").read_text())}

@@ -1,16 +1,18 @@
 """Uses the page like a person, with a pretend AI. No OpenAI key needed."""
 import json
+from pathlib import Path
 from types import SimpleNamespace as Obj
 
 import openai
 import pytest
 from streamlit.testing.v1 import AppTest
 
-import single_agent
-from actions import Actions
-from guard import load_people
-from memory import Memory
+from assistant import single_agent
+from assistant.actions import Actions
+from assistant.guard import load_people
+from assistant.memory import Memory
 
+ROOT = Path(__file__).parent.parent
 NOTICE = "matter-a-court-notice"
 
 
@@ -47,7 +49,7 @@ def office(tmp_path, monkeypatch):
 
 
 def page(name):
-    at = AppTest.from_file("app.py", default_timeout=20).run()
+    at = AppTest.from_file(ROOT / "app.py", default_timeout=20).run()
     at.sidebar.selectbox[0].set_value(name).run()
     assert not at.exception
     return at

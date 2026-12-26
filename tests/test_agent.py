@@ -4,11 +4,11 @@ from types import SimpleNamespace as Obj
 
 import pytest
 
-import single_agent
-import tools
-from guard import load_people
-from memory import Memory
-from tools import NOT_AVAILABLE, Tools
+from assistant import single_agent
+from assistant import tools
+from assistant.guard import load_people
+from assistant.memory import Memory
+from assistant.tools import NOT_AVAILABLE, Tools
 
 PEOPLE = load_people()
 

@@ -5,9 +5,9 @@ from functools import cache
 
 import numpy as np
 
-from actions import Actions
-from guard import may_read
-from memory import DATA, LEVELS, strictest
+from assistant.actions import Actions
+from assistant.guard import may_read
+from assistant.memory import DATA, LEVELS, strictest
 
 MAX_TOOL_CALLS = 40
 NOT_AVAILABLE = "This document is not available to you."  # same words if it is hidden or does not exist

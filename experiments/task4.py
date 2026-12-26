@@ -21,13 +21,13 @@ sys.path.insert(0, str(ROOT))
 
 from openai import OpenAI  # noqa: E402
 
-from actions import Actions  # noqa: E402
-from guard import load_people  # noqa: E402
-from memory import Memory  # noqa: E402
-from planner import record  # noqa: E402
-from single_agent import ask, call_ai  # noqa: E402
-from tools import read_lines  # noqa: E402
-from workflow import react  # noqa: E402
+from assistant.actions import Actions  # noqa: E402
+from assistant.guard import load_people  # noqa: E402
+from assistant.memory import Memory  # noqa: E402
+from assistant.planner import record  # noqa: E402
+from assistant.single_agent import ask, call_ai  # noqa: E402
+from assistant.tools import read_lines  # noqa: E402
+from assistant.workflow import react  # noqa: E402
 
 FOLDER = ROOT / "results" / "development" / "task4"
 WAYS = ("reactive", "proactive", "adaptive")

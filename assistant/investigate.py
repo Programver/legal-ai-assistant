@@ -8,10 +8,10 @@ import json
 from datetime import datetime, timezone
 from unicodedata import normalize
 
-from guard import may_read
-from planner import plan_and_act, record
-from single_agent import MAX_AI_CALLS, MODEL, call_ai, think_and_act
-from tools import ROLES, TOOL_LIST, Tools, load_analysis, load_judgments
+from assistant.guard import may_read
+from assistant.planner import plan_and_act, record
+from assistant.single_agent import MAX_AI_CALLS, MODEL, call_ai, think_and_act
+from assistant.tools import ROLES, TOOL_LIST, Tools, load_analysis, load_judgments
 
 RULES = """You investigate a legal question for a law firm. The person asking is {name}, {role}.
 - This is a practice office: its people and documents are fictional ("synthetic"). Treat them as real inside this office.

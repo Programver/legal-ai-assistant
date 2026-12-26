@@ -1,18 +1,18 @@
 """The notebook: one SQLite file that keeps client documents and saved facts after the program closes.
 
 Look inside or change it from the terminal:
-    python memory.py show
-    python memory.py arrive matter-a-response v2     (a new document reaches the office)
-    python memory.py keep 1                          (say yes to a lesson, only then it is used)
-    python memory.py unlearn 1                       (remove a lesson that does not help)
-    python memory.py reset                           (start the story again)
+    python -m assistant.memory show
+    python -m assistant.memory arrive matter-a-response v2     (a new document reaches the office)
+    python -m assistant.memory keep 1                          (say yes to a lesson, only then it is used)
+    python -m assistant.memory unlearn 1                       (remove a lesson that does not help)
+    python -m assistant.memory reset                           (start the story again)
 """
 import json
 import sqlite3
 import sys
 from pathlib import Path
 
-ROOT = str(Path(__file__).parent) + "/"
+ROOT = str(Path(__file__).parent.parent) + "/"
 DATA = ROOT + "VAIDH_Agentic_AI_Data_230/"
 LEVELS = ["matter_shared", "team_internal", "lawyer_private"]  # least to most secret
 

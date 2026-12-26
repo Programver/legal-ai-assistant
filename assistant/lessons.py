@@ -7,8 +7,8 @@ The code cannot see whether the advice is good. So a lesson waits until a person
 import json
 import re
 
-from planner import record
-from single_agent import MAX_AI_CALLS, call_ai
+from assistant.planner import record
+from assistant.single_agent import MAX_AI_CALLS, call_ai
 
 MOST_LESSONS = 5  # with more, people and the AI stop reading them
 

@@ -4,8 +4,8 @@ from types import SimpleNamespace as Obj
 
 import pytest
 
-import evaluators
-import single_agent
+from assistant import evaluators
+from assistant import single_agent
 from test_agent import PEOPLE
 
 NOTICE = {"document_id": "matter-a-court-notice", "version": "v2", "matter": "A", "visibility": "matter_shared", "text": "The hearing is on 23 April."}

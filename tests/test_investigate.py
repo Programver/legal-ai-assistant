@@ -6,10 +6,10 @@ from types import SimpleNamespace as Obj
 import numpy as np
 import pytest
 
-import investigate
-import single_agent
+from assistant import investigate
+from assistant import single_agent
 from test_agent import KALATHIA, PEOPLE, memory  # noqa: F401
-from tools import Tools
+from assistant.tools import Tools
 
 REAL = "Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject"
 
@@ -82,8 +82,8 @@ def test_it_knows_who_is_speaking():
 
 
 def go(memory, tmp_path, monkeypatch, way, answer):  # noqa: F811
-    monkeypatch.setattr("tools.load_search", lambda version: ([], np.zeros((0, 1))))  # a library without text
-    monkeypatch.setattr("tools.load_model", lambda: Obj(encode=lambda q, normalize_embeddings: np.ones(1)))
+    monkeypatch.setattr("assistant.tools.load_search", lambda version: ([], np.zeros((0, 1))))  # a library without text
+    monkeypatch.setattr("assistant.tools.load_model", lambda: Obj(encode=lambda q, normalize_embeddings: np.ones(1)))
     file = tmp_path / "run.json"
     investigate.investigate(Obj(responses=Obj(create=answer)), PEOPLE["arjun"], "Q", memory, way, file)
     return json.loads(file.read_text())

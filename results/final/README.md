@@ -16,3 +16,4 @@ Run once on 26 December 2026, 13:41 UTC, with commit `4d1fc4b`. Nothing was chan
   [task5](../development/task5/README.md).
 - To finish sooner, the cases were run in groups with `--only`, eight programs at the same time, and joined in the order of the cases.
   The four commands of the benchmark guide do the same one after the other.
+- Later on the same day the Python files were moved into `assistant/` and `tests/`. The logic did not change, so the runs were not repeated.

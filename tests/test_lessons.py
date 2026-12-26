@@ -4,10 +4,10 @@ from types import SimpleNamespace as Obj
 
 import pytest
 
-import lessons
-import single_agent
+from assistant import lessons
+from assistant import single_agent
 from test_agent import PEOPLE, PretendAI, memory  # noqa: F401
-from tools import TOOL_LIST
+from assistant.tools import TOOL_LIST
 
 GOOD = "When you save what one side claims, also save which proof is missing."
 

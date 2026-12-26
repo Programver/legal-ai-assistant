@@ -10,9 +10,9 @@ documents (the newest version of each, of all cases) and earlier (talks before t
 import json
 import re
 
-from guard import may_read
-from planner import record
-from single_agent import call_ai
+from assistant.guard import may_read
+from assistant.planner import record
+from assistant.single_agent import call_ai
 
 VERDICT = {"type": "json_schema", "name": "verdict", "strict": True, "schema": record(
     reason={"type": "string"}, right={"type": "boolean"})}

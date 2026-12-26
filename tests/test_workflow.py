@@ -4,9 +4,9 @@ from types import SimpleNamespace as Obj
 
 import pytest
 
-import single_agent
-import workflow
-from actions import Actions
+from assistant import single_agent
+from assistant import workflow
+from assistant.actions import Actions
 from test_actions import FIRST, NOTICE, SECOND
 from test_agent import PEOPLE, memory  # noqa: F401
 

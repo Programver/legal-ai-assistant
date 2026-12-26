@@ -17,7 +17,7 @@ import numpy as np
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
-from tools import load_judgments, load_model, load_search  # noqa: E402
+from assistant.tools import load_judgments, load_model, load_search  # noqa: E402
 
 LABELS = Path(__file__).parent / "search_labels.json"
 RESULTS = ROOT / "results" / "development" / "search"

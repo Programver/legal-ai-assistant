@@ -2,7 +2,7 @@
 import json
 from functools import cache
 
-from memory import DATA
+from assistant.memory import DATA
 
 
 @cache

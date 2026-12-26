@@ -1,16 +1,16 @@
 """Doing things, safely: propose -> a person approves -> save exactly once.
 
 The AI can propose and save, but never approve. Approving happens here, by a person:
-    python actions.py show
-    python actions.py approve nisha 1     (or: reject nisha 1)
-    python actions.py save dev 1
+    python -m assistant.actions show
+    python -m assistant.actions approve nisha 1     (or: reject nisha 1)
+    python -m assistant.actions save dev 1
 """
 import json
 import sys
 from datetime import datetime
 
-from guard import load_people, may_read
-from memory import DATA, Memory, strictest
+from assistant.guard import load_people, may_read
+from assistant.memory import DATA, Memory, strictest
 
 TABLES = """
 CREATE TABLE IF NOT EXISTS proposals(

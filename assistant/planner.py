@@ -15,7 +15,7 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 
-from single_agent import MAX_AI_CALLS, call_ai, cited_but_not_opened, think_and_act
+from assistant.single_agent import MAX_AI_CALLS, call_ai, cited_but_not_opened, think_and_act
 
 MAX_HELPERS = 4
 MAX_REVIEWS = 2  # the second one happens only if a new document arrives or a helper fails

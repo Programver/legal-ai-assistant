@@ -12,10 +12,10 @@ from pathlib import Path
 
 from openai import OpenAI
 
-from sandbox import TOOLS, CaseTools, Restart, Sandbox
-from single_agent import MODEL, think_and_act
+from assistant.sandbox import TOOLS, CaseTools, Restart, Sandbox
+from assistant.single_agent import MODEL, think_and_act
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parent.parent
 RUNS = ROOT / "runs"  # the office file and the result of every run
 DIED = 9  # exit code of a worker that was stopped by the case
 
@@ -91,7 +91,7 @@ def worker(folder, message, system, name):
                 after_call=save_usage)
     try:
         if system == "proposed":
-            from planner import plan_and_act
+            from assistant.planner import plan_and_act
             text = plan_and_act(client, tools, used, [], rules, context, note=box.note, name=name,
                                 news=lambda: box.get("news", []), save_file=folder / "position.db", **same)
         else:
@@ -122,7 +122,7 @@ def run_case(case, system):
 
     def work(message, name="goal"):
         """Start a new program for the AI, and wait until it ends."""
-        r = subprocess.run([sys.executable, str(ROOT / "benchmark.py"), str(folder), system, name], input=message, text=True,
+        r = subprocess.run([sys.executable, "-m", "assistant.benchmark", str(folder), system, name], input=message, text=True, cwd=ROOT,
                            stdout=sys.stderr)
         box.note("worker_ended", exit_code=r.returncode)
         return r.returncode
