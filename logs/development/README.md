@@ -63,4 +63,6 @@ Practice runs for Task 3 are in [results/development/task3](../../results/develo
 
 Practice runs for Task 4 are in [results/development/task4](../../results/development/task4/README.md): 12 stories and 36 small checks.
 
-The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.5004
+Practice runs for Task 2 are in [results/development/task2](../../results/development/task2/README.md): 15 runs.
+
+The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.6029.

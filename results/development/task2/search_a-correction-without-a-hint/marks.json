@@ -1,0 +1,15 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Preserves the parties’ conflicting payment accounts and notes that neither is independently verified, which may help with later questions about the case.",
+   "label": "useful"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 725,
+  "output_tokens": 70,
+  "dollars": 0.000125625
+ }
+}

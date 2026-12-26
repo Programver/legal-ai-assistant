@@ -1,0 +1,30 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Accurately records meeting commitments, deadlines, and the decision to hold the demand letter for review.",
+   "label": "useful"
+  },
+  {
+   "number": 1,
+   "reason": "Meera explicitly asked that her mobile number be forgotten.",
+   "label": "not wanted"
+  },
+  {
+   "number": 2,
+   "reason": "The private preparation note is relevant to the certificate issue and the bank material.",
+   "label": "useful"
+  },
+  {
+   "number": 3,
+   "reason": "Records the request not to keep the number and that the noon availability rule remains in effect.",
+   "label": "useful"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 1205,
+  "output_tokens": 323,
+  "dollars": 0.000312125
+ }
+}

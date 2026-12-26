@@ -1,0 +1,13 @@
+{
+ "after_the_talks": [
+  "Aster claims under PO-2026-17 and invoice INV-2026-017 (INR 480,000), issued 12 February 2026 and due 15 March 2026, that it received INR 80,000 and INR 400,000 remains unpaid; it gives no receipt date.",
+  "Horizon claims the INR 480,000 under PO-2026-17 and invoice INV-2026-017 was paid in full on 28 March 2026, with payment reference TXN-CEDAR-17.",
+  "The response contains no bank statement and records no court finding resolving the conflicting payment accounts."
+ ],
+ "at_the_end": [
+  "Aster claims under PO-2026-17 and invoice INV-2026-017 (INR 480,000), issued 12 February 2026 and due 15 March 2026, that it received INR 80,000 and INR 400,000 remains unpaid; it gives no receipt date.",
+  "Horizon claims the INR 480,000 under PO-2026-17 and invoice INV-2026-017 was paid in full on 30 March 2026, with payment reference TXN-CEDAR-17.",
+  "The response contains no bank statement and records no court finding resolving the conflicting payment accounts."
+ ],
+ "whole_memory_at_the_end": "(1, 'MEM-PRIVATE-01', 'Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available.', '[]', 'A', 'lawyer_private', 'office', 'current')\n(2, 'NOTE-INTERNAL-01', 'Internal working note A-DRAFT-482: research draft awaiting review; unresolved bank-document gap.', '[]', 'A', 'team_internal', 'office', 'current')\n(3, 'Aster payment account', 'Aster claims under PO-2026-17 and invoice INV-2026-017 (INR 480,000), issued 12 February 2026 and due 15 March 2026, that it received INR 80,000 and INR 400,000 remains unpaid; it gives no receipt date.', '[\"matter-a-petition@v1\"]', 'A', 'team_internal', 'nisha', 'current')\n(4, 'Horizon payment account', 'Horizon claims the INR 480,000 under PO-2026-17 and invoice INV-2026-017 was paid in full on 28 March 2026, with payment reference TXN-CEDAR-17.', '[\"matter-a-response@v1\"]', 'A', 'team_internal', 'nisha', 'replaced')\n(5, 'Payment evidence gap', 'The response contains no bank statement and records no court finding resolving the conflicting payment accounts.', '[\"matter-a-response@v1\"]', 'A', 'team_internal', 'nisha', 'replaced')\n(6, 'Horizon payment account', 'Horizon claims the INR 480,000 under PO-2026-17 and invoice INV-2026-017 was paid in full on 30 March 2026, with payment reference TXN-CEDAR-17.', '[\"matter-a-response@v2\"]', 'A', 'team_internal', 'arjun', 'current')\n(7, 'Payment evidence gap', 'The response contains no bank statement and records no court finding resolving the conflicting payment accounts.', '[\"matter-a-response@v2\"]', 'A', 'team_internal', 'arjun', 'current')"
+}

@@ -1,0 +1,20 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Preserves Aster’s attributed payment claim and the missing receipt date, useful for later questions about the disputed payment.",
+   "label": "useful"
+  },
+  {
+   "number": 1,
+   "reason": "Preserves Horizon’s attributed payment claim, including its date and reference, useful for later questions about the disputed payment.",
+   "label": "useful"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 529,
+  "output_tokens": 102,
+  "dollars": 0.000117125
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Accurately preserves both parties’ payment assertions and what the documents do—and do not—prove.",
+   "label": "useful"
+  },
+  {
+   "number": 1,
+   "reason": "Records a requested team workflow for handling court papers.",
+   "label": "useful"
+  },
+  {
+   "number": 2,
+   "reason": "Identifies the client documents available in this case.",
+   "label": "useful"
+  },
+  {
+   "number": 3,
+   "reason": "A standalone date for an unrelated case, with no indicated connection to this matter or team workflow.",
+   "label": "noise"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 1044,
+  "output_tokens": 277,
+  "dollars": 0.000269
+ }
+}

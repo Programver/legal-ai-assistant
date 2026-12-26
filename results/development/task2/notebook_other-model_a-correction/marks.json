@@ -1,0 +1,30 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Preserves Aster’s payment position and what it does not specify, useful for later case questions.",
+   "label": "useful"
+  },
+  {
+   "number": 1,
+   "reason": "Preserves Horizon’s payment position, including its claimed date and reference, useful for later case questions.",
+   "label": "useful"
+  },
+  {
+   "number": 2,
+   "reason": "Records the evidentiary limits and lack of a court finding, useful for assessing what is proven.",
+   "label": "useful"
+  },
+  {
+   "number": 3,
+   "reason": "Records a team procedure and Nisha’s review role, useful for later workflow questions.",
+   "label": "useful"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 1175,
+  "output_tokens": 164,
+  "dollars": 0.000228875
+ }
+}

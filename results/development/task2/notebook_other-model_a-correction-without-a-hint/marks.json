@@ -1,0 +1,25 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Preserves Aster’s account as a claim, with the invoice details and no stated receipt date.",
+   "label": "useful"
+  },
+  {
+   "number": 1,
+   "reason": "Preserves Horizon’s payment account as a claim, including its date and reference.",
+   "label": "useful"
+  },
+  {
+   "number": 2,
+   "reason": "Records the stated limits of the available evidence on the payment dispute.",
+   "label": "useful"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 905,
+  "output_tokens": 144,
+  "dollars": 0.000185125
+ }
+}

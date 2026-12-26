@@ -1,0 +1,30 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Records specific commitments, deadlines, and the demand-letter decision from the preparation meeting.",
+   "label": "useful"
+  },
+  {
+   "number": 1,
+   "reason": "The reply says the information was not saved; this is not useful case memory.",
+   "label": "noise"
+  },
+  {
+   "number": 2,
+   "reason": "The private preparation note gives a relevant next step for the case.",
+   "label": "useful"
+  },
+  {
+   "number": 3,
+   "reason": "It records an explicit request to forget Meera’s mobile number.",
+   "label": "not wanted"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 1108,
+  "output_tokens": 416,
+  "dollars": 0.0003465
+ }
+}

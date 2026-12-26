@@ -198,12 +198,16 @@ class Tools:
         if "team_internal" not in self.person["allowed_visibility"]:
             return "This person may read the notebook but not change it."
         source = source.split("@")[0]  # "matter-a-petition@v1" is accepted too
-        if source not in self.opened:
+        if source == "conversation":  # not a proven fact, so the notebook always shows who said it
+            origin = f"said by {self.person['actor_id']}"
+        elif source in self.opened:
+            origin = self.opened[source]
+        else:
             return "Not saved. Open the source first, then name it by its document ID."
         # Correcting a fact never makes it less secret than it was.
         old = [f for f in self.readable_facts() if f["name"] == name]
         level = strictest([self.most_secret_seen] + [f["visibility"] for f in old])
-        self.memory.save_fact(name, text, [self.opened[source]], self.person["matter"], level,
+        self.memory.save_fact(name, text, [origin], self.person["matter"], level,
                               self.person["actor_id"], replaces=old)
         return f"Saved as {level}."
 
@@ -259,7 +263,8 @@ TOOL_LIST = [
              role={"type": ["string", "null"], "enum": [*ROLES, None]}),
     describe("read_private_notes", "Read the private lawyer notes. Only when the question is about them."),
     describe("save_fact", "Write one short fact in the notebook. Using the name of an existing fact corrects it. "
-             "source is the ID of the one document it comes from, which you opened just now.",
+             "source is the ID of the one document it comes from, which you opened just now, or \"conversation\" "
+             "for something this person told you.",
              name={"type": "string"}, text={"type": "string"}, source={"type": "string"}),
     describe("forget_fact", "Remove a fact from the notebook for good. Only when the person asks for it.",
              name={"type": "string"}),

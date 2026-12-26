@@ -1,0 +1,30 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Summarizes the parties’ competing payment claims and what the available documents do and do not prove.",
+   "label": "useful"
+  },
+  {
+   "number": 1,
+   "reason": "Records a requested court-paper workflow preference for the team.",
+   "label": "useful"
+  },
+  {
+   "number": 2,
+   "reason": "Identifies the client documents available in the case.",
+   "label": "useful"
+  },
+  {
+   "number": 3,
+   "reason": "A standalone answer to a date question with no apparent connection to this case or team workflow.",
+   "label": "noise"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 1147,
+  "output_tokens": 291,
+  "dollars": 0.000288875
+ }
+}

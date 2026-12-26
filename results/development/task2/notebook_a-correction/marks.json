@@ -1,0 +1,25 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Accurately preserves Aster’s account of the invoice and alleged unpaid balance.",
+   "label": "useful"
+  },
+  {
+   "number": 1,
+   "reason": "Accurately preserves Horizon’s claim about the payment, date, and reference.",
+   "label": "useful"
+  },
+  {
+   "number": 2,
+   "reason": "Records a requested team procedure that may help with later questions.",
+   "label": "useful"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 754,
+  "output_tokens": 141,
+  "dollars": 0.00016475
+ }
+}
