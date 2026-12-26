@@ -77,4 +77,4 @@ The test with a smaller budget is in [results/development/budget](../../results/
 
 The page, tried once in a real browser, and a wrong answer we found there: [results/development/page](../../results/development/page/README.md).
 
-The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $1.2006. An interrupted first try of the budget test is part of it ($0.0156).
+The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $1.2774. An interrupted first try of the budget test is part of it ($0.0156).
