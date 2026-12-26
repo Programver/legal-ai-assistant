@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 sys.path.append(str(ROOT / "VAIDH_Agentic_AI_Data_230" / "common"))
+sys.dont_write_bytecode = True  # or Python leaves a file in the data folder, and verify_data.py complains
 
 from check import matches  # noqa: E402
 
