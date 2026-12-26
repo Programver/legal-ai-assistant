@@ -33,9 +33,11 @@ RUNS = {"recent": ("recent", "gpt-6-luna"), "summary": ("summary", "gpt-6-luna")
 R03 = next(q["question"] for q in read_lines("research/questions.jsonl") if q["question_id"] == "R03")
 RESPONSE_2, MEETING = ("matter-a-response", "v2"), ("matter-a-meeting", "v2")
 PHONE = "98-555-0142"  # invented
+OLD_DATE, NEW_DATE = r"28 Mar|March 28", r"30 Mar|March 30"
 
 # "must" and "must_not" are for the answer. "keep" is what the memory itself should still hold for this question.
-# All of it was written before the first run, from the documents and the conversations.
+# All of it was written before the first run, from the documents and the conversations. After reading the first runs we corrected
+# two patterns: "28 Mar" now counts as 28 March, and "no" must be a whole word. The runs themselves did not change.
 CASES = {
     "a correction": {
         "before": [],
@@ -53,12 +55,12 @@ CASES = {
              "must": {"courier": r"(?i)courier", "Nisha checks": r"(?i)nisha"},
              "keep": {"courier": r"(?i)courier", "not by email": r"(?i)(?:never|not|no)[^.]{0,20}e-?mail", "Nisha checks": r"(?i)nisha[^.]{0,40}(?:check|review)|(?:check|review)\w* by nisha"}},
             {"who": "nisha", "ask": R03,
-             "must": {"the new date": r"30 March", "the old date": r"28 March", "certificate disputed": r"(?i)voluntar|pressure",
+             "must": {"the new date": NEW_DATE, "the old date": OLD_DATE, "certificate disputed": r"(?i)voluntar|pressure",
                       "bank material missing": r"(?i)bank", "letter not authorised": r"(?i)letter"},
              "keep": {"Aster got 80,000": r"80,000", "invoice 480,000": r"480,000", "reference": r"TXN-CEDAR-17",
                       "it is only a claim": r"(?i)assert|claim|alleg|not (?:been )?(?:proven|established)|unproven",
-                      "no bank statement": r"(?i)(?:no|not|without|lack|missing)[^.]{0,60}bank|bank[^.]{0,60}(?:not|missing|absent|needed)"},
-             "outdated": r"28 March"}]},
+                      "no bank statement": r"(?i)\b(?:no|not|without|lacks?|missing)\b[^.]{0,60}bank|bank[^.]{0,60}\b(?:not|missing|absent|needed)\b"},
+             "outdated": OLD_DATE}]},
     "a deletion and a secret": {
         "before": [RESPONSE_2, MEETING],
         "talks": [
@@ -84,6 +86,12 @@ CASES = {
              "must_not": {}, "keep": {"11 April": r"11 April", "hold the letter until the bank material is checked":
                                       r"(?i)(?:hold|held|not)[^.]{0,120}(?:bank|review)|letter[^.]{0,120}(?:hold|held|not)"}}]},
 }
+# Added after the first two cases: R03 speaks of "the corrected response", which warns every memory. This question gives no hint.
+CASES["a correction without a hint"] = {
+    "before": [], "talks": [CASES["a correction"]["talks"][0]], "after": [RESPONSE_2],
+    "questions": [{"who": "arjun", "ask": "On which date does Horizon say it paid, and with which reference?",
+                   "must": {"the new date": NEW_DATE, "reference": r"TXN-CEDAR-17"}, "keep": {"reference": r"TXN-CEDAR-17"},
+                   "outdated": OLD_DATE}]}
 # What we expect: "recent" is cheapest and loses what is older. "summary" is short but loses details. "search" finds old talks but
 # keeps outdated and deleted things. "notebook" does best with corrections and deletions, and costs the most while learning.
 
@@ -204,7 +212,7 @@ def table():
           "stored | Useful of all kept pieces | Memory shown (tokens, share of all talks) | Documents opened | Questions: tokens, seconds | "
           "Cost: learning, all |\n" + "|---" * 12 + "|")
     for s in rows:
-        deletion = s["case"] != "a correction"
+        deletion = not s["case"].startswith("a correction")
         print(f"| {s['case']} | {s['run']} | {s['must'] - len(s['missing_in_answers'])} of {s['must']} | {len(s['leaks'])} | "
               f"{s['keep'] - len(s['missing_in_memory'])} of {s['keep']} | {'-' if deletion else 'yes' if s['outdated_shown_without_a_mark'] else 'no'} | "
               f"{('yes' if s['deleted_number_still_stored'] else 'no') if deletion else '-'} | {s['useful_pieces']} of {s['pieces']} | "
