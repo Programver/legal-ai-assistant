@@ -68,6 +68,6 @@ Practice runs for Task 2 are in [results/development/task2](../../results/develo
 Practice runs for the learned lesson are in [results/development/lesson](../../results/development/lesson/README.md): 42 runs.
 
 The comparison of three automatic checkers is in [results/development/evaluators](../../results/development/evaluators/README.md): two runs
-over 17 saved conversations.
+over 17 saved conversations, and one over 138 more.
 
-The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.6968.
+The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.7566.

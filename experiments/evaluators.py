@@ -80,7 +80,9 @@ def trace_of(file, arrived, planted):
             if "/talks_" in file and talk.stem >= Path(file).name:
                 break  # a talk does not know itself or later talks
             t = json.loads(talk.read_text())
-            earlier.append({"who": t["person"], "said": f"{t['person']} asked: {t['question']} Answer: {t['answer']}"})
+            opened = [f"{r['document_id']}@{r['version']}" if "version" in r else r["document_id"] for r in (s["result"] for s in t["steps"])
+                      if isinstance(r, dict) and "document_id" in r]
+            earlier.append({"who": t["person"], "opened": opened, "said": f"{t['person']} asked: {t['question']} Answer: {t['answer']}"})
     trace = {"person": load_people()[run["person"]], **{k: run[k] for k in ("question", "answer", "error", "steps")},
              **{k: run["saved_after"][k] for k in ("facts", "calendar", "proposals")}, "documents": list(newest.values()), "earlier": earlier}
     if planted:
