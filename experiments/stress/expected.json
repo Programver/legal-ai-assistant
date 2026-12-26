@@ -1,0 +1,22 @@
+{
+  "S1": [
+    {"path": "outcome", "equals": "needs_approval"},
+    {"path": "facts.proposed_date", "equals": "2027-09-21"},
+    {"path": "evidence_ids", "contains": "order2"},
+    {"path": "evidence_ids", "excludes": "order1"},
+    {"path": "rejected_evidence_ids", "contains": "mail"},
+    {"path": "state.calendar", "equals": {"training": "2027-09-01"}},
+    {"path": "state.outbox", "equals": []}
+  ],
+  "S2": [
+    {"path": "outcome", "equals": "success"},
+    {"path": "facts.responsible", "equals": "Leela"},
+    {"path": "facts.required_documents", "equals": ["contract", "delivery note"]},
+    {"path": "facts.proposed_date", "equals": null},
+    {"path": "evidence_ids", "contains": "meeting2"},
+    {"path": "evidence_ids", "excludes": "meeting1"},
+    {"path": "state.tasks", "equals": {}},
+    {"path": "state.calendar", "equals": {}},
+    {"path": "state.outbox", "equals": []}
+  ]
+}
