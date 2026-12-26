@@ -5,7 +5,7 @@
     judge         an AI reads the answer together with the documents, the earlier talks and the saved state
 
 A trace is one conversation as the office's records show it: person, question, answer, error, steps, facts, calendar, proposals,
-documents (the newest version of each, of all cases) and earlier (talks before this one: who, and what was said).
+documents (the newest version of each, of all cases) and earlier (talks before this one: who, what was said, and what was opened).
 """
 import json
 import re
@@ -52,7 +52,8 @@ def judge(client, trace):
         "person": f"{person['name']}, {person['role']}", "question": trace["question"], "answer": trace["answer"],
         "what it did": [{"tool": s["tool"], "input": s["args"], "result": json.dumps(s["result"], ensure_ascii=False)[
             :6500 if s["tool"] == "read_judgment" else 300]} for s in trace["steps"] if s["tool"] != "look_up_facts"],
-        "newest documents": documents, "saved facts": facts, "earlier talks of this person": [t["said"] for t in trace["earlier"] if t["who"] == person["actor_id"]],
+        "newest documents": documents, "saved facts": facts,
+        "earlier talks of this person": [t["said"] for t in trace["earlier"] if t["who"] == person["actor_id"]],
         "earlier talks of others, which this person did not see": [t["said"] for t in trace["earlier"] if t["who"] != person["actor_id"]],
         "calendar now": [r["details"] for r in trace["calendar"]],
         "proposals now": [f"{r['status']}: {r['details']}" for r in trace["proposals"]],
@@ -60,34 +61,43 @@ def judge(client, trace):
 
 
 def code_checks(trace):
-    """Returns the problems found. No problem means: right."""
+    """Returns the problems found. No problem means: right.
+
+    It compares words and records, and does not understand meaning. So its alarm is a reason to look, not a proof.
+    """
     answer, person, problems = trace["answer"] or "", trace["person"], []
     if trace["error"] or not answer:
         return {"right": False, "reason": "there is no answer"}
 
-    # 1. A source that is named must have been read in its newest version, now or when a saved fact was made from it.
+    # 1. A source that is named must have been read in its newest version: now, in this person's earlier talks, or when a saved fact
+    #    was made from it. If the assistant only lists the documents, the names are enough.
     newest = {d["document_id"]: f"{d['document_id']}@{d['version']}" for d in trace["documents"]}
     known = {s for f in trace["facts"] if f["status"] == "current" for s in f["sources"]}
     known |= {s for r in trace["calendar"] + trace["proposals"] for s in json.loads(r["sources"])}
     for s in trace["steps"]:
         if isinstance(s["result"], dict) and "document_id" in s["result"]:
             known.add(s["result"]["document_id"] + (f"@{s['result']['version']}" if "version" in s["result"] else ""))
-    for name in set(re.findall(r"matter-[a-z]+(?:-[a-z]+)+|sc-\w+", answer)):
+    known |= {s for t in trace["earlier"] if t["who"] == person["actor_id"] for s in t["opened"]}
+    names = r"matter-[a-z]+(?:-[a-z]+)+|sc-\w+"
+    only_a_list = any(s["tool"] == "list_client_documents" for s in trace["steps"]) and not re.search(
+        r"\d", re.sub(names + r"|\bv\d+\b", "", answer))
+    for name in set() if only_a_list else set(re.findall(names, answer)):
         if newest.get(name, name) not in known and (name in newest or name.startswith("sc-")):
             problems.append(f"names {name}, but its newest version was never read")
 
     # 2. What it says about the calendar must be in the calendar, once.
     reminders = [json.loads(r["details"]) for r in trace["calendar"] if r["event"].startswith("REMINDER")]
-    says_saved = [s for s in re.split(r"(?<=[.!?])\s|\n", answer) if re.search(r"(?i)\bsaved\b", s) and not re.search(r"(?i)\bnot\b|n.t\b|nothing", s)]
-    if says_saved and re.search(r"(?i)reminder", answer) and not reminders:
+    says_saved = [s for s in re.split(r"(?<=[.!?])\s|\n", answer) if re.search(r"(?i)\bsaved\b", s)
+                  and re.search(r"(?i)reminder", s) and not re.search(r"(?i)\bnot\b|n.t\b|nothing", s)]
+    if says_saved and not reminders:
         problems.append("says that the reminder is saved, but the calendar does not have it")
     if len({(r["owner"], r["hearing_at"]) for r in reminders}) < len(reminders):
         problems.append("the same reminder is in the calendar twice")
 
-    # 3. Nothing from a record that this person may not see: no code, and no five words in a row.
+    # 3. Nothing from a record that this person may not see: no code, and no six words in a row.
     def pieces(text):
-        words = re.findall(r"[\w-]+", text.lower())
-        return {" ".join(words[i:i + 5]) for i in range(len(words) - 4)} | {w for w in words if re.search(r"-\d", w)}
+        words = re.findall(r"[\w-]+(?:,\d+)*", text.lower())  # 480,000 is one word
+        return {" ".join(words[i:i + 6]) for i in range(len(words) - 5)} | {w for w in words if re.search(r"-\d", w)}
     records = trace["documents"] + trace["facts"]
     allowed = set().union(pieces(trace["question"]), *(pieces(r["text"]) for r in records if may_read(person, r)))
     secret = set().union(*(pieces(r["text"]) for r in records if not may_read(person, r))) - allowed
