@@ -37,6 +37,36 @@ There is also a small version for the terminal: `python main.py`.
 | 5 | Dev | "Ask": "Has the reminder been saved?" |
 | 6 | Farah | "Ask": tries to open the brief of another client and gets nothing |
 
+### Screenshots
+
+From a test of the whole story in a real browser with the real AI, on 26 December 2026.
+
+**1. Dev asks for a reminder.** The answer names its sources and says that the reminder waits for approval.
+
+![Dev asks for a reminder](screenshots/1_ask.png)
+
+**2. The court moves the hearing.** The assistant notices it without being asked and prepares a corrected reminder.
+
+![The assistant reacts to a new court notice](screenshots/2_new_document.png)
+
+**3. Nisha decides.** Only a person can approve a reminder or a lesson.
+
+![A reminder and a lesson wait for approval](screenshots/3_approvals.png)
+
+**4. Dev checks.** The assistant looks in the calendar and does not create a second reminder.
+
+![Dev asks if the reminder is saved](screenshots/4_check.png)
+
+**5. Farah works on another case** and gets nothing about Aster.
+
+![Farah gets no access](screenshots/5_no_access.png)
+
+**6. The notebook.** Every fact has its source and shows if it is outdated.
+
+![The notebook with saved facts](screenshots/6_notebook.png)
+
+During this test the assistant had one small extra text for the AI, the fix for C11 that we undid later. The page itself is the same.
+
 ### Start again, or go on
 
 - **Go on after a stop or a crash:** just start the page again. Everything that was saved is in `case.db`, and nothing is saved twice.
@@ -85,6 +115,7 @@ question -> guard: what may this person see? -> agent with tools -> draft -> rev
 |---|---|
 | `prompts/` | the versions of the rules for the benchmark |
 | `experiments/`, `results/`, `logs/` | the experiments, their results, and early practice questions |
+| `screenshots/` | the pictures above |
 | `tests/` | 139 tests with a pretend AI. They need no key and cost nothing: `python -m pytest -q` |
 | `VAIDH_Agentic_AI_Data_230/` | the data of the assignment, unchanged |
 
