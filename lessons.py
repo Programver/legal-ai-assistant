@@ -1,7 +1,8 @@
-"""Learning from earlier work: after a conversation the AI may keep one general lesson for later cases.
+"""Learning from earlier work: after a conversation the AI may suggest one general lesson for later cases.
 
 A lesson is about the way of working, never about a case. It is shown with every later question, also of other clients, so our
 code refuses a lesson with names, numbers or copied sentences. Nothing is learned from a conversation with private notes.
+The code cannot see whether the advice is good. So a lesson waits until a person says yes, like a reminder.
 """
 import json
 import re
@@ -47,7 +48,7 @@ def problem_with(lesson, run):
 
 def learn(client, memory, run, learned_from):
     """run: the saved record of one conversation (see ask in single_agent.py). Returns what was decided and why."""
-    done = {"learned_from": learned_from, "kept": False, "why_not": None, "answer": None,
+    done = {"learned_from": learned_from, "suggested": False, "why_not": None, "answer": None,
             "used": {"ai_calls": 0, "input_tokens": 0, "output_tokens": 0, "dollars": 0}}
     if run["error"] or not worth_looking_back(run):
         return {**done, "why_not": "nothing was saved, refused or sent back"}
@@ -67,4 +68,4 @@ def learn(client, memory, run, learned_from):
     if problem := problem_with(answer["lesson"], run):
         return {**done, "why_not": problem}
     memory.save_lesson(answer["lesson"], answer["kind"], answer["what_happened"], learned_from)
-    return {**done, "kept": True}
+    return {**done, "suggested": True}
