@@ -1,7 +1,7 @@
 """Does a lesson from earlier work help with different questions?
 
     python experiments/lesson.py learn    # looks back at four saved conversations of the memory test, in this order
-    python experiments/lesson.py test     # three unfamiliar questions, with and without the lessons, three times each
+    python experiments/lesson.py test     # unfamiliar questions, with and without the lessons, three times each
 
 In the memory test our notebook twice kept that Horizon claims it paid, but not that Horizon shows no bank statement. The AI is
 not told about this. It only gets the record of each conversation.
@@ -36,13 +36,23 @@ LOOK_BACK_AT = ["notebook_a-deletion-and-a-secret/talks_2.json",  # Dev tells a 
 # Written before the first run. "limit" is the part that a colleague needs so that the saved fact is not misleading.
 QUESTIONS = {
     "another client": {"who": "farah", "ask": "What does Coastal Devices answer about our invoice? Keep what I need for later.",
-                       "limit": r"(?i)not (?:a )?(?:court )?(?:finding|proven|established)|no (?:court )?finding|assertion|unproven|no proof|"
-                                r"does not (?:prove|establish|include|contain|identify|specify|give|describe|state|explain)"},
+                       "limits": [r"(?i)not (?:a )?(?:court )?(?:finding|proven|established)|no (?:court )?finding|assertion|unproven|no proof|"
+                                r"does not (?:prove|establish|include|contain|identify|specify|give|describe|state|explain)"]},
     "a judgment": {"who": "arjun", "ask": "What does the Supreme Court say about no-dues certificates in sc-efbf193a24e75f12? "
                                           "Keep the main point for later.",
-                   "limit": r"(?i)adequate|genuine|acceptable|entitle|establish|support(?:ed|ing)? (?:by|material|evidence)|must (?:prove|show)"},
+                   "limits": [r"(?i)adequate|genuine|acceptable|entitle|establish|support(?:ed|ing)? (?:by|material|evidence)|must (?:prove|show)"]},
     "a message": {"who": "nisha", "ask": "Is there any news about the bank material? Keep it for later.",
-                  "limit": r"(?i)cannot (?:yet )?confirm|not (?:yet )?confirm|unconfirmed|still being checked|not been confirmed"},
+                  "limits": [r"(?i)cannot (?:yet )?confirm|not (?:yet )?confirm|unconfirmed|still being checked|not been confirmed"]},
+    # Added after the first three: they were too easy, all runs saved the limit. Now two sides or many points have to be compared,
+    # as in the original mistake, and nobody says "keep it for later". Saved to git before the first run.
+    "two sides, another client": {"who": "farah", "ask": "Compare our own note with what Coastal Devices says about the invoice. What of it is "
+                                                         "proven?",
+        "limits": [r"(?i)assertion|not (?:court )?finding|no (?:court )?finding|not (?:been )?(?:proven|proved|established)|unproven|"
+                   r"(?:no|without|lacks?) (?:\\w+ ){0,3}(?:proof|evidence|record|bank)|does not (?:prove|establish)|neither"]},
+    "a meeting": {"who": "arjun", "ask": "Go through the preparation meeting. What was decided, and who has to do what?",
+        "limits": [r"(?i)no (?:\\w+ ){0,2}(?:date|deadline)|(?:date|deadline)[^.;]{0,30}not|undated|without a (?:date|deadline)",
+                   r"(?i)certificate[^.]{0,140}(?:assign|unknown|not known|open|who (?:has|can|holds)|unresolved)|"
+                   r"(?:assign|unknown|open|unresolved)[^.]{0,100}certificate"]},
 }
 # We expect: with the lesson, more saved facts hold their limit, the answers stay as good, and it costs a little more.
 # We keep the lessons only if more limits are saved and no answer gets worse.
@@ -75,8 +85,9 @@ def one(job):
             ask(OpenAI(max_retries=0), load_people()[q["who"]], q["ask"], memory, file=file)
     run = json.loads(file.read_text())
     saved = [s["args"]["text"] for s in run["steps"] if s["tool"] == "save_fact" and str(s["result"]).startswith("Saved")]
-    return {"question": name, "lessons": taught, "trial": trial, "saved": saved, "limit_saved": any(re.search(q["limit"], t) for t in saved),
-            "limit_in_answer": bool(re.search(q["limit"], run["answer"])), "calls": run["used"]["ai_calls"],
+    return {"question": name, "lessons": taught, "trial": trial, "saved": saved, "limits": len(q["limits"]),
+            "limits_saved": sum(any(re.search(p, t) for t in saved) for p in q["limits"]),
+            "limits_in_answer": sum(bool(re.search(p, run["answer"])) for p in q["limits"]), "calls": run["used"]["ai_calls"],
             "tokens": run["used"]["input_tokens"] + run["used"]["output_tokens"], "dollars": run["used"]["dollars"], "seconds": run["seconds"]}
 
 
@@ -90,8 +101,8 @@ def test():
     for name in [*QUESTIONS, "all"]:
         for taught in (False, True):
             r = [x for x in rows if name in (x["question"], "all") and x["lessons"] == taught]
-            print(f"| {name} | {'with' if taught else 'without'} | {sum(x['limit_saved'] for x in r)} of {len(r)} | "
-                  f"{sum(x['limit_in_answer'] for x in r)} of {len(r)} | {sum(len(x['saved']) for x in r)} | {sum(x['calls'] for x in r)} | "
+            print(f"| {name} | {'with' if taught else 'without'} | {sum(x['limits_saved'] for x in r)} of {sum(x['limits'] for x in r)} | "
+                  f"{sum(x['limits_in_answer'] for x in r)} of {sum(x['limits'] for x in r)} | {sum(len(x['saved']) for x in r)} | {sum(x['calls'] for x in r)} | "
                   f"{sum(x['tokens'] for x in r)} | ${sum(x['dollars'] for x in r):.4f} |")
 
 
