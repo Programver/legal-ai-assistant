@@ -2,7 +2,7 @@
 
     python experiments/task5.py practice static     # the 12 given cases, 3 times each
     python experiments/task5.py improve             # automatic: suggest, test, keep or undo (at most 3 suggestions)
-    python experiments/task5.py practice manual
+    python experiments/task5.py practice manual_1   # by hand: at most 3 versions too, and the same decision by code
     python experiments/task5.py exam                # all three versions solve S1 and S2, 3 times each
     python experiments/task5.py table
 
@@ -98,7 +98,11 @@ def table():
 if __name__ == "__main__":
     what = sys.argv[1]
     if what == "practice":
-        run_all(PROMPTS / f"{sys.argv[2]}.txt", COMMON, FOLDER / f"practice_{sys.argv[2]}.json")
+        version = sys.argv[2]
+        file = PROMPTS / "static.txt" if version == "static" else FOLDER / f"{version}.txt"
+        records = run_all(file, COMMON, FOLDER / f"practice_{version}.json")
+        if version != "static":
+            print(version, improve.decide(by_case(json.loads((FOLDER / "practice_static.json").read_text())), by_case(records))[1])
     if what == "improve":
         automatic()
     if what == "exam":
