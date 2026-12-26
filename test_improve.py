@@ -62,5 +62,5 @@ def test_one_lost_run_may_be_chance():
     assert not improve.decide(START, START)[0]
 
 
-def test_the_benchmark_uses_the_static_rules_unless_told_otherwise():
-    assert benchmark.RULES == (benchmark.ROOT / "prompts" / "static.txt").read_text().strip() and "{calls}" in benchmark.RULES
+def test_the_benchmark_uses_the_automatically_improved_rules():
+    assert benchmark.RULES == (benchmark.ROOT / "prompts" / "automatic.txt").read_text().strip() and "{calls}" in benchmark.RULES
