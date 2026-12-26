@@ -3,7 +3,7 @@
 An assistant for a small law office, made for the VAIDH Agentic AI Developer assignment. It reads client documents, researches 230 public
 court judgments, remembers facts with their sources, prepares reminders for approval, and reacts when a new document arrives.
 
-All people, clients and documents in the story are fictional. This is a prototype and gives no legal advice.
+The assistant uses the OpenAI model `gpt-6-luna`. All people, clients and documents in the story are fictional. This is a prototype and gives no legal advice.
 
 ## Start
 
@@ -197,6 +197,12 @@ The experiments. Most of them skip a run whose result is already saved, so move 
 - There is no login. On this practice page you choose who you are.
 
 ## AI assistance
+
+| What | AI used |
+|---|---|
+| The assistant itself: answers, reviewer, helpers, lessons, AI judge | OpenAI `gpt-6-luna`. `gpt-5.6-luna` only to compare two models in Task 2 |
+| Search in the judgments | `BAAI/bge-m3`, a free model that runs on the own computer |
+| Coding agent for building the project | Claude Code |
 
 The code, the experiments, the test tasks, the labels and the README files were written with an AI coding assistant (Claude Code). I decided the
 direction step by step, questioned the results and approved each part. Some of these decisions started as a suggestion of the AI assistant. I discussed
