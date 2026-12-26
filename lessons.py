@@ -12,16 +12,17 @@ from single_agent import MAX_AI_CALLS, call_ai
 MOST_LESSONS = 5  # with more, people and the AI stop reading them
 
 RULES = """You look back at one finished conversation of a law office's assistant, to help it work better in OTHER cases.
-You get the question, what the assistant did, its answer, the facts it saved in the notebook, and the lessons it has already.
-Later, a colleague may have only the saved facts, not the answer. Look for one of these:
-- a mistake: something important was missed, lost or unclear, a tool refused something, or an answer had to be corrected;
+You get the assistant's rules, the question, what it did, its answer, the facts it saved in the notebook, and the lessons it has.
+First compare the answer with the saved facts. Later, a colleague may have only the saved facts. List every important limit,
+warning or open point that stands in the answer but in none of the saved facts. Then look for one of these:
+- a mistake: something on that list would mislead the colleague, something important was missed, a tool refused something, or an answer had to be corrected;
 - a success: a step that clearly prevented a mistake and is not obvious.
 Most conversations teach nothing new. Then lesson is null. It is also null if a lesson it has already says the same.
 A lesson is one short instruction that would help with a different client, a different kind of document and a different question.
-No names, numbers, dates or details of this case. Say what to do and when."""
+It never goes against the assistant's rules. No names, numbers, dates or details of this case. Say what to do and when."""
 TEXT = {"type": "string"}
 LOOK_BACK = {"type": "json_schema", "name": "look_back", "strict": True, "schema": record(
-    what_happened=TEXT, kind={"type": "string", "enum": ["mistake", "success", "nothing new"]},
+    only_in_the_answer={"type": "array", "items": TEXT}, what_happened=TEXT, kind={"type": "string", "enum": ["mistake", "success", "nothing new"]},
     lesson={"type": ["string", "null"]})}
 
 
@@ -54,7 +55,7 @@ def learn(client, memory, run, learned_from):
         return {**done, "why_not": "private notes were shown in this conversation"}
     if len(memory.lessons()) >= MOST_LESSONS:
         return {**done, "why_not": "there are enough lessons. Remove one first"}
-    message = {"question": run["question"], "answer": run["answer"], "sent back": run["sent_back"],
+    message = {"the assistant's rules": run["rules"], "question": run["question"], "answer": run["answer"], "sent back": run["sent_back"],
                "did": [{"tool": s["tool"], "input": s["args"], "result": str(s["result"])[:300]} for s in run["steps"]],
                "facts saved": [s["args"] for s in run["steps"] if s["tool"] == "save_fact" and str(s["result"]).startswith("Saved")],
                "lessons it has already": [x["text"] for x in memory.lessons()]}

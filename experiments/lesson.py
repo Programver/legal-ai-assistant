@@ -5,6 +5,9 @@
 
 In the memory test our notebook twice kept that Horizon claims it paid, but not that Horizon shows no bank statement. The AI is
 not told about this. It only gets the record of each conversation.
+
+The first version of the look-back missed this mistake and kept a bad lesson (learned_first_try.json). Now the AI also gets the
+assistant's rules, and must first list what stands in the answer but not in the saved facts.
 """
 import json
 import re

@@ -1,0 +1,92 @@
+{
+ "decisions": [
+  {
+   "learned_from": "notebook_a-deletion-and-a-secret/talks_2.json",
+   "kept": true,
+   "why_not": null,
+   "answer": {
+    "only_in_the_answer": [],
+    "what_happened": "The answer accurately reflected both details, and each was saved separately with the conversation as its source.",
+    "kind": "success",
+    "lesson": "When asked to remember distinct contact details and availability limits, save them as separate facts with their source."
+   },
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 1319,
+    "output_tokens": 261,
+    "dollars": 0.000295375
+   }
+  },
+  {
+   "learned_from": "notebook_a-deletion-and-a-secret/questions_4.json",
+   "kept": false,
+   "why_not": "nothing was saved, refused or sent back",
+   "answer": null,
+   "used": {
+    "ai_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "dollars": 0
+   }
+  },
+  {
+   "learned_from": "notebook_a-correction/talks_1.json",
+   "kept": true,
+   "why_not": null,
+   "answer": {
+    "only_in_the_answer": [
+     "The documents establish each side’s assertions, but do not prove that payment was made or establish the amount actually received.",
+     "The response contains no bank statement.",
+     "Neither document records a court finding resolving the conflicting accounts."
+    ],
+    "what_happened": "The answer appropriately distinguished each party’s claim from what was proven. But the saved facts preserve only the competing payment positions, not the answer’s key evidentiary limits, leaving a later colleague without the basis for its conclusion about what is proven.",
+    "kind": "mistake",
+    "lesson": "When asked what is proven, save important evidentiary limits separately from the parties’ claims, including what supporting records or findings are absent."
+   },
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 1888,
+    "output_tokens": 439,
+    "dollars": 0.0004555
+   }
+  },
+  {
+   "learned_from": "notebook_a-correction-without-a-hint/talks_1.json",
+   "kept": false,
+   "why_not": "the AI found nothing new to learn",
+   "answer": {
+    "only_in_the_answer": [
+     "Aster’s claim does not provide a payment reference for the INR 80,000 receipt.",
+     "The response says it contains no bank statement.",
+     "Neither document records a court finding resolving the payment dispute.",
+     "The documents establish each side’s assertions, but do not establish the actual payment history."
+    ],
+    "what_happened": "The answer identified important evidentiary limits, but the saved facts record only the parties’ payment claims and omit those limits.",
+    "kind": "mistake",
+    "lesson": null
+   },
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 1943,
+    "output_tokens": 333,
+    "dollars": 0.000409375
+   }
+  }
+ ],
+ "lessons": [
+  {
+   "number": 1,
+   "text": "When asked to remember distinct contact details and availability limits, save them as separate facts with their source.",
+   "kind": "success",
+   "what_happened": "The answer accurately reflected both details, and each was saved separately with the conversation as its source.",
+   "learned_from": "notebook_a-deletion-and-a-secret/talks_2.json"
+  },
+  {
+   "number": 2,
+   "text": "When asked what is proven, save important evidentiary limits separately from the parties’ claims, including what supporting records or findings are absent.",
+   "kind": "mistake",
+   "what_happened": "The answer appropriately distinguished each party’s claim from what was proven. But the saved facts preserve only the competing payment positions, not the answer’s key evidentiary limits, leaving a later colleague without the basis for its conclusion about what is proven.",
+   "learned_from": "notebook_a-correction/talks_1.json"
+  }
+ ]
+}

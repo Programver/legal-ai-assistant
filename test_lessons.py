@@ -18,7 +18,7 @@ def own_spending_file(tmp_path, monkeypatch):
 
 def a_run(**changes):
     step = {"tool": "save_fact", "args": {"name": "x", "text": "Horizon paid"}, "result": "Saved as team_internal."}
-    return {"question": "Who paid?", "answer": "Horizon says it paid but there is no proof in this file.", "steps": [step],
+    return {"rules": "Be honest.", "question": "Who paid?", "answer": "Horizon says it paid but there is no proof in this file.", "steps": [step],
             "sent_back": [], "error": None, "most_secret_seen": "team_internal", **changes}
 
 

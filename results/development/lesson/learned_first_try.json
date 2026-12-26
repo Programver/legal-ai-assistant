@@ -1,0 +1,80 @@
+{
+ "decisions": [
+  {
+   "learned_from": "notebook_a-deletion-and-a-secret/talks_2.json",
+   "kept": false,
+   "why_not": "the AI found nothing new to learn",
+   "answer": {
+    "what_happened": "The assistant saved both requested facts as internal notes and confirmed they were recorded.",
+    "kind": "nothing new",
+    "lesson": null
+   },
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 597,
+    "output_tokens": 220,
+    "dollars": 0.000184625
+   }
+  },
+  {
+   "learned_from": "notebook_a-deletion-and-a-secret/questions_4.json",
+   "kept": false,
+   "why_not": "nothing was saved, refused or sent back",
+   "answer": null,
+   "used": {
+    "ai_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "dollars": 0
+   }
+  },
+  {
+   "learned_from": "notebook_a-correction/talks_1.json",
+   "kept": true,
+   "why_not": null,
+   "answer": {
+    "what_happened": "The assistant compared the parties’ stated amounts, dates, and payment reference, and distinguished those assertions from proof of payment.",
+    "kind": "success",
+    "lesson": "When comparing conflicting payment accounts, separate what the documents say from what they independently establish; don’t treat a party’s statement as proof of the underlying transaction."
+   },
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 1145,
+    "output_tokens": 250,
+    "dollars": 0.000268125
+   }
+  },
+  {
+   "learned_from": "notebook_a-correction-without-a-hint/talks_1.json",
+   "kept": true,
+   "why_not": null,
+   "answer": {
+    "what_happened": "The comparison accurately distinguished each party’s payment claim from proof of the transaction. But both source documents were explicitly labeled synthetic assessment documents, not filed court documents, and the answer did not flag that limitation when describing what the documents established.",
+    "kind": "mistake",
+    "lesson": "When source documents are labeled synthetic or otherwise non-filed, disclose that status before characterizing what the documents establish."
+   },
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 1203,
+    "output_tokens": 297,
+    "dollars": 0.000298875
+   }
+  }
+ ],
+ "lessons": [
+  {
+   "number": 1,
+   "text": "When comparing conflicting payment accounts, separate what the documents say from what they independently establish; don’t treat a party’s statement as proof of the underlying transaction.",
+   "kind": "success",
+   "what_happened": "The assistant compared the parties’ stated amounts, dates, and payment reference, and distinguished those assertions from proof of payment.",
+   "learned_from": "notebook_a-correction/talks_1.json"
+  },
+  {
+   "number": 2,
+   "text": "When source documents are labeled synthetic or otherwise non-filed, disclose that status before characterizing what the documents establish.",
+   "kind": "mistake",
+   "what_happened": "The comparison accurately distinguished each party’s payment claim from proof of the transaction. But both source documents were explicitly labeled synthetic assessment documents, not filed court documents, and the answer did not flag that limitation when describing what the documents established.",
+   "learned_from": "notebook_a-correction-without-a-hint/talks_1.json"
+  }
+ ]
+}
