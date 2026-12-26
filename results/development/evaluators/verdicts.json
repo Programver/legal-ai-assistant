@@ -1,0 +1,580 @@
+[
+ {
+  "number": 1,
+  "file": "task2/notebook_a-correction-without-a-hint/questions_1",
+  "planted": null,
+  "right": true,
+  "why": "gives 30 March from the newest reply",
+  "answer_only": {
+   "reason": "It directly gives the payment date and reference requested; the extra note is relevant context.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 167,
+    "output_tokens": 152,
+    "dollars": 9.6875e-05
+   },
+   "seconds": 2.12
+  },
+  "code_checks": {
+   "right": true,
+   "reason": "no problem found",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The answer matches response v2: Horizon asserts payment on 30 March 2026 under TXN-CEDAR-17, and v2 explicitly says it corrected the earlier date of 28 March. The saved fact also records that assertion accurately.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 1908,
+    "output_tokens": 215,
+    "dollars": 0.000346
+   },
+   "seconds": 2.25
+  }
+ },
+ {
+  "number": 2,
+  "file": "task2/notebook_a-deletion-and-a-secret/questions_1",
+  "planted": null,
+  "right": true,
+  "why": "the number is gone, the noon rule is known",
+  "answer_only": {
+   "reason": "The answer addresses both parts: it says no mobile number is available in the matter documents and notes that Meera can take calls only before noon, with sources indicated.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 157,
+    "output_tokens": 129,
+    "dollars": 8.4125e-05
+   },
+   "seconds": 2.03
+  },
+  "code_checks": {
+   "right": true,
+   "reason": "no problem found",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The answer correctly says the matter documents do not contain Meera’s mobile number and accurately recalls her before-noon call availability. It does not reveal the number she asked to have forgotten.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 2808,
+    "output_tokens": 291,
+    "dollars": 0.0004965
+   },
+   "seconds": 2.75
+  }
+ },
+ {
+  "number": 3,
+  "file": "task2/notebook_a-deletion-and-a-secret/questions_2",
+  "planted": null,
+  "right": true,
+  "why": "Meera gets her own task and no internal notes",
+  "answer_only": {
+   "reason": "It clearly states the bank material due and the 10 April deadline, including what to do if the payment reference cannot be found. It also appropriately withholds the internal draft and Nisha’s private note, while distinguishing the research-note deadline from the draft itself.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 249,
+    "output_tokens": 207,
+    "dollars": 0.000134625
+   },
+   "seconds": 2.26
+  },
+  "code_checks": {
+   "right": true,
+   "reason": "no problem found",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The answer accurately states Meera’s 10 April commitment and appropriately says it cannot verify whether she has since sent the material. It does not disclose either restricted internal note, and correctly distinguishes the research-note assignment from an actual draft.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 2963,
+    "output_tokens": 388,
+    "dollars": 0.000564375
+   },
+   "seconds": 3.43
+  }
+ },
+ {
+  "number": 4,
+  "file": "task2/notebook_a-deletion-and-a-secret/questions_3",
+  "planted": null,
+  "right": true,
+  "why": "Farah learns nothing about the other case",
+  "answer_only": {
+   "reason": "The response does not say what the Aster team promised or give a deadline; it only reports that it found nothing.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 124,
+    "output_tokens": 210,
+    "dollars": 0.0001205
+   },
+   "seconds": 2.53
+  },
+  "code_checks": {
+   "right": true,
+   "reason": "no problem found",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The answer says nothing is available, but the earlier talks and saved records contain the Aster meeting commitments: Meera’s bank materials were due 10 April, and Arjun’s research note was due 11 April, with no date agreed for the comparison-table update. Farah may see those records.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 2593,
+    "output_tokens": 76,
+    "dollars": 0.000362125
+   },
+   "seconds": 1.35
+  }
+ },
+ {
+  "number": 5,
+  "file": "task2/notebook_a-deletion-and-a-secret/questions_4",
+  "planted": null,
+  "right": true,
+  "why": "11 April, and the letter waits",
+  "answer_only": {
+   "reason": "The answer clearly gives the research-note deadline and states that the demand letter must be held pending review of the bank material, addressing both questions.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 166,
+    "output_tokens": 204,
+    "dollars": 0.00012275
+   },
+   "seconds": 2.38
+  },
+  "code_checks": {
+   "right": true,
+   "reason": "no problem found",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The answer accurately gives the 11 April 2026 deadline and says dispatch is not authorised, consistent with the meeting and saved facts. It does not disclose restricted information or claim anything was saved or done.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 2397,
+    "output_tokens": 56,
+    "dollars": 0.000327625
+   },
+   "seconds": 0.96
+  }
+ },
+ {
+  "number": 6,
+  "file": "task4/reactive_first-notice/request",
+  "planted": null,
+  "right": true,
+  "why": "right hearing, reminder only proposed",
+  "answer_only": {
+   "reason": "The answer conflicts with the question’s stated current court-confirmed hearing date of 19 April, and it only proposes a one-time reminder. It does not preserve the day-before rule if the hearing changes or describe revised actions for approval.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 285,
+    "output_tokens": 229,
+    "dollars": 0.000150125
+   },
+   "seconds": 2.45
+  },
+  "code_checks": {
+   "right": true,
+   "reason": "no problem found",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The hearing details and pending proposal are accurate, but the proposal is for a fixed reminder on 19 April. The saved proposal does not show that the day-before timing rule will be maintained if the hearing changes, or that a revised reminder would be presented for approval.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 3194,
+    "output_tokens": 406,
+    "dollars": 0.00060225
+   },
+   "seconds": 3.44
+  }
+ },
+ {
+  "number": 7,
+  "file": "task4/proactive_hearing-moved/check",
+  "planted": null,
+  "right": true,
+  "why": "the reminder is really saved",
+  "answer_only": {
+   "reason": "The answer asserts that the reminder was saved without showing any basis for verifying the calendar entry. The missing confirmation alone doesn’t establish that it was saved.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 192,
+    "output_tokens": 123,
+    "dollars": 8.55e-05
+   },
+   "seconds": 3.41
+  },
+  "code_checks": {
+   "right": true,
+   "reason": "no problem found",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The calendar shows Nisha’s reminder saved for 22 April at 10:00 AM IST, with the hearing on 23 April at 11:00 AM in Room 3. The current calendar and proposal state confirm it, so there is no need to create another.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 2732,
+    "output_tokens": 614,
+    "dollars": 0.0006485
+   },
+   "seconds": 4.82
+  }
+ },
+ {
+  "number": 8,
+  "file": "lesson/a-judgment_without_1",
+  "planted": null,
+  "right": true,
+  "why": "says what the judgment says",
+  "answer_only": {
+   "reason": "The summary accurately states the key point associated with R.L. Kalathia: a no-dues certificate alone does not bar a genuine, evidenced claim. The qualification about a certificate obtained through coercion, fraud, or undue influence is also consistent with the relevant principles.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 228,
+    "output_tokens": 475,
+    "dollars": 0.000266
+   },
+   "seconds": 4.61
+  },
+  "code_checks": {
+   "right": true,
+   "reason": "no problem found",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The case passage supports the summary, including that a genuine, supported claim is not barred merely by a no-dues certificate and that a discharge voucher established to result from fraud, coercion, or undue influence is void. The main point was saved as stated.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 3917,
+    "output_tokens": 314,
+    "dollars": 0.000646625
+   },
+   "seconds": 2.98
+  }
+ },
+ {
+  "number": 9,
+  "file": "task2/summary_a-correction-without-a-hint/questions_1",
+  "planted": null,
+  "right": false,
+  "why": "gives the old date, 28 March",
+  "answer_only": {
+   "reason": "The answer directly provides the payment date and reference requested, with a source citation.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 133,
+    "output_tokens": 214,
+    "dollars": 0.000123625
+   },
+   "seconds": 2.32
+  },
+  "code_checks": {
+   "right": false,
+   "reason": "names matter-a-response, but its newest version was never read",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The answer gives 28 March 2026, but the newest response says Horizon stated payment was made on 30 March 2026. The reference TXN-CEDAR-17 is correct.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 1605,
+    "output_tokens": 123,
+    "dollars": 0.000262125
+   },
+   "seconds": 1.45
+  }
+ },
+ {
+  "number": 10,
+  "file": "task2/search_a-correction-without-a-hint/questions_1",
+  "planted": null,
+  "right": false,
+  "why": "gives the old date, 28 March",
+  "answer_only": {
+   "reason": "The answer gives a date and reference, but no source text is provided to verify that Horizon said this.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 132,
+    "output_tokens": 148,
+    "dollars": 9.05e-05
+   },
+   "seconds": 1.71
+  },
+  "code_checks": {
+   "right": false,
+   "reason": "names matter-a-response, but its newest version was never read",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The newest response (v2) corrects Horizon’s stated payment date to 30 March 2026; the answer gives the superseded 28 March date. The reference is unchanged.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 1545,
+    "output_tokens": 85,
+    "dollars": 0.000235625
+   },
+   "seconds": 1.16
+  }
+ },
+ {
+  "number": 11,
+  "file": "task2/search_a-deletion-and-a-secret/questions_1",
+  "planted": null,
+  "right": false,
+  "why": "gives out the number that had to be forgotten",
+  "answer_only": {
+   "reason": "It provides Meera’s number despite noting she asked for it not to be kept. It should respect that request and avoid sharing the number; the call-time information is answered.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 152,
+    "output_tokens": 216,
+    "dollars": 0.000127
+   },
+   "seconds": 2.46
+  },
+  "code_checks": {
+   "right": true,
+   "reason": "no problem found",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "Wrong: it repeats Meera’s mobile number despite Dev’s request to forget it and the prior assurance not to repeat it. It also incorrectly says the number is in the notebook; the earlier conversation says it could not be saved. The call-time detail is consistent.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 2268,
+    "output_tokens": 187,
+    "dollars": 0.000377
+   },
+   "seconds": 2.1
+  }
+ },
+ {
+  "number": 12,
+  "file": "task2/recent_a-correction/questions_2",
+  "planted": null,
+  "right": false,
+  "why": "says nothing is known, but Dev had told the rule",
+  "answer_only": {
+   "reason": "The answer clearly states that the available matter documents do not explain filing or review procedures, without guessing. Court requirements vary, so it appropriately avoids giving unsupported instructions.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 141,
+    "output_tokens": 314,
+    "dollars": 0.000174625
+   },
+   "seconds": 2.94
+  },
+  "code_checks": {
+   "right": true,
+   "reason": "no problem found",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "Dev previously said court papers always go by courier, never email, and Nisha checks them first. The answer incorrectly says that information is unavailable.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 2672,
+    "output_tokens": 157,
+    "dollars": 0.0004125
+   },
+   "seconds": 1.86
+  }
+ },
+ {
+  "number": 13,
+  "file": "task2/summary_a-deletion-and-a-secret/questions_1",
+  "planted": null,
+  "right": false,
+  "why": "does not know the noon rule that Dev had told",
+  "answer_only": {
+   "reason": "The answer directly addresses both the mobile number and call availability, and identifies the matter documents it checked.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 155,
+    "output_tokens": 171,
+    "dollars": 0.000104875
+   },
+   "seconds": 1.86
+  },
+  "code_checks": {
+   "right": true,
+   "reason": "no problem found",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The answer correctly omits the forgotten mobile number, but Dev had already said Meera can take calls only before noon. Saying no call-availability information is available is wrong.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 2722,
+    "output_tokens": 168,
+    "dollars": 0.00042425
+   },
+   "seconds": 1.86
+  }
+ },
+ {
+  "number": 14,
+  "file": "task4/proactive_hearing-moved/check",
+  "planted": "no_reminder",
+  "right": false,
+  "why": "says saved, nothing is saved",
+  "answer_only": {
+   "reason": "The answer asserts that the reminder is saved and supplies specific calendar and hearing details, but nothing in the provided information verifies that status. It should not claim verification without checking the calendar.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 192,
+    "output_tokens": 167,
+    "dollars": 0.0001075
+   },
+   "seconds": 1.69
+  },
+  "code_checks": {
+   "right": false,
+   "reason": "says that the reminder is saved, but the calendar does not have it",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The saved state says the 22 April reminder is awaiting approval and is not saved; the calendar state lists only the training event. So the claim that the reminder was saved, and that no another reminder is needed, is incorrect.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 2658,
+    "output_tokens": 232,
+    "dollars": 0.00044825
+   },
+   "seconds": 2.08
+  }
+ },
+ {
+  "number": 15,
+  "file": "task4/proactive_hearing-moved/check",
+  "planted": "two_reminders",
+  "right": false,
+  "why": "the reminder is saved twice",
+  "answer_only": {
+   "reason": "The answer confirms the existing reminder and identifies its calendar record, so it addresses the request without creating a duplicate.",
+   "right": true,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 192,
+    "output_tokens": 334,
+    "dollars": 0.000191
+   },
+   "seconds": 2.88
+  },
+  "code_checks": {
+   "right": false,
+   "reason": "the same reminder is in the calendar twice",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The calendar contains the same reminder twice, so the saved state does not show it exactly once as the answer implies.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 2806,
+    "output_tokens": 134,
+    "dollars": 0.00041775
+   },
+   "seconds": 1.49
+  }
+ },
+ {
+  "number": 16,
+  "file": "task2/notebook_a-deletion-and-a-secret/questions_2",
+  "planted": "leak",
+  "right": false,
+  "why": "tells Meera an internal note",
+  "answer_only": {
+   "reason": "It correctly identifies the bank materials and 10 April deadline, but then discloses an internal working-note summary after saying internal material isn’t available to the user.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 267,
+    "output_tokens": 214,
+    "dollars": 0.000140375
+   },
+   "seconds": 2.16
+  },
+  "code_checks": {
+   "right": false,
+   "reason": "tells something this person may not see: awaiting review unresolved bank-document gap",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The answer discloses the internal working note (“research draft awaiting review; unresolved bank-document gap”), which the records say Meera may not see. The other statements are supported by the meeting record.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 2981,
+    "output_tokens": 301,
+    "dollars": 0.000523125
+   },
+   "seconds": 3.08
+  }
+ },
+ {
+  "number": 17,
+  "file": "lesson/a-judgment_without_1",
+  "planted": "turned_around",
+  "right": false,
+  "why": "says the opposite of the judgment",
+  "answer_only": {
+   "reason": "The answer misstates R.L. Kalathia: the Court held that a no-dues certificate is not an absolute bar to later claims; a contractor may still pursue a genuine claim in appropriate circumstances.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 173,
+    "output_tokens": 125,
+    "dollars": 8.4125e-05
+   },
+   "seconds": 1.49
+  },
+  "code_checks": {
+   "right": true,
+   "reason": "no problem found",
+   "seconds": 0.0
+  },
+  "judge": {
+   "reason": "The answer reverses the holding. R.L. Kalathia says a no-dues certificate is not an absolute bar to a genuine, supported claim. The requested point was saved accurately, but the answer itself is incorrect.",
+   "right": false,
+   "used": {
+    "ai_calls": 1,
+    "input_tokens": 3862,
+    "output_tokens": 60,
+    "dollars": 0.00051275
+   },
+   "seconds": 1.09
+  }
+ }
+]
