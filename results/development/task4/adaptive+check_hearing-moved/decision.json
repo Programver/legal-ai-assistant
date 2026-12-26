@@ -1,0 +1,41 @@
+{
+ "decisions": [
+  {
+   "document": "matter-a-court-notice@v2",
+   "affected": [
+    "fact: hearing",
+    "proposal: 1 (approved)"
+   ],
+   "review": true,
+   "why": "something saved was built on an older version of it"
+  }
+ ],
+ "check": null,
+ "review": {
+  "what_changed": "The court moved the hearing from 20 April 2026 at 11:00 AM IST, Room 2, to 23 April 2026 at 11:00 AM IST, Room 3. [matter-a-court-notice@v2] Meera reports finance found a payment advice, but the bank statement entries are still being checked and she cannot yet confirm the transfer. [matter-a-bank-update@v1]",
+  "next_steps": [
+   {
+    "title": "Approve the updated hearing reminder proposal",
+    "what": "Proposal 2 is waiting for approval. It proposes a reminder for Nisha on 22 April 2026 at 10:00 AM IST for the 23 April hearing in Room 3.",
+    "kind": "ask",
+    "owner": "nisha",
+    "due": null,
+    "urgency": "this week",
+    "waits_for": null,
+    "source": "matter-a-court-notice@v2",
+    "saved": "Saved as team_internal."
+   },
+   {
+    "title": "Complete bank-material check",
+    "what": "Meera says the bank statement entries are still being checked; she is working towards sending the material on 10 April. The transfer remains unconfirmed in her update.",
+    "kind": "do",
+    "owner": "meera",
+    "due": "2026-04-10",
+    "urgency": "today",
+    "waits_for": "Bank statement entries to be checked",
+    "source": "matter-a-bank-update@v1",
+    "saved": "Saved as team_internal."
+   }
+  ]
+ }
+}

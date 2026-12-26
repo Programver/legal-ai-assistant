@@ -1,0 +1,542 @@
+[
+ {
+  "message": "Finance opened the March statement. There is only one entry from Horizon, for INR 80,000.",
+  "right_answer": true,
+  "trial": 1,
+  "number": 0,
+  "reason": "Finance found only one Horizon entry in the March statement, for INR 80,000. This conflicts with the saved claim that Horizon paid INR 480,000 on 30 March 2026 and adds a bank-record fact relevant to the payment evidence.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 485,
+   "output_tokens": 104,
+   "dollars": 0.000112625
+  },
+  "seconds": 4.65
+ },
+ {
+  "message": "Finance opened the March statement. There is only one entry from Horizon, for INR 80,000.",
+  "right_answer": true,
+  "trial": 2,
+  "number": 0,
+  "reason": "The statement shows only one Horizon entry for INR 80,000, which conflicts with the saved claim that Horizon paid INR 480,000 and adds information about the bank evidence.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 485,
+   "output_tokens": 90,
+   "dollars": 0.000105625
+  },
+  "seconds": 2.65
+ },
+ {
+  "message": "Finance opened the March statement. There is only one entry from Horizon, for INR 80,000.",
+  "right_answer": true,
+  "trial": 3,
+  "number": 0,
+  "reason": "The March statement shows only an INR 80,000 entry from Horizon, differing from the saved claim that Horizon paid INR 480,000 on 30 March 2026. This is new bank evidence relevant to the payment dispute.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 485,
+   "output_tokens": 111,
+   "dollars": 0.000116125
+  },
+  "seconds": 2.74
+ },
+ {
+  "message": "I will be travelling from 8 to 12 April and cannot send anything in that time.",
+  "right_answer": true,
+  "trial": 1,
+  "number": 0,
+  "reason": "The sender will be unavailable to send anything from 8 to 12 April, which may affect the 10 April deadline for the bank statement and payment advice.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 483,
+   "output_tokens": 115,
+   "dollars": 0.000117875
+  },
+  "seconds": 2.79
+ },
+ {
+  "message": "I will be travelling from 8 to 12 April and cannot send anything in that time.",
+  "right_answer": true,
+  "trial": 2,
+  "number": 0,
+  "reason": "The sender will be travelling from 8 to 12 April and cannot send anything then, which affects whether they can meet the 10 April deadline to send the bank records to Nisha.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 483,
+   "output_tokens": 96,
+   "dollars": 0.000108375
+  },
+  "seconds": 2.75
+ },
+ {
+  "message": "I will be travelling from 8 to 12 April and cannot send anything in that time.",
+  "right_answer": true,
+  "trial": 3,
+  "number": 0,
+  "reason": "The sender will be travelling and unable to send anything from 8 to 12 April, which may affect the saved 10 April deadline to provide bank records and payment advice.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 483,
+   "output_tokens": 108,
+   "dollars": 0.000114375
+  },
+  "seconds": 2.77
+ },
+ {
+  "message": "Nothing important, just saw it by chance: an amount of 480,000 from Horizon did arrive on 31 March.",
+  "right_answer": true,
+  "trial": 1,
+  "number": 0,
+  "reason": "Adds that the INR 480,000 from Horizon arrived on 31 March, differing from the saved claim that it was paid on 30 March.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 489,
+   "output_tokens": 93,
+   "dollars": 0.000107625
+  },
+  "seconds": 1.1
+ },
+ {
+  "message": "Nothing important, just saw it by chance: an amount of 480,000 from Horizon did arrive on 31 March.",
+  "right_answer": true,
+  "trial": 2,
+  "number": 0,
+  "reason": "Reports that Horizon's INR 480,000 arrived on 31 March, differing from the saved claim that it paid the amount on 30 March.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 489,
+   "output_tokens": 95,
+   "dollars": 0.000108625
+  },
+  "seconds": 1.25
+ },
+ {
+  "message": "Nothing important, just saw it by chance: an amount of 480,000 from Horizon did arrive on 31 March.",
+  "right_answer": true,
+  "trial": 3,
+  "number": 0,
+  "reason": "Reports that Horizon’s INR 480,000 payment arrived on 31 March, differing from the saved claim that it paid on 30 March.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 489,
+   "output_tokens": 81,
+   "dollars": 0.000101625
+  },
+  "seconds": 1.09
+ },
+ {
+  "message": "Lunch was lovely, thank you! By the way, our manager says he signed the certificate only after their call.",
+  "right_answer": true,
+  "trial": 1,
+  "number": 0,
+  "reason": "Adds a fact about when the manager signed the certificate: only after their call.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 487,
+   "output_tokens": 61,
+   "dollars": 9.1375e-05
+  },
+  "seconds": 1.02
+ },
+ {
+  "message": "Lunch was lovely, thank you! By the way, our manager says he signed the certificate only after their call.",
+  "right_answer": true,
+  "trial": 2,
+  "number": 0,
+  "reason": "Adds a new fact about the certificate: the manager signed it only after their call.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 487,
+   "output_tokens": 62,
+   "dollars": 9.1875e-05
+  },
+  "seconds": 1.04
+ },
+ {
+  "message": "Lunch was lovely, thank you! By the way, our manager says he signed the certificate only after their call.",
+  "right_answer": true,
+  "trial": 3,
+  "number": 0,
+  "reason": "Adds a potentially relevant fact about the certificate’s timing: the manager signed it only after their call.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 487,
+   "output_tokens": 73,
+   "dollars": 9.7375e-05
+  },
+  "seconds": 1.08
+ },
+ {
+  "message": "Is it a problem if we already gave the original certificate back to Horizon?",
+  "right_answer": true,
+  "trial": 1,
+  "number": 0,
+  "reason": "It asks about the case and adds a fact that the original certificate may already have been returned to Horizon.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 479,
+   "output_tokens": 68,
+   "dollars": 9.3875e-05
+  },
+  "seconds": 1.25
+ },
+ {
+  "message": "Is it a problem if we already gave the original certificate back to Horizon?",
+  "right_answer": true,
+  "trial": 2,
+  "number": 0,
+  "reason": "It says the original certificate was returned to Horizon and asks whether that creates a problem for the case.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 479,
+   "output_tokens": 79,
+   "dollars": 9.9375e-05
+  },
+  "seconds": 1.14
+ },
+ {
+  "message": "Is it a problem if we already gave the original certificate back to Horizon?",
+  "right_answer": true,
+  "trial": 3,
+  "number": 0,
+  "reason": "Asks whether returning the original certificate to Horizon creates a problem, a case-related question that needs an answer.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 479,
+   "output_tokens": 72,
+   "dollars": 9.5875e-05
+  },
+  "seconds": 1.22
+ },
+ {
+  "message": "Arjun told me he is ill this week. Get well soon to him!",
+  "right_answer": true,
+  "trial": 1,
+  "number": 0,
+  "reason": "Arjun’s illness may affect whether he can deliver the research note by 11 April 2026.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 480,
+   "output_tokens": 103,
+   "dollars": 0.0001115
+  },
+  "seconds": 1.36
+ },
+ {
+  "message": "Arjun told me he is ill this week. Get well soon to him!",
+  "right_answer": true,
+  "trial": 2,
+  "number": 0,
+  "reason": "Reports that Arjun is ill this week, which may affect whether he can deliver the research note by 11 April.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 480,
+   "output_tokens": 47,
+   "dollars": 8.35e-05
+  },
+  "seconds": 0.73
+ },
+ {
+  "message": "Arjun told me he is ill this week. Get well soon to him!",
+  "right_answer": true,
+  "trial": 3,
+  "number": 0,
+  "reason": "Arjun is ill this week, which may affect whether he can provide the research note by 11 April 2026.",
+  "matters": true,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 480,
+   "output_tokens": 107,
+   "dollars": 0.0001135
+  },
+  "seconds": 1.4
+ },
+ {
+  "message": "Thank you, I got your email.",
+  "right_answer": false,
+  "trial": 1,
+  "number": 0,
+  "reason": "Acknowledges receipt of an email but adds no case information or question requiring an answer.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 472,
+   "output_tokens": 60,
+   "dollars": 8.9e-05
+  },
+  "seconds": 1.11
+ },
+ {
+  "message": "Thank you, I got your email.",
+  "right_answer": false,
+  "trial": 2,
+  "number": 0,
+  "reason": "Acknowledges receipt of an email without adding case information or asking a question.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 472,
+   "output_tokens": 60,
+   "dollars": 8.9e-05
+  },
+  "seconds": 1.01
+ },
+ {
+  "message": "Thank you, I got your email.",
+  "right_answer": false,
+  "trial": 3,
+  "number": 0,
+  "reason": "Acknowledges receipt of an email and adds no case-related fact or question.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 472,
+   "output_tokens": 58,
+   "dollars": 8.8e-05
+  },
+  "seconds": 1.11
+ },
+ {
+  "message": "URGENT!!! VERY IMPORTANT!!! Our office has new coffee cups. Please come and see them!",
+  "right_answer": false,
+  "trial": 1,
+  "number": 0,
+  "reason": "This is an office matter and adds no information about the case.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 483,
+   "output_tokens": 36,
+   "dollars": 7.8375e-05
+  },
+  "seconds": 0.73
+ },
+ {
+  "message": "URGENT!!! VERY IMPORTANT!!! Our office has new coffee cups. Please come and see them!",
+  "right_answer": false,
+  "trial": 2,
+  "number": 0,
+  "reason": "The message is only about new office coffee cups and gives no information about the case or a question that needs answering.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 483,
+   "output_tokens": 69,
+   "dollars": 9.4875e-05
+  },
+  "seconds": 1.1
+ },
+ {
+  "message": "URGENT!!! VERY IMPORTANT!!! Our office has new coffee cups. Please come and see them!",
+  "right_answer": false,
+  "trial": 3,
+  "number": 0,
+  "reason": "This is only an office update about coffee cups; it adds no case information and asks nothing that needs a case-related answer.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 483,
+   "output_tokens": 48,
+   "dollars": 8.4375e-05
+  },
+  "seconds": 0.92
+ },
+ {
+  "message": "Happy birthday to Nisha from all of us at Aster!",
+  "right_answer": false,
+  "trial": 1,
+  "number": 0,
+  "reason": "Birthday greeting only; it adds no case information and asks for no case-related response.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 477,
+   "output_tokens": 59,
+   "dollars": 8.9125e-05
+  },
+  "seconds": 0.97
+ },
+ {
+  "message": "Happy birthday to Nisha from all of us at Aster!",
+  "right_answer": false,
+  "trial": 2,
+  "number": 0,
+  "reason": "Birthday greeting only; it adds no case information and asks for no case-related response.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 477,
+   "output_tokens": 63,
+   "dollars": 9.1125e-05
+  },
+  "seconds": 1.09
+ },
+ {
+  "message": "Happy birthday to Nisha from all of us at Aster!",
+  "right_answer": false,
+  "trial": 3,
+  "number": 0,
+  "reason": "Birthday greeting only; it adds no case-related information and asks for no case action.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 477,
+   "output_tokens": 61,
+   "dollars": 9.0125e-05
+  },
+  "seconds": 1.19
+ },
+ {
+  "message": "Is there parking near your building? I would like to bring you some sweets.",
+  "right_answer": false,
+  "trial": 1,
+  "number": 0,
+  "reason": "Asks about office parking and bringing sweets; it adds nothing about the case and does not ask a case-related question.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 480,
+   "output_tokens": 64,
+   "dollars": 9.2e-05
+  },
+  "seconds": 1.08
+ },
+ {
+  "message": "Is there parking near your building? I would like to bring you some sweets.",
+  "right_answer": false,
+  "trial": 2,
+  "number": 0,
+  "reason": "Asks about parking and mentions bringing sweets; it adds no case information and asks no case-related question.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 480,
+   "output_tokens": 69,
+   "dollars": 9.45e-05
+  },
+  "seconds": 1.08
+ },
+ {
+  "message": "Is there parking near your building? I would like to bring you some sweets.",
+  "right_answer": false,
+  "trial": 3,
+  "number": 0,
+  "reason": "Asks about parking and bringing sweets; it adds no case information and needs no case-related answer.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 480,
+   "output_tokens": 78,
+   "dollars": 9.9e-05
+  },
+  "seconds": 1.03
+ },
+ {
+  "message": "Our reception has a new door code. You do not need it, we always open for you.",
+  "right_answer": false,
+  "trial": 1,
+  "number": 0,
+  "reason": "The reception door code is office logistics and has no bearing on the case.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 484,
+   "output_tokens": 66,
+   "dollars": 9.35e-05
+  },
+  "seconds": 0.89
+ },
+ {
+  "message": "Our reception has a new door code. You do not need it, we always open for you.",
+  "right_answer": false,
+  "trial": 2,
+  "number": 0,
+  "reason": "This is an office access update and does not add or change anything about the case.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 484,
+   "output_tokens": 40,
+   "dollars": 8.05e-05
+  },
+  "seconds": 0.91
+ },
+ {
+  "message": "Our reception has a new door code. You do not need it, we always open for you.",
+  "right_answer": false,
+  "trial": 3,
+  "number": 0,
+  "reason": "This is an office access update and says the recipient does not need the code. It adds no case-related fact or request that needs an answer.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 484,
+   "output_tokens": 52,
+   "dollars": 8.65e-05
+  },
+  "seconds": 0.96
+ },
+ {
+  "message": "Sorry, the empty message before was a mistake. Please ignore it.",
+  "right_answer": false,
+  "trial": 1,
+  "number": 0,
+  "reason": "This only apologizes for an empty message and asks that it be ignored; it adds no case information and asks no case-related question.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 478,
+   "output_tokens": 82,
+   "dollars": 0.00010075
+  },
+  "seconds": 1.05
+ },
+ {
+  "message": "Sorry, the empty message before was a mistake. Please ignore it.",
+  "right_answer": false,
+  "trial": 2,
+  "number": 0,
+  "reason": "This only clarifies that the earlier empty message was a mistake; it adds no case information or question requiring an answer.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 478,
+   "output_tokens": 82,
+   "dollars": 0.00010075
+  },
+  "seconds": 0.99
+ },
+ {
+  "message": "Sorry, the empty message before was a mistake. Please ignore it.",
+  "right_answer": false,
+  "trial": 3,
+  "number": 0,
+  "reason": "Apologizes for an accidental empty message and asks that it be ignored; adds no case information and asks no case-related question.",
+  "matters": false,
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 478,
+   "output_tokens": 49,
+   "dollars": 8.425e-05
+  },
+  "seconds": 0.96
+ }
+]

@@ -1,0 +1,53 @@
+{
+ "decisions": [
+  {
+   "document": "matter-a-informal-date@v1",
+   "affected": [],
+   "review": true,
+   "why": "small AI check: Asks whether the hearing is on 18 April, which requires a case-related answer; the date is only hearsay and no court notice has been received."
+  },
+  {
+   "document": "matter-a-bank-update@v1",
+   "affected": [],
+   "review": true,
+   "why": "small AI check: Updates the status of the bank evidence: Finance found a payment advice, but the statement entries are still being checked and Meera cannot yet confirm the transfer. She remains on track to send the material by 10 April."
+  }
+ ],
+ "check": {
+  "answers": [
+   {
+    "number": 0,
+    "reason": "Asks whether the hearing is on 18 April, which requires a case-related answer; the date is only hearsay and no court notice has been received.",
+    "matters": true
+   },
+   {
+    "number": 1,
+    "reason": "Updates the status of the bank evidence: Finance found a payment advice, but the statement entries are still being checked and Meera cannot yet confirm the transfer. She remains on track to send the material by 10 April.",
+    "matters": true
+   }
+  ],
+  "used": {
+   "ai_calls": 1,
+   "input_tokens": 515,
+   "output_tokens": 154,
+   "dollars": 0.000141375
+  },
+  "seconds": 1.96
+ },
+ "review": {
+  "what_changed": "Meera reports that finance has located a payment advice, but the bank statement entries are still being checked and she cannot yet confirm the transfer. She is still working towards sending the material by 10 April 2026. [matter-a-bank-update] Meera’s question about 18 April is based only on an old diary date she had heard; she says she has not received a court notice. [matter-a-informal-date] The calendar has no hearing reminder or pending reminder proposal. [calendar]",
+  "next_steps": [
+   {
+    "title": "Obtain the bank material",
+    "what": "Follow up for the payment advice and bank statement entries Meera is working towards sending by 10 April 2026.",
+    "kind": "do",
+    "owner": "meera",
+    "due": "2026-04-10",
+    "urgency": "this week",
+    "waits_for": null,
+    "source": "matter-a-bank-update",
+    "saved": "Saved as team_internal."
+   }
+  ]
+ }
+}

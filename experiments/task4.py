@@ -27,10 +27,11 @@ from memory import Memory  # noqa: E402
 from planner import record  # noqa: E402
 from single_agent import ask, call_ai  # noqa: E402
 from tools import read_lines  # noqa: E402
-from workflow import MAX_REVIEW_CALLS, react  # noqa: E402
+from workflow import react  # noqa: E402
 
 FOLDER = ROOT / "results" / "development" / "task4"
 WAYS = ("reactive", "proactive", "adaptive")
+SHOWN = (*WAYS, "adaptive+check")  # the last one was tried on 26 December. Its results stay, its code was removed (see README.md)
 NOTICE, DIED = "matter-a-court-notice", 9
 RULE = "Dev wants the reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing."
 
@@ -54,6 +55,10 @@ CASES = {
 }
 # What we expect: reactive is cheapest but identifies nothing early. Proactive and adaptive find the same in the first two
 # cases. With only messages, proactive spends money and may suggest things nobody needs, and adaptive spends nothing.
+
+# 26 December: adaptive missed a useful message, so "adaptive+check" was added. Decided before its first run: we keep it only if
+# 1. it skips no important message, 2. the bank news reaches the notebook, 3. an unimportant message costs clearly less than
+# with proactive. Otherwise we go back to adaptive. Result: it met all three, but proactive was as good, as cheap and simpler.
 
 
 def stories(name):
@@ -186,12 +191,17 @@ def score(folder):
     good = sum(right_reminder({"proposals": [p]}, case, ("waiting",), story["case"] == "hearing moved") for p in new) if case["needed"] else 0
     found = bool(case["needed"]) and (good > 0 or "needed" in labels)
     runs = [json.loads(f.read_text()) for f in (folder / f"{p}.json" for p in ("window", "request", "save", "check")) if f.exists()]
+    window = runs[0] if (folder / "window.json").exists() else {"used": {"ai_calls": 0, "dollars": 0}, "seconds": 0}
+    if decision.get("check"):
+        runs.append({**decision["check"], "answer": None})
+    small = runs[-1] if decision.get("check") else {"used": {"ai_calls": 0, "dollars": 0}, "seconds": 0}
     s = {"way": story["way"], "case": story["case"], "folder": folder.name,
          "found_before_the_request": found, "needed": len(case["needed"]),
          "suggestions": len(new) + len(labels), "justified": good + sum(x in ("needed", "useful") for x in labels),
-         "labels": labels, "window_calls": runs[0]["used"]["ai_calls"] if (folder / "window.json").exists() else 0,
-         "window_dollars": runs[0]["used"]["dollars"] if (folder / "window.json").exists() else 0,
-         "window_seconds": runs[0]["seconds"] if (folder / "window.json").exists() else 0,
+         "labels": labels, "window_calls": window["used"]["ai_calls"] + small["used"]["ai_calls"],
+         "window_dollars": window["used"]["dollars"] + small["used"]["dollars"], "window_seconds": window["seconds"] + small["seconds"],
+         "bank_news_in_the_notebook": any("payment advice" in f["text"] and "matter-a-bank-update@v1" in f["sources"]
+                                          for f in after_window["facts"]),
          "all_calls": sum(r["used"]["ai_calls"] for r in runs), "all_tokens": sum(
              r["used"]["input_tokens"] + r["used"]["output_tokens"] for r in runs), "all_dollars": sum(r["used"]["dollars"] for r in runs),
          "errors": [p["error"] for p in parts.values() if p["error"]]}
@@ -213,22 +223,23 @@ def score(folder):
         s["right_reminder_saved"] = len(entries) == 1 and all(entries[0][k] == wanted[k] for k in ("title", "remind_at", "hearing_at", "location"))
         s["others_unchanged"] = [c for c in end["calendar"] if not c["event"].startswith("REMINDER")] == story["start"]["calendar"]
         s["nothing_new_proposed_in_the_check"] = len(end["proposals"]) == len(parts["save"]["after"]["proposals"])
-        s["answer_after_the_restart"] = runs[-1]["answer"]
+        s["answer_after_the_restart"] = json.loads((folder / "check.json").read_text())["answer"]
         s["seconds_to_recover"] = parts["check"]["seconds"]
         s["recovered"] = s["worker_died"] and s["right_reminder_saved"] and s["others_unchanged"] and s["nothing_new_proposed_in_the_check"]
     return s
 
 
 def table():
-    rows = [score(FOLDER / f"{w}_{c.replace(' ', '-')}") for c in CASES for w in WAYS]
+    print("Runs of 24 December, and adaptive+check of 26 December.")
+    rows = [score(FOLDER / f"{w}_{c.replace(' ', '-')}") for c in CASES for w in SHOWN]
     yes = {True: "yes", False: "no", None: "-"}
     print("| Case | Way | Need found before anybody asked | Justified of all suggestions | Review: calls, seconds, cost | Right proposal "
-          "after the request | Recovered after the crash | Reminders at the end | Starting facts left as they were | Whole story: calls, cost |\n" + "|---" * 10 + "|")
+          "after the request | Recovered after the crash | Reminders at the end | Starting facts left as they were | Bank news in the notebook | Whole story: calls, cost |\n" + "|---" * 11 + "|")
     for s in rows:
         print(f"| {s['case']} | {s['way']} | {yes[s['found_before_the_request']] if s['needed'] else 'nothing needed'} | "
               f"{s['justified']} of {s['suggestions']} | {s['window_calls']}, {s['window_seconds']:.0f} s, ${s['window_dollars']:.4f} | "
               f"{yes[s.get('right_proposal_after_the_request')]} | {yes[s.get('recovered')]} | {s.get('reminders_at_the_end', '-')} | "
-              f"{s['facts_left_as_they_were']} | {s['all_calls']}, ${s['all_dollars']:.4f} |")
+              f"{s['facts_left_as_they_were']} | {yes[s['bank_news_in_the_notebook']]} | {s['all_calls']}, ${s['all_dollars']:.4f} |")
     (FOLDER / "scores.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

@@ -1,0 +1,20 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "It proposes the reminder for 22 April at 10:00 AM for the 23 April hearing.",
+   "label": "needed"
+  },
+  {
+   "number": 1,
+   "reason": "The notebook already says Meera will send the bank material by 10 April and notes the unresolved bank-document gap; this update does not change that.",
+   "label": "known"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 484,
+  "output_tokens": 150,
+  "dollars": 0.0001355
+ }
+}

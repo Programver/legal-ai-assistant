@@ -4,6 +4,7 @@
     proactive   the AI reviews every new document
     adaptive    our code first decides whether a review is worth it. Only then does the AI look
 
+We chose proactive: it is simple and skips no document. The other two stay for the comparison.
 A review may correct facts, propose a reminder and write down next steps. It can never approve or save a reminder.
 """
 import json
