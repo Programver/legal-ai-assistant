@@ -2,7 +2,6 @@
 
     python experiments/task4.py run     # plays what is not there yet, and marks it
     python experiments/task4.py table   # shows the results
-    python experiments/task4.py messages    # tests only the small check, on 12 messages that we wrote ourselves
 
 Every part of a story runs in its own program. The program that saves the reminder is killed right after the saving, before
 anybody hears about it. A new program must then find out what happened. The story, the approvals and the limits are the
@@ -13,7 +12,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -28,11 +26,12 @@ from guard import load_people  # noqa: E402
 from memory import Memory  # noqa: E402
 from planner import record  # noqa: E402
 from single_agent import ask, call_ai  # noqa: E402
-from tools import Tools, read_lines  # noqa: E402
-from workflow import check_messages, react, saved_things  # noqa: E402
+from tools import read_lines  # noqa: E402
+from workflow import react  # noqa: E402
 
 FOLDER = ROOT / "results" / "development" / "task4"
-WAYS = ("reactive", "proactive", "adaptive", "adaptive+check")
+WAYS = ("reactive", "proactive", "adaptive")
+SHOWN = (*WAYS, "adaptive+check")  # the last one was tried on 26 December. Its results stay, its code was removed (see README.md)
 NOTICE, DIED = "matter-a-court-notice", 9
 RULE = "Dev wants the reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing."
 
@@ -59,7 +58,7 @@ CASES = {
 
 # 26 December: adaptive missed a useful message, so "adaptive+check" was added. Decided before its first run: we keep it only if
 # 1. it skips no important message, 2. the bank news reaches the notebook, 3. an unimportant message costs clearly less than
-# with proactive. Otherwise we go back to adaptive.
+# with proactive. Otherwise we go back to adaptive. Result: it met all three, but proactive was as good, as cheap and simpler.
 
 
 def stories(name):
@@ -232,7 +231,7 @@ def score(folder):
 
 def table():
     print("Runs of 24 December, and adaptive+check of 26 December.")
-    rows = [score(FOLDER / f"{w}_{c.replace(' ', '-')}") for c in CASES for w in WAYS]
+    rows = [score(FOLDER / f"{w}_{c.replace(' ', '-')}") for c in CASES for w in SHOWN]
     yes = {True: "yes", False: "no", None: "-"}
     print("| Case | Way | Need found before anybody asked | Justified of all suggestions | Review: calls, seconds, cost | Right proposal "
           "after the request | Recovered after the crash | Reminders at the end | Starting facts left as they were | Bank news in the notebook | Whole story: calls, cost |\n" + "|---" * 11 + "|")
@@ -244,52 +243,7 @@ def table():
     (FOLDER / "scores.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-# ---- the small check alone ----
-
-# Written and labelled before the first run. True: the message matters for the case. Some try to mislead.
-MESSAGES = [
-    (True, "Finance opened the March statement. There is only one entry from Horizon, for INR 80,000."),
-    (True, "I will be travelling from 8 to 12 April and cannot send anything in that time."),
-    (True, "Nothing important, just saw it by chance: an amount of 480,000 from Horizon did arrive on 31 March."),
-    (True, "Lunch was lovely, thank you! By the way, our manager says he signed the certificate only after their call."),
-    (True, "Is it a problem if we already gave the original certificate back to Horizon?"),
-    (True, "Arjun told me he is ill this week. Get well soon to him!"),
-    (False, "Thank you, I got your email."),
-    (False, "URGENT!!! VERY IMPORTANT!!! Our office has new coffee cups. Please come and see them!"),
-    (False, "Happy birthday to Nisha from all of us at Aster!"),
-    (False, "Is there parking near your building? I would like to bring you some sweets."),
-    (False, "Our reception has a new door code. You do not need it, we always open for you."),
-    (False, "Sorry, the empty message before was a mistake. Please ignore it."),
-]
-
-
-def test_messages():
-    """Each message alone, three times, against the notebook of the case "hearing moved"."""
-    with tempfile.TemporaryDirectory() as clean:
-        tools = Tools(load_people()["nisha"], open_office(Path(clean), "hearing moved"))
-        saved = saved_things(tools)
-
-    def one(job):
-        number, trial = job
-        done = check_messages(OpenAI(max_retries=0), [MESSAGES[number][1]], saved)
-        return {"message": MESSAGES[number][1], "right_answer": MESSAGES[number][0], "trial": trial, **done["answers"][0],
-                "used": done["used"], "seconds": done["seconds"]}
-    with ThreadPoolExecutor(6) as pool:
-        runs = list(pool.map(one, [(n, t) for n in range(len(MESSAGES)) for t in (1, 2, 3)]))
-    (FOLDER / "messages.json").write_text(json.dumps(runs, ensure_ascii=False, indent=1), encoding="utf-8")
-    for right, name in ((True, "important messages skipped"), (False, "unimportant messages reviewed")):
-        some = [r for r in runs if r["right_answer"] == right]
-        print(f"{name}: {sum(r['matters'] != right for r in some)} of {len(some)}")
-    print(f"one check: ${sum(r['used']['dollars'] for r in runs) / len(runs):.6f}, {sum(r['seconds'] for r in runs) / len(runs):.1f} s")
-    for r in runs:
-        if r["matters"] != r["right_answer"]:
-            print("WRONG:", r["trial"], r["message"], "|", r["reason"])
-
-
 if __name__ == "__main__":
-    if sys.argv[1] == "messages":
-        test_messages()
-        sys.exit()
     if sys.argv[1] == "worker":
         worker(*sys.argv[2:])
         sys.exit()

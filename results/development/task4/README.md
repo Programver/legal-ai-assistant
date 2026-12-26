@@ -59,8 +59,7 @@ Before the first run we wrote down when we would keep it (commit 59dfd11). Resul
 | The bank news reaches the notebook | yes, in all three stories |
 | An unimportant message costs clearly less than with proactive | $0.0001 and 1.4 s, against $0.0015 and 9 s for proactive's review of two messages |
 
-It also sent none of the 6 unimportant messages to a review (0 of 18). So we keep it: **adaptive+check is our choice.**
-Command: `python experiments/task4.py messages`, answers in `messages.json`.
+It also sent none of the 6 unimportant messages to a review (0 of 18). The answers are in `messages.json`.
 
 What this does not show:
 - We wrote the 12 messages and the check's instructions ourselves, at the same time. Other messages can be harder.
@@ -71,3 +70,18 @@ What this does not show:
 - More reviews also bring more needless suggestions: three in the runs with the check. Two repeat what the notebook had, and
   one says "approve proposal 2", which the proposal itself already shows. The marker called that last one "needed" here and
   "unnecessary" for proactive. We count it as unnecessary both times, so "2 of 3" in the table should be read as 1 of 3.
+
+## Our choice: proactive
+
+adaptive+check met its three conditions, but in our stories proactive did just as well:
+
+| All three reviews together | Proactive | Adaptive | Adaptive+check |
+|---|---|---|---|
+| Need found early | 2 of 2 | 2 of 2 | 2 of 2 |
+| Bank news in the notebook | 3 of 3 | 0 of 3 | 3 of 3 |
+| Unnecessary suggestions | 1 | 0 | 3 |
+| Cost | $0.0051 | $0.0025 | $0.0049 |
+
+Proactive needs no rule and no extra check, and it cannot skip an important message. So we chose it, and removed the code of
+the small check. That code is in commit 8083289. The price: every unimportant message gets a full review too. An office
+with many such messages should think again about the small check.
