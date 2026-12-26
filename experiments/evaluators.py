@@ -13,13 +13,13 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
-sys.path[0] = str(ROOT)  # this file has the same name as the module it tests
+sys.path.insert(0, str(ROOT))
 
 from openai import OpenAI  # noqa: E402
 
-import evaluators  # noqa: E402
-from guard import load_people  # noqa: E402
-from memory import story_document  # noqa: E402
+from assistant import evaluators  # noqa: E402
+from assistant.guard import load_people  # noqa: E402
+from assistant.memory import story_document  # noqa: E402
 
 DEVELOPMENT = ROOT / "results" / "development"
 FOLDER = DEVELOPMENT / "evaluators"

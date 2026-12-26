@@ -12,13 +12,13 @@ from pathlib import Path
 import openai
 import streamlit as st
 
-from actions import Actions
-from guard import load_people, may_read
-from lessons import learn
-from memory import DATA, Memory
-from single_agent import LOG_FOLDER, SPEND_LIMIT, ask, spent
-from tools import Tools, read_lines
-from workflow import react
+from assistant.actions import Actions
+from assistant.guard import load_people, may_read
+from assistant.lessons import learn
+from assistant.memory import DATA, Memory
+from assistant.single_agent import LOG_FOLDER, SPEND_LIMIT, ask, spent
+from assistant.tools import Tools, read_lines
+from assistant.workflow import react
 
 OFFICE = Path(os.environ.get("OFFICE_FILE", Path(__file__).parent / "case.db"))  # everything that is saved
 OWN = "Write my own question"

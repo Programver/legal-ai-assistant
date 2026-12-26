@@ -9,11 +9,11 @@ A review may correct facts, propose a reminder and write down next steps. It can
 """
 import json
 
-from guard import may_read
-from memory import story_document
-from planner import record
-from single_agent import ask
-from tools import TOOL_LIST, Tools
+from assistant.guard import may_read
+from assistant.memory import story_document
+from assistant.planner import record
+from assistant.single_agent import ask
+from assistant.tools import TOOL_LIST, Tools
 
 MAX_REVIEW_CALLS = 8
 

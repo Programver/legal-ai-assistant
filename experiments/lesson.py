@@ -21,10 +21,10 @@ sys.path.insert(0, str(ROOT))
 
 from openai import OpenAI  # noqa: E402
 
-from guard import load_people  # noqa: E402
-from lessons import learn  # noqa: E402
-from memory import Memory  # noqa: E402
-from single_agent import ask  # noqa: E402
+from assistant.guard import load_people  # noqa: E402
+from assistant.lessons import learn  # noqa: E402
+from assistant.memory import Memory  # noqa: E402
+from assistant.single_agent import ask  # noqa: E402
 
 FOLDER = ROOT / "results" / "development" / "lesson"
 OLD = ROOT / "results" / "development" / "task2"

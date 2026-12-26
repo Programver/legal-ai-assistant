@@ -6,7 +6,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
-import benchmark
+from assistant import benchmark
 
 ALL_TOOLS = ["search_documents", "read_document", "read_memory", "write_memory", "list_tasks", "prepare_action", "apply_action"]
 

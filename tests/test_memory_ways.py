@@ -5,10 +5,10 @@ from types import SimpleNamespace as Obj
 import numpy as np
 import pytest
 
-import memory_ways
-import single_agent
+from assistant import memory_ways
+from assistant import single_agent
 from test_agent import PEOPLE, memory  # noqa: F401
-from tools import Tools
+from assistant.tools import Tools
 
 
 @pytest.fixture(autouse=True)
@@ -46,7 +46,7 @@ def test_search_shows_the_closest_ones(memory, tmp_path, monkeypatch):  # noqa: 
     def encode(text, normalize_embeddings):
         one = lambda t: np.array([t.count("courier"), 0.1])  # noqa: E731
         return np.array([one(t) for t in text]) if isinstance(text, list) else one(text)
-    monkeypatch.setattr("tools.load_model", lambda: Obj(encode=encode))
+    monkeypatch.setattr("assistant.tools.load_model", lambda: Obj(encode=encode))
     chat = [("dev", "papers go by courier", "noted")] + [("dev", f"talk {i}", "x") for i in range(5)]
     assert "papers go by courier" in talk(memory, tmp_path, "search", *chat, ("dev", "courier?", "yes"))[-1]
 

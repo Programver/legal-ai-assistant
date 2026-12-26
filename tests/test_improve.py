@@ -4,9 +4,9 @@ from types import SimpleNamespace as Obj
 
 import pytest
 
-import benchmark
-import improve
-import single_agent
+from assistant import benchmark
+from assistant import improve
+from assistant import single_agent
 
 RULES = "- Rule one.\n- Rule two.\n- At most {calls} calls."
 GOOD = {"cause": "prompt", "evidence": "e", "can_rules_fix_it": True, "old_text": "- Rule two.", "new_text": "- Rule two, better.", "why": "w"}

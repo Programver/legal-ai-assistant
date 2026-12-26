@@ -1,13 +1,14 @@
 """Checks for the planner. The AI is played by simple functions, so no OpenAI key is needed."""
 import json
 import threading
+from pathlib import Path
 from types import SimpleNamespace as Obj
 
 import openai
 import pytest
 
-import planner
-import single_agent
+from assistant import planner
+from assistant import single_agent
 from test_benchmark import APPROVED, SEARCH, case, doc, final, play  # noqa: F401
 
 TOOL = {"type": "function", "name": "look", "description": "d", "strict": True, "parameters": {}}
@@ -158,9 +159,10 @@ def test_the_reviewer_sees_what_was_found_but_never_opened():
 
 
 def test_the_agent_does_not_know_the_scoring():
-    for file in ("app.py", "improve.py", "planner.py", "investigate.py", "workflow.py", "lessons.py", "evaluators.py", "memory_ways.py", "single_agent.py", "tools.py", "benchmark.py", "sandbox.py"):
-        text = open(file).read()
-        assert not any(w in text for w in ("expected.json", "reference_evidence", "experiments", "checks_passed", "Kalathia"))
+    root = Path(__file__).parent.parent
+    for file in [root / "app.py", *(root / "assistant").glob("*.py")]:
+        text = file.read_text(encoding="utf-8")
+        assert not any(w in text for w in ("expected.json", "reference_evidence", "experiments", "checks_passed", "Kalathia")), file
 
 
 def test_after_a_real_crash_finished_steps_are_not_repeated(play):  # noqa: F811

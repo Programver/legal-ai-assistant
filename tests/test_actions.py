@@ -5,10 +5,10 @@ import sys
 
 import pytest
 
-from actions import Actions
-from guard import load_people
-from memory import Memory
-from tools import TOOL_LIST, Tools
+from assistant.actions import Actions
+from assistant.guard import load_people
+from assistant.memory import Memory
+from assistant.tools import TOOL_LIST, Tools
 
 PEOPLE = load_people()
 NOTICE = "matter-a-court-notice"
@@ -46,7 +46,7 @@ def save(office, number=1, who="dev"):
 def in_another_program(tmp_path, moment=None, number=1):
     """Save a proposal in a separate program, which dies at the given moment."""
     crash = f"a.interrupt = lambda m: os._exit(9) if m == {moment!r} else None\n" if moment else ""
-    code = ("import os\nfrom actions import Actions\nfrom guard import load_people\nfrom memory import Memory\n"
+    code = ("import os\nfrom assistant.actions import Actions\nfrom assistant.guard import load_people\nfrom assistant.memory import Memory\n"
             f"a = Actions(Memory({str(tmp_path / 'case.db')!r}))\n{crash}print(a.save(load_people()['dev'], {number}))")
     return subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE, text=True)
 

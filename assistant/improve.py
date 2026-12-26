@@ -6,8 +6,8 @@ never the right answers.
 import json
 import re
 
-from planner import record
-from single_agent import call_ai
+from assistant.planner import record
+from assistant.single_agent import call_ai
 
 ROUNDS = 3        # at most so many suggestions
 LONGEST = 600     # characters of a new rule

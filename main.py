@@ -4,11 +4,11 @@ from datetime import datetime
 
 from openai import OpenAI
 
-from actions import Actions
-from guard import load_people
-from lessons import learn
-from memory import Memory
-from single_agent import LOG_FOLDER, SPEND_LIMIT, ask, spent
+from assistant.actions import Actions
+from assistant.guard import load_people
+from assistant.lessons import learn
+from assistant.memory import Memory
+from assistant.single_agent import LOG_FOLDER, SPEND_LIMIT, ask, spent
 
 people = load_people()
 name = input("Who are you? ").strip().lower()

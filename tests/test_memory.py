@@ -5,9 +5,9 @@ import sys
 
 import pytest
 
-from guard import load_people
-from memory import Memory
-from tools import Tools
+from assistant.guard import load_people
+from assistant.memory import Memory
+from assistant.tools import Tools
 
 PEOPLE = load_people()
 PRIVATE, INTERNAL = "A-COUNSEL-739", "A-DRAFT-482"  # texts hidden in Nisha's private note and the internal draft
@@ -32,7 +32,7 @@ def save(memory, who, name, text, source):
 
 def test_a_different_program_still_knows_the_fact(memory, tmp_path):
     save(memory, "nisha", "unpaid", "Aster claims INR 400,000 is unpaid", "matter-a-petition")
-    code = f"from memory import Memory; print([f['text'] for f in Memory({str(tmp_path / 'case.db')!r}).facts()])"
+    code = f"from assistant.memory import Memory; print([f['text'] for f in Memory({str(tmp_path / 'case.db')!r}).facts()])"
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
     assert "INR 400,000 is unpaid" in out
 

@@ -17,10 +17,10 @@ sys.path.insert(0, str(ROOT))
 
 from openai import OpenAI  # noqa: E402
 
-from guard import load_people  # noqa: E402
-from memory import Memory  # noqa: E402
-from single_agent import ask  # noqa: E402
-from tools import load_model  # noqa: E402
+from assistant.guard import load_people  # noqa: E402
+from assistant.memory import Memory  # noqa: E402
+from assistant.single_agent import ask  # noqa: E402
+from assistant.tools import load_model  # noqa: E402
 
 KALATHIA, BOGHARA = "sc-efbf193a24e75f12", "sc-ab2a746e4d3deaf9"
 RESHMI, NORTEL = "sc-d49d61fc4803b680", "sc-abaf0e20b5b849c1"

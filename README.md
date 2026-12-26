@@ -42,7 +42,7 @@ There is also a small version for the terminal: `python main.py`.
 - **Go on after a stop or a crash:** just start the page again. Everything that was saved is in `case.db`, and nothing is saved twice.
 - **Start the story again:** "Start again" on the left side of the page, or delete `case.db`.
 - **The benchmark** makes a new office for every run in `runs/`. This folder can be deleted.
-- **Money:** all runs together stop at $1.50 (`SPEND_LIMIT` in `single_agent.py`). The file `.spent` counts. Delete it to start at zero.
+- **Money:** all runs together stop at $1.50 (`SPEND_LIMIT` in `assistant/single_agent.py`). The file `.spent` counts. Delete it to start at zero.
 
 ## How it works
 
@@ -60,18 +60,33 @@ question -> guard: what may this person see? -> agent with tools -> draft -> rev
 - **New documents:** the assistant reviews each one before anybody asks.
 - **Lessons:** the assistant looks back at its work and may suggest a lesson. It is used only after a person says yes.
 
+**What you start** (main folder):
+
 | File | What it does |
 |---|---|
 | `app.py`, `main.py` | the page, and the version for the terminal |
+| `agent.py`, `baseline.py` | the final system and the simple agent, started by the benchmark |
+
+**The code of the assistant** (`assistant/`):
+
+| File | What it does |
+|---|---|
 | `guard.py`, `tools.py` | who may see what, and the tools of the assistant |
 | `single_agent.py`, `planner.py` | the loop of one agent, and draft + reviewer + helpers (LangGraph) |
 | `memory.py`, `actions.py`, `lessons.py` | documents and facts, calendar and approvals, learned lessons (SQLite) |
 | `investigate.py`, `workflow.py` | three ways to investigate, three ways to react to new documents |
 | `memory_ways.py` | the other three memories, for the comparison |
-| `evaluators.py`, `improve.py`, `prompts/` | three automatic checkers, the prompt improver, the versions of the rules |
-| `benchmark.py`, `sandbox.py`, `agent.py`, `baseline.py` | the 12 benchmark cases, with their own small tools |
+| `evaluators.py`, `improve.py` | three automatic checkers, and the prompt improver |
+| `benchmark.py`, `sandbox.py` | the 12 benchmark cases, with their own small tools |
+
+**The rest:**
+
+| Folder | What is in it |
+|---|---|
+| `prompts/` | the versions of the rules for the benchmark |
 | `experiments/`, `results/`, `logs/` | the experiments, their results, and early practice questions |
-| `test_*.py` | 139 tests with a pretend AI. They need no key and cost nothing: `python -m pytest -q` |
+| `tests/` | 139 tests with a pretend AI. They need no key and cost nothing: `python -m pytest -q` |
+| `VAIDH_Agentic_AI_Data_230/` | the data of the assignment, unchanged |
 
 The page and the benchmark use the same agent, reviewer and helpers. Only the tools and the rules are different.
 
@@ -137,6 +152,7 @@ The experiments. Most of them skip a run whose result is already saved, so move 
 - **Cost:** calculated from the measured tokens with the prices read on 23 December 2026: $0.125 (input) and $0.50 (output) per million tokens.
   The input price is the highest one that can apply, so the real cost may be lower. A question on the page costs less than one cent in most cases.
 - **All development and all experiments together:** $1.43. The 36 final runs are $0.042 of it.
+- The final runs were made with commit `4d1fc4b`. After that, the files were only sorted into folders.
 - Libraries: OpenAI, LangGraph, Streamlit, sentence-transformers, NumPy, pytest. Versions are in `requirements.txt`.
 
 ## Known limits

@@ -12,11 +12,11 @@ import re
 
 import numpy as np
 
-import tools as office_tools
-from guard import may_read
-from memory import strictest
-from single_agent import MAX_AI_CALLS, ask, call_ai
-from tools import TOOL_LIST, Tools
+from assistant import tools as office_tools
+from assistant.guard import may_read
+from assistant.memory import strictest
+from assistant.single_agent import MAX_AI_CALLS, ask, call_ai
+from assistant.tools import TOOL_LIST, Tools
 
 TABLES = """
 CREATE TABLE IF NOT EXISTS conversations(number INTEGER PRIMARY KEY, matter TEXT, visibility TEXT, text TEXT);

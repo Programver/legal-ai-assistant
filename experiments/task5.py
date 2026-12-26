@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT))
 
 from openai import OpenAI  # noqa: E402
 
-import improve  # noqa: E402
+from assistant import improve  # noqa: E402
 
 COMMON, STRESS = ROOT / "VAIDH_Agentic_AI_Data_230" / "common", ROOT / "experiments" / "stress"
 PROMPTS, FOLDER = ROOT / "prompts", ROOT / "results" / "development" / "task5"

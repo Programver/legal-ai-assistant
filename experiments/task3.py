@@ -21,12 +21,12 @@ sys.path.insert(0, str(ROOT))
 
 from openai import OpenAI  # noqa: E402
 
-from guard import load_people  # noqa: E402
-from investigate import check, find, investigate  # noqa: E402
-from memory import Memory  # noqa: E402
-from planner import record  # noqa: E402
-from single_agent import call_ai  # noqa: E402
-from tools import Tools, load_judgments, load_model, read_lines  # noqa: E402
+from assistant.guard import load_people  # noqa: E402
+from assistant.investigate import check, find, investigate  # noqa: E402
+from assistant.memory import Memory  # noqa: E402
+from assistant.planner import record  # noqa: E402
+from assistant.single_agent import call_ai  # noqa: E402
+from assistant.tools import Tools, load_judgments, load_model, read_lines  # noqa: E402
 
 FOLDER = ROOT / "results" / "development" / "task3"
 AFTER_FIX = FOLDER / "after_fix"
