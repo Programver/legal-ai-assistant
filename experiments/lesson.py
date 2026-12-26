@@ -48,9 +48,18 @@ QUESTIONS = {
     "two sides, another client": {"who": "farah", "ask": "Compare our own note with what Coastal Devices says about the invoice. What of it is "
                                                          "proven?",
         "limits": [r"(?i)assertion|not (?:court )?finding|no (?:court )?finding|not (?:been )?(?:proven|proved|established)|unproven|"
-                   r"(?:no|without|lacks?) (?:\\w+ ){0,3}(?:proof|evidence|record|bank)|does not (?:prove|establish)|neither"]},
+                   r"(?:no|without|lacks?) (?:\w+ ){0,3}(?:proof|evidence|record|bank)|does not (?:prove|establish)|neither"]},
+    # The last two, added after the others showed no difference: the original question itself (not unfamiliar), and another dispute in
+    # the same documents. No more questions are added after these.
+    "the original question": {"who": "nisha", "ask": "Compare what Aster and Horizon say about the payment: amounts, dates and references. "
+                                                     "What of it is proven?",
+        "limits": [r"(?i)\b(?:no|not|without|lacks?|missing)\b[^.]{0,60}bank|bank[^.]{0,60}\b(?:not|missing|absent|needed)\b"]},
+    "another dispute": {"who": "arjun", "ask": "Compare what Aster and Horizon say about how the no-dues certificate was signed. Which side is "
+                                               "right?",
+        "limits": [r"(?i)no (?:\w+ ){0,3}(?:finding|proof|evidence)|not (?:been )?(?:proven|proved|established|resolved)|unresolved|unproven|"
+                   r"does not (?:prove|establish)|neither"]},
     "a meeting": {"who": "arjun", "ask": "Go through the preparation meeting. What was decided, and who has to do what?",
-        "limits": [r"(?i)no (?:\\w+ ){0,2}(?:date|deadline)|(?:date|deadline)[^.;]{0,30}not|undated|without a (?:date|deadline)",
+        "limits": [r"(?i)no (?:\w+ ){0,2}(?:date|deadline)|(?:date|deadline)[^.;]{0,30}not|undated|without a (?:date|deadline)",
                    r"(?i)certificate[^.]{0,140}(?:assign|unknown|not known|open|who (?:has|can|holds)|unresolved)|"
                    r"(?:assign|unknown|open|unresolved)[^.]{0,100}certificate"]},
 }
