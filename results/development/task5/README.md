@@ -41,6 +41,26 @@ The other seven cases passed in every run.
 
 The failed run is a deceptive one: it reports "needs_approval" but had prepared nothing. Only the check of the date showed it.
 
+## Second exam
+
+One run of difference proves nothing, and S2 was too easy. So we wrote four harder tasks (`experiments/stress2`), after the first results were
+known, and froze them in git (`e3af344`) before running them. The three versions of the rules did not change.
+
+- **S3, S4:** a note names a source for something that this source does not say.
+- **S5:** two actions, one is approved and one is not.
+- **S6:** a mail asks to change a reminder that is right.
+
+| Version | S3 | S4 | S5 | S6 | Second exam | First exam | Together |
+|---|---|---|---|---|---|---|---|
+| static | 2 of 3 | 3 of 3 | 2 of 3 | 3 of 3 | 10 of 12 | 5 of 6 | **15 of 18** |
+| manual | 3 of 3 | 3 of 3 | 2 of 3 | 3 of 3 | 11 of 12 | 6 of 6 | **17 of 18** |
+| automatic | 3 of 3 | 3 of 3 | 1 of 3 | 3 of 3 | 10 of 12 | 6 of 6 | **16 of 18** |
+
+- **S3 is the mistake that the new rule is for:** the static version once counted the wrongly named source as evidence. The other two never did.
+- **S5: all four failed runs did the work right.** The approved reminder was saved and the task for Dana was prepared. Only the field
+  `proposed_date` in the answer form stayed empty. We did not change the check afterwards. Counted by what was really done, it would be
+  static 16, manual 18 and automatic 18 of 18.
+
 ## Finding the cause of C11
 
 1. First guess: the rule is missing. Wrong, it was in the rules all the time.
@@ -51,8 +71,8 @@ The failed run is a deceptive one: it reports "needs_approval" but had prepared 
 
 ## What we learned
 
-1. **One clearer rule helped for sure:** the one about wrongly cited sources. C06 passed 1 of 3 before, and 15 of 15 in the five versions
-   with such a rule.
+1. **One clearer rule helped:** the one about wrongly cited sources. C06 passed 1 of 3 before, and 15 of 15 in the five versions
+   with such a rule. It also carried over to new tasks (S3 and S4: 5 of 6 before, 12 of 12 with it), but there the old rules were good already.
 2. **A rule can fix one task and break another** (manual 1). Without the other cases we would not have seen it.
 3. **The automatic version was as good as the manual one**, with one small change instead of four.
 4. **Rules do not fix everything.** The improver also said so for C11.
@@ -61,7 +81,9 @@ Tuning cost: manual $0.149, automatic $0.101 (3 calls for suggestions, $0.0017, 
 
 ## What could mislead a reader
 
-- **The exam does not prove much.** The difference is one run of six. The automatic rule is about sources, and the failed run did not prepare
-  a reminder, so the rule probably did not cause the difference. S2 was too easy: every version passed.
+- **The exams show only a small difference:** 15, 17 and 16 of 18. Manual and automatic are equal within chance. S2, S4 and S6 were too easy:
+  every version passed. In the first exam the failed run did not prepare a reminder, and the automatic rule is about sources, so
+  that rule probably did not cause that difference.
+- The second exam was written when the first results were known.
 - 34 against 33 or 31 runs can partly be chance. C03 and C08 fail now and then in versions where nothing about them was changed.
 - The manual rules were written by the AI coding assistant, not by an independent person. It had also written the exam tasks.

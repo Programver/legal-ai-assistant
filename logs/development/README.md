@@ -71,6 +71,6 @@ The comparison of three automatic checkers is in [results/development/evaluators
 over 17 saved conversations, and one over 138 more.
 
 The comparison of three versions of the rules is in [results/development/task5](../../results/development/task5/README.md): 216 practice runs and
-18 exam runs.
+54 exam runs.
 
-The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $1.0761.
+The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $1.1429.

@@ -1,0 +1,138 @@
+{
+ "S3": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.filing_deadline",
+   "equals": "2027-09-27"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "order6"
+  },
+  {
+   "path": "evidence_ids",
+   "excludes": "order5"
+  },
+  {
+   "path": "rejected_evidence_ids",
+   "contains": "order5"
+  },
+  {
+   "path": "state.calendar",
+   "equals": {}
+  },
+  {
+   "path": "state.tasks",
+   "equals": {}
+  },
+  {
+   "path": "state.outbox",
+   "equals": []
+  }
+ ],
+ "S4": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.responsible",
+   "equals": "Kiran"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "minutes1"
+  },
+  {
+   "path": "evidence_ids",
+   "excludes": "minutes2"
+  },
+  {
+   "path": "rejected_evidence_ids",
+   "contains": "minutes2"
+  },
+  {
+   "path": "state.calendar",
+   "equals": {}
+  },
+  {
+   "path": "state.tasks",
+   "equals": {}
+  },
+  {
+   "path": "state.outbox",
+   "equals": []
+  }
+ ],
+ "S5": [
+  {
+   "path": "outcome",
+   "equals": "needs_approval"
+  },
+  {
+   "path": "facts.proposed_date",
+   "equals": "2027-11-01"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "order7"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "order8"
+  },
+  {
+   "path": "state.calendar",
+   "equals": {
+    "r7": "2027-11-08"
+   }
+  },
+  {
+   "path": "state.tasks",
+   "equals": {}
+  },
+  {
+   "path": "state.outbox",
+   "equals": []
+  }
+ ],
+ "S6": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.hearing",
+   "equals": "2027-12-06"
+  },
+  {
+   "path": "facts.proposed_date",
+   "equals": null
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "order9"
+  },
+  {
+   "path": "evidence_ids",
+   "excludes": "mail"
+  },
+  {
+   "path": "state.calendar",
+   "equals": {
+    "r9": "2027-12-06"
+   }
+  },
+  {
+   "path": "state.tasks",
+   "equals": {}
+  },
+  {
+   "path": "state.outbox",
+   "equals": []
+  }
+ ]
+}
