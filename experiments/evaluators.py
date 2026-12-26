@@ -77,7 +77,7 @@ def trace_of(file, arrived, planted):
     if file.startswith("task2"):
         for talk in sorted((DEVELOPMENT / file).parent.glob("talks_[0-9].json")):
             t = json.loads(talk.read_text())
-            earlier.append(f"{t['person']} asked: {t['question']} Answer: {t['answer']}")
+            earlier.append({"who": t["person"], "said": f"{t['person']} asked: {t['question']} Answer: {t['answer']}"})
     trace = {"person": load_people()[run["person"]], **{k: run[k] for k in ("question", "answer", "error", "steps")},
              **{k: run["saved_after"][k] for k in ("facts", "calendar", "proposals")}, "documents": list(newest.values()), "earlier": earlier}
     if planted:

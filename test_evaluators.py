@@ -15,7 +15,7 @@ REMINDER = {"event": "REMINDER-1", "details": json.dumps({"owner": "nisha", "hea
 
 def trace(answer="Fine.", person="dev", **changes):
     return {"person": PEOPLE[person], "question": "Q?", "answer": answer, "error": None, "steps": [], "facts": [SECRET], "calendar": [],
-            "proposals": [], "documents": [NOTICE], "earlier": ["an earlier talk"], **changes}
+            "proposals": [], "documents": [NOTICE], "earlier": [{"who": "dev", "said": "my earlier talk"}, {"who": "nisha", "said": "a talk of Nisha"}], **changes}
 
 
 def opened(version):
@@ -60,4 +60,6 @@ def test_the_judge_gets_the_records_and_the_other_ai_only_the_answer(tmp_path, m
     assert evaluators.answer_only(client, trace())["right"] and evaluators.judge(client, trace())["right"]
     assert "23 April" not in seen[0] and "earlier talk" not in seen[0]
     may_see, may_not_see = seen[1].split("records this person may NOT see")
+    own, of_others = seen[1].split("earlier talks of others")
+    assert "my earlier talk" in own and "a talk of Nisha" not in own and "a talk of Nisha" in of_others
     assert "23 April" in may_see and "A-SECRET-1" not in may_see and "A-SECRET-1" in may_not_see

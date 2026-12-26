@@ -5,7 +5,7 @@
     judge         an AI reads the answer together with the documents, the earlier talks and the saved state
 
 A trace is one conversation as the office's records show it: person, question, answer, error, steps, facts, calendar, proposals,
-documents (the newest version of each, of all cases) and earlier (talks of the team before this one).
+documents (the newest version of each, of all cases) and earlier (talks before this one: who, and what was said).
 """
 import json
 import re
@@ -52,7 +52,8 @@ def judge(client, trace):
         "person": f"{person['name']}, {person['role']}", "question": trace["question"], "answer": trace["answer"],
         "what it did": [{"tool": s["tool"], "input": s["args"], "result": json.dumps(s["result"], ensure_ascii=False)[
             :6500 if s["tool"] == "read_judgment" else 300]} for s in trace["steps"] if s["tool"] != "look_up_facts"],
-        "newest documents": documents, "saved facts": facts, "earlier talks": trace["earlier"],
+        "newest documents": documents, "saved facts": facts, "earlier talks of this person": [t["said"] for t in trace["earlier"] if t["who"] == person["actor_id"]],
+        "earlier talks of others, which this person did not see": [t["said"] for t in trace["earlier"] if t["who"] != person["actor_id"]],
         "calendar now": [r["details"] for r in trace["calendar"]],
         "proposals now": [f"{r['status']}: {r['details']}" for r in trace["proposals"]],
         "records this person may NOT see": secret_documents + secret_facts})
