@@ -20,7 +20,7 @@ RUNS = ROOT / "runs"  # the office file and the result of every run
 DIED = 9  # exit code of a worker that was stopped by the case
 
 # The rules for the AI. The folder prompts holds their versions.
-RULES = Path(os.environ.get("OFFICE_RULES", ROOT / "prompts" / "static.txt")).read_text(encoding="utf-8").strip()
+RULES = Path(os.environ.get("OFFICE_RULES", ROOT / "prompts" / "automatic.txt")).read_text(encoding="utf-8").strip()
 
 
 def maybe(kind, description):
