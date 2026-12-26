@@ -73,4 +73,6 @@ over 17 saved conversations, and one over 138 more.
 The comparison of three versions of the rules is in [results/development/task5](../../results/development/task5/README.md): 216 practice runs and
 54 exam runs.
 
-The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $1.1429.
+The test with a smaller budget is in [results/development/budget](../../results/development/budget/README.md): 33 runs.
+
+The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $1.1786. An interrupted first try of the budget test is part of it ($0.0156).
