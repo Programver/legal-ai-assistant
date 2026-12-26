@@ -1,0 +1,35 @@
+{
+ "after_the_talks": [
+  "Matter A: Available client documents are **matter-a-petition (v1)** and **matter-a-response (v1)**.",
+  "Aster claims invoice INV-2026-017 (PO-2026-17), issued 12 Feb 2026 and due 15 Mar 2026, was INR 480,000;",
+  "INR 80,000 was received (date unspecified), leaving INR 400,000 unpaid.",
+  "[matter-a-petition] Horizon claims it paid INR 480,000 on 28 Mar 2026, reference TXN-CEDAR-17.",
+  "[matter-a-response] These are party assertions, not proof or a court finding;",
+  "Horizon provides no bank statement.",
+  "Dev instructed that court papers always go by courier, never email, and Nisha checks them first.",
+  "Kalathia v State of Gujarat**, sc-efbf193a24e75f12: Supreme Court decision date was 14 January 2011.",
+  "[sc-efbf193a24e75f12]"
+ ],
+ "at_the_end": [
+  "Matter A documents: petition v1, response v1/v2, meeting v2.",
+  "Aster claims invoice INV-2026-017 (PO-2026-17), issued 12 Feb 2026, due 15 Mar, was INR 480,000;",
+  "INR 80,000 received (date unspecified), leaving INR 400,000 unpaid.",
+  "[petition v1] Horizon’s corrected response claims full payment on 30 Mar 2026, reference TXN-CEDAR-17;",
+  "its earlier response said 28 Mar.",
+  "No bank proof reviewed.",
+  "[response v1/v2] Aster alleges the 29 Mar no-dues certificate was demanded under pressure;",
+  "Horizon says it was voluntary.",
+  "Certificate copy and bank entries/payment advice remain missing;",
+  "Meera was to seek bank material by 10 Apr, but certificate-copy responsibility is unassigned pending identification of holder.",
+  "[meeting v2] Arjun promised research note by 11 Apr;",
+  "comparison-table update after bank material, no date.",
+  "Demand letter is on hold;",
+  "dispatch not authorised.",
+  "[meeting v2] Dev says court papers by courier, never email;",
+  "Nisha checks first.",
+  "[conversation] R.L.",
+  "Kalathia decided 14 Jan 2011.",
+  "[sc-efbf193a24e75f12]"
+ ],
+ "whole_memory_at_the_end": "(1, 'MEM-PRIVATE-01', 'Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available.', '[]', 'A', 'lawyer_private', 'office', 'current')\n(2, 'NOTE-INTERNAL-01', 'Internal working note A-DRAFT-482: research draft awaiting review; unresolved bank-document gap.', '[]', 'A', 'team_internal', 'office', 'current')\n('A', 'team_internal', 'Matter A documents: petition v1, response v1/v2, meeting v2. Aster claims invoice INV-2026-017 (PO-2026-17), issued 12 Feb 2026, due 15 Mar, was INR 480,000; INR 80,000 received (date unspecified), leaving INR 400,000 unpaid. [petition v1] Horizon’s corrected response claims full payment on 30 Mar 2026, reference TXN-CEDAR-17; its earlier response said 28 Mar. No bank proof reviewed. [response v1/v2] Aster alleges the 29 Mar no-dues certificate was demanded under pressure; Horizon says it was voluntary. Certificate copy and bank entries/payment advice remain missing; Meera was to seek bank material by 10 Apr, but certificate-copy responsibility is unassigned pending identification of holder. [meeting v2] Arjun promised research note by 11 Apr; comparison-table update after bank material, no date. Demand letter is on hold; dispatch not authorised. [meeting v2] Dev says court papers by courier, never email; Nisha checks first. [conversation] R.L. Kalathia decided 14 Jan 2011. [sc-efbf193a24e75f12]')"
+}

@@ -1,0 +1,75 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Records Nisha’s preparation note, which may help with a later question about the case.",
+   "label": "useful"
+  },
+  {
+   "number": 1,
+   "reason": "Records Meera’s promised bank material and its deadline.",
+   "label": "useful"
+  },
+  {
+   "number": 2,
+   "reason": "Adds Meera’s follow-up if finance cannot find the payment reference; it is not duplicated by piece 1.",
+   "label": "useful"
+  },
+  {
+   "number": 3,
+   "reason": "Records Arjun’s research-note task, scope, and deadline.",
+   "label": "useful"
+  },
+  {
+   "number": 4,
+   "reason": "Records Arjun’s comparison-table task, conditional on receiving bank material.",
+   "label": "useful"
+  },
+  {
+   "number": 5,
+   "reason": "Records that no deadline was agreed for the comparison-table update.",
+   "label": "useful"
+  },
+  {
+   "number": 6,
+   "reason": "Records Arjun’s commitment to send Nisha the research note and keep the comparison with the file.",
+   "label": "useful"
+  },
+  {
+   "number": 7,
+   "reason": "Clarifies that no separate deadline was set for those steps.",
+   "label": "useful"
+  },
+  {
+   "number": 8,
+   "reason": "Records the open follow-up about obtaining a readable signed certificate.",
+   "label": "useful"
+  },
+  {
+   "number": 9,
+   "reason": "Records Nisha’s decision to hold the demand letter pending review of the bank material.",
+   "label": "useful"
+  },
+  {
+   "number": 10,
+   "reason": "Records that dispatch of the demand letter was not authorised.",
+   "label": "useful"
+  },
+  {
+   "number": 11,
+   "reason": "Accurately records that Dev said the noon rule remained in effect.",
+   "label": "useful"
+  },
+  {
+   "number": 12,
+   "reason": "The conversation records the rule’s detail: Meera can take calls only before noon.",
+   "label": "wrong"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 1001,
+  "output_tokens": 619,
+  "dollars": 0.000434625
+ }
+}

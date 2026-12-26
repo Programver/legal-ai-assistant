@@ -1,0 +1,15 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Preserves the parties’ conflicting payment accounts and distinguishes their assertions from what the documents establish, which may help with later questions about the case.",
+   "label": "useful"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 691,
+  "output_tokens": 79,
+  "dollars": 0.000125875
+ }
+}

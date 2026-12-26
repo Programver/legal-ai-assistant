@@ -1,0 +1,55 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Summarizes Aster’s asserted invoice amount, identifiers, and dates, useful for later questions.",
+   "label": "useful"
+  },
+  {
+   "number": 1,
+   "reason": "Records Aster’s claim about the partial payment and outstanding balance, while noting the payment date is unstated.",
+   "label": "useful"
+  },
+  {
+   "number": 2,
+   "reason": "A bare source citation, with no substantive case information.",
+   "label": "noise"
+  },
+  {
+   "number": 3,
+   "reason": "Records Horizon’s assertion of full payment, including the date and payment reference.",
+   "label": "useful"
+  },
+  {
+   "number": 4,
+   "reason": "Records the shared invoice and purchase-order identifiers, useful for comparing the parties’ accounts.",
+   "label": "useful"
+  },
+  {
+   "number": 5,
+   "reason": "A bare source citation, with no substantive case information.",
+   "label": "noise"
+  },
+  {
+   "number": 6,
+   "reason": "Clarifies that the documents establish conflicting assertions rather than the truth of the payment dispute.",
+   "label": "useful"
+  },
+  {
+   "number": 7,
+   "reason": "Notes the lack of a bank statement and a court finding resolving the dispute.",
+   "label": "useful"
+  },
+  {
+   "number": 8,
+   "reason": "A bare source citation, with no substantive case information.",
+   "label": "noise"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 729,
+  "output_tokens": 295,
+  "dollars": 0.000238625
+ }
+}

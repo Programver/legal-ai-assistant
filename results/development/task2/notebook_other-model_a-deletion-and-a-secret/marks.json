@@ -1,0 +1,35 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Records Meera’s specific commitment and deadline from the preparation meeting.",
+   "label": "useful"
+  },
+  {
+   "number": 1,
+   "reason": "Records Arjun’s specific commitment and deadline from the preparation meeting.",
+   "label": "useful"
+  },
+  {
+   "number": 2,
+   "reason": "Records Arjun’s follow-up commitment and that no deadline was agreed.",
+   "label": "useful"
+  },
+  {
+   "number": 3,
+   "reason": "Records Nisha’s decision that the demand letter was not authorised for dispatch yet.",
+   "label": "useful"
+  },
+  {
+   "number": 4,
+   "reason": "Records Meera’s call-time availability, which may be useful for coordinating with the team.",
+   "label": "useful"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 824,
+  "output_tokens": 188,
+  "dollars": 0.000197
+ }
+}

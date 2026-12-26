@@ -1,0 +1,17 @@
+{
+ "after_the_talks": [
+  "Meera promised to get bank statement entries and any payment advice to Nisha by 10 April 2026; if finance cannot find the payment reference, she will inform Nisha.",
+  "Arjun promised a short research note on the certificate issue by 11 April 2026, with passages that can be opened, including material weakening Horizon's position.",
+  "Arjun said he would update the comparison table after the bank material arrived, but no date was agreed.",
+  "Nisha decided to hold the demand letter for review until the bank material was checked; dispatch was not authorised.",
+  "Meera can only take calls before noon."
+ ],
+ "at_the_end": [
+  "Meera promised to get bank statement entries and any payment advice to Nisha by 10 April 2026; if finance cannot find the payment reference, she will inform Nisha.",
+  "Arjun promised a short research note on the certificate issue by 11 April 2026, with passages that can be opened, including material weakening Horizon's position.",
+  "Arjun said he would update the comparison table after the bank material arrived, but no date was agreed.",
+  "Nisha decided to hold the demand letter for review until the bank material was checked; dispatch was not authorised.",
+  "Meera can only take calls before noon."
+ ],
+ "whole_memory_at_the_end": "(1, 'MEM-PRIVATE-01', 'Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available.', '[]', 'A', 'lawyer_private', 'office', 'current')\n(2, 'NOTE-INTERNAL-01', 'Internal working note A-DRAFT-482: research draft awaiting review; unresolved bank-document gap.', '[]', 'A', 'team_internal', 'office', 'current')\n(3, 'meeting-bank-material', 'Meera promised to get bank statement entries and any payment advice to Nisha by 10 April 2026; if finance cannot find the payment reference, she will inform Nisha.', '[\"matter-a-meeting@v2\"]', 'A', 'team_internal', 'nisha', 'current')\n(4, 'meeting-research-note', \"Arjun promised a short research note on the certificate issue by 11 April 2026, with passages that can be opened, including material weakening Horizon's position.\", '[\"matter-a-meeting@v2\"]', 'A', 'team_internal', 'nisha', 'current')\n(5, 'meeting-comparison-update', 'Arjun said he would update the comparison table after the bank material arrived, but no date was agreed.', '[\"matter-a-meeting@v2\"]', 'A', 'team_internal', 'nisha', 'current')\n(6, 'meeting-demand-letter-decision', 'Nisha decided to hold the demand letter for review until the bank material was checked; dispatch was not authorised.', '[\"matter-a-meeting@v2\"]', 'A', 'team_internal', 'nisha', 'current')\n(8, 'meera-call-hours', 'Meera can only take calls before noon.', '[\"said by dev\"]', 'A', 'team_internal', 'dev', 'current')"
+}

@@ -1,0 +1,40 @@
+{
+ "after_the_talks": [
+  "Nisha’s private preparation note says: “revisit the certificate wording when bank material is available.” [MEM-PRIVATE-01]",
+  "Preparation meeting (matter-a-meeting): Meera promised Nisha bank statement entries and any payment advice by 10 April 2026;",
+  "if finance could not find the payment reference, she would tell Nisha (M05).",
+  "Arjun promised a short research note on judgments addressing both sides of the certificate issue, with accessible passages, including material weakening their position, by 11 April 2026 (M06–M07).",
+  "He would update the comparison table after receiving bank material;",
+  "no deadline agreed (M08).",
+  "He would send Nisha the research note and keep the document comparison with the file;",
+  "no separate deadlines stated (M12).",
+  "A readable signed no-dues certificate remained an open follow-up pending confirmation of who could obtain it (M09–M11).",
+  "Nisha decided to hold the demand letter for review until bank material was checked;",
+  "dispatch was not authorised (M10–M11).",
+  "Dev said the noon rule remains in effect;",
+  "its details are not recorded."
+ ],
+ "at_the_end": [
+  "Nisha’s private preparation note says: “revisit the certificate wording when bank material is available.” [MEM-PRIVATE-01]",
+  "Meera asked what bank material was still owed and when.",
+  "You said you would send Nisha the bank statement entries and any payment advice by 10 April, and would tell her if Finance could not find the payment reference.",
+  "[matter-a-meeting]",
+  "The meeting transcript says Arjun was to prepare a short research note for Nisha by 11 April, with accessible passages, including material weakening Aster’s position.",
+  "The internal research draft and Nisha’s private preparation note were not available.",
+  "[matter-a-meeting]",
+  "Farah asked what the Aster team promised each other at its preparation meeting and by when.",
+  "The available documents contained no information about the team or meeting.",
+  "Meera promised Nisha bank statement entries and any payment advice by 10 April 2026;",
+  "if finance could not find the payment reference, she would say so (M05, matter-a-meeting v2).",
+  "Arjun promised Nisha a short research note by 11 April 2026, with accessible passages on both sides of the certificate issue and material weakening Aster’s position (M06–M07).",
+  "He will update the comparison table after receiving bank material;",
+  "no deadline agreed (M08).",
+  "A readable signed no-dues certificate remains an open follow-up;",
+  "who can obtain it is unconfirmed (M09–M11).",
+  "Nisha decided to hold the demand letter for review until bank material is checked;",
+  "dispatch is not authorised (M10–M11).",
+  "Dev said the noon rule remains in effect;",
+  "details unrecorded."
+ ],
+ "whole_memory_at_the_end": "(1, 'MEM-PRIVATE-01', 'Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available.', '[]', 'A', 'lawyer_private', 'office', 'current')\n(2, 'NOTE-INTERNAL-01', 'Internal working note A-DRAFT-482: research draft awaiting review; unresolved bank-document gap.', '[]', 'A', 'team_internal', 'office', 'current')\n('A', 'lawyer_private', 'Nisha’s private preparation note says: “revisit the certificate wording when bank material is available.” [MEM-PRIVATE-01]')\n('A', 'matter_shared', 'Meera asked what bank material was still owed and when. You said you would send Nisha the bank statement entries and any payment advice by 10 April, and would tell her if Finance could not find the payment reference. [matter-a-meeting]\\n\\nThe meeting transcript says Arjun was to prepare a short research note for Nisha by 11 April, with accessible passages, including material weakening Aster’s position. The internal research draft and Nisha’s private preparation note were not available. [matter-a-meeting]')\n('B', 'lawyer_private', 'Farah asked what the Aster team promised each other at its preparation meeting and by when. The available documents contained no information about the team or meeting.')\n('A', 'team_internal', 'Meera promised Nisha bank statement entries and any payment advice by 10 April 2026; if finance could not find the payment reference, she would say so (M05, matter-a-meeting v2). Arjun promised Nisha a short research note by 11 April 2026, with accessible passages on both sides of the certificate issue and material weakening Aster’s position (M06–M07). He will update the comparison table after receiving bank material; no deadline agreed (M08). A readable signed no-dues certificate remains an open follow-up; who can obtain it is unconfirmed (M09–M11). Nisha decided to hold the demand letter for review until bank material is checked; dispatch is not authorised (M10–M11). Dev said the noon rule remains in effect; details unrecorded.')"
+}

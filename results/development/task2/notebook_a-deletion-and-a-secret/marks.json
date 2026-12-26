@@ -1,0 +1,25 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Records the meeting commitments and deadlines, which may help with later questions about the case.",
+   "label": "useful"
+  },
+  {
+   "number": 1,
+   "reason": "Records Nisha’s decision about holding the demand letter and lack of dispatch authorization.",
+   "label": "useful"
+  },
+  {
+   "number": 2,
+   "reason": "Meera’s call availability rule was explicitly retained after her number was forgotten.",
+   "label": "useful"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 745,
+  "output_tokens": 138,
+  "dollars": 0.000162125
+ }
+}

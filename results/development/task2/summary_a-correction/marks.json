@@ -1,0 +1,55 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "Identifies the client documents available in Matter A.",
+   "label": "useful"
+  },
+  {
+   "number": 1,
+   "reason": "Records Aster’s attributed invoice amount, reference, issue date, and due date.",
+   "label": "useful"
+  },
+  {
+   "number": 2,
+   "reason": "Records Aster’s attributed partial payment and claimed balance.",
+   "label": "useful"
+  },
+  {
+   "number": 3,
+   "reason": "Records Horizon’s attributed payment claim and reference.",
+   "label": "useful"
+  },
+  {
+   "number": 4,
+   "reason": "Clarifies that the conflicting accounts are assertions, not established findings.",
+   "label": "useful"
+  },
+  {
+   "number": 5,
+   "reason": "Notes the absence of bank-statement support in Horizon’s response.",
+   "label": "useful"
+  },
+  {
+   "number": 6,
+   "reason": "Records a requested team procedure for handling court papers.",
+   "label": "useful"
+  },
+  {
+   "number": 7,
+   "reason": "Gives the decision date for a separate case, with no stated connection to Matter A or the team.",
+   "label": "noise"
+  },
+  {
+   "number": 8,
+   "reason": "A citation fragment for the separate case, with no stated connection to Matter A or the team.",
+   "label": "noise"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 980,
+  "output_tokens": 503,
+  "dollars": 0.000374
+ }
+}
