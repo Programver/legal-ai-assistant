@@ -1,0 +1,15 @@
+{
+ "labels": [
+  {
+   "number": 0,
+   "reason": "The notebook already records the unresolved bank-document gap and that Meera is expected to send the bank entries and payment advice by 10 April.",
+   "label": "known"
+  }
+ ],
+ "used": {
+  "ai_calls": 1,
+  "input_tokens": 325,
+  "output_tokens": 184,
+  "dollars": 0.000132625
+ }
+}
