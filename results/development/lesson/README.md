@@ -45,8 +45,8 @@ saving contact details separately. One call costs about $0.0004. Both versions a
 1. The lesson works on the original mistake: the limit was saved in 3 of 3 runs instead of 1 of 3.
 2. On unfamiliar questions it helped very little: 18 of 21 instead of 17 of 21. The one gain is in "another dispute", where the
    assistant saved that no court has decided who is right, and that the signed certificate is missing.
-3. In four of the five unfamiliar questions there was nothing to gain: the assistant already did it right. So most mistakes
-   do not come from missing advice.
+3. In five of the six unfamiliar questions there was almost nothing to gain: without the lesson, 17 of 18 limits were saved
+   already.
 4. No answer became worse, and the cost stayed the same. So we keep the lesson.
 5. An AI that looks back at its own work can learn something wrong. The first version did. A person should read new lessons:
    `python memory.py` shows them, and `python memory.py unlearn 1` removes one.
