@@ -101,8 +101,9 @@ if __name__ == "__main__":
         version = sys.argv[2]
         file = PROMPTS / "static.txt" if version == "static" else FOLDER / f"{version}.txt"
         records = run_all(file, COMMON, FOLDER / f"practice_{version}.json")
-        if version != "static":
-            print(version, improve.decide(by_case(json.loads((FOLDER / "practice_static.json").read_text())), by_case(records))[1])
+        if version != "static":  # compared with the last version that was kept
+            before = {"manual_1": "static", "manual_2": "static", "manual_3": "manual_2"}[version]
+            print(version, improve.decide(by_case(json.loads((FOLDER / f"practice_{before}.json").read_text())), by_case(records))[1])
     if what == "improve":
         automatic()
     if what == "exam":
