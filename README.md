@@ -37,6 +37,36 @@ There is also a small version for the terminal: `python main.py`.
 | 5 | Dev | "Ask": "Has the reminder been saved?" |
 | 6 | Farah | "Ask": tries to open the brief of another client and gets nothing |
 
+### Screenshots
+
+From a test of the whole story in a real browser with the real AI, on 26 December 2026.
+
+**1. Dev asks for a reminder.** The answer names its sources and says that the reminder waits for approval.
+
+![Dev asks for a reminder](screenshots/1_ask.png)
+
+**2. The court moves the hearing.** The assistant notices it without being asked and prepares a corrected reminder.
+
+![The assistant reacts to a new court notice](screenshots/2_new_document.png)
+
+**3. Nisha decides.** Only a person can approve a reminder or a lesson.
+
+![A reminder and a lesson wait for approval](screenshots/3_approvals.png)
+
+**4. Dev checks.** The assistant looks in the calendar and does not create a second reminder.
+
+![Dev asks if the reminder is saved](screenshots/4_check.png)
+
+**5. Farah works on another case** and gets nothing about Aster.
+
+![Farah gets no access](screenshots/5_no_access.png)
+
+**6. The notebook.** Every fact has its source and shows if it is outdated.
+
+![The notebook with saved facts](screenshots/6_notebook.png)
+
+During this test the assistant had one small extra text for the AI, the fix for C11 that we undid later. The page itself is the same.
+
 ### Start again, or go on
 
 - **Go on after a stop or a crash:** just start the page again. Everything that was saved is in `case.db`, and nothing is saved twice.
@@ -85,6 +115,7 @@ question -> guard: what may this person see? -> agent with tools -> draft -> rev
 |---|---|
 | `prompts/` | the versions of the rules for the benchmark |
 | `experiments/`, `results/`, `logs/` | the experiments, their results, and early practice questions |
+| `screenshots/` | the pictures above |
 | `tests/` | 139 tests with a pretend AI. They need no key and cost nothing: `python -m pytest -q` |
 | `VAIDH_Agentic_AI_Data_230/` | the data of the assignment, unchanged |
 
@@ -167,7 +198,22 @@ The experiments. Most of them skip a run whose result is already saved, so move 
 
 ## AI assistance
 
-The code, the experiments, the test tasks, the labels and the README files were written with an AI coding assistant (Claude Code). The author decided
-the direction and the design step by step, questioned the results and approved each part. Examples of the author's decisions: proactive instead of
-adaptive, a person must approve every lesson, all 12 cases as the test for each change of the rules, a harder second exam, and a check of all 138
-answers instead of a sample. The handwritten report and the video are the author's own work.
+The code, the experiments, the test tasks, the labels and the README files were written with an AI coding assistant (Claude Code). I decided the
+direction step by step, questioned the results and approved each part. Some of these decisions started as a suggestion of the AI assistant. I discussed
+them first and then chose them. The handwritten report and the video are my own work.
+
+**My decisions about the design**
+
+- Replace the plan at the start with a draft, a reviewer, and separate helpers only for what is missing.
+- A person must approve every lesson before the assistant uses it, like a reminder.
+- Proactive instead of adaptive for new documents: it cost about the same, was simpler, and missed nothing.
+- Remove the re-ranker and the keyword search, because they made the project more complex and did not help.
+- Tell the last AI call about the list of tools used, also in its instructions, and not only give it the list.
+- Start again with small, simple steps when the first version of the code was too complex to understand, and leave out FastAPI.
+
+**My decisions about the testing**
+
+- Test every change of the rules on all 12 cases, not on 5 chosen ones.
+- Check all 138 other answers instead of a random sample, because a sample can be lucky.
+- Add a second, harder exam with four more tasks, after asking if two tasks are enough.
+- Test the fix for C11 also on the other cases and on the page, and undo it if something gets worse. It did, so we undid it.
