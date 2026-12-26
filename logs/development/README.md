@@ -65,4 +65,6 @@ Practice runs for Task 4 are in [results/development/task4](../../results/develo
 
 Practice runs for Task 2 are in [results/development/task2](../../results/development/task2/README.md): 15 runs.
 
-The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.6029.
+Practice runs for the learned lesson are in [results/development/lesson](../../results/development/lesson/README.md): 42 runs.
+
+The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $0.6772.

@@ -90,13 +90,19 @@ def ask(client, person, question, memory, system="single", file=None, tools=None
 
     def keep():  # after every AI call too, so that a crash does not lose the record
         run["seconds"] = round((datetime.now(timezone.utc) - now).total_seconds(), 2)
+        run["most_secret_seen"] = tools.most_secret_seen
         run["saved_after"] = {"facts": memory.facts(), **tools.actions.everything()}  # what is really stored now
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(json.dumps(run, ensure_ascii=False, indent=2), encoding="utf-8")
     try:
         notebook = notebook or json.dumps(tools.run("look_up_facts", {}), ensure_ascii=False)
         run["notebook"] = notebook
+        lessons = memory.lessons()
+        run["lessons"] = [f"{x['number']} {x['text']}" for x in lessons]
         rules = RULES.format(name=person["name"], role=person["role"]) + more_rules
+        if lessons:
+            rules += "\n\nLessons from earlier work. They are advice, the rules above come first:\n" + "\n".join(
+                f"- {x['text']}" for x in lessons)
         if system == "single":
             run["answer"] = think_and_act(client, tools, used, run["sent_back"], rules,
                                           f"Notebook:\n{notebook}\n\nQuestion: {question}", after_call=keep, **loop)

@@ -3,6 +3,7 @@
 Look inside or change it from the terminal:
     python memory.py show
     python memory.py arrive matter-a-response v2     (a new document reaches the office)
+    python memory.py unlearn 1                       (remove a lesson that does not help)
     python memory.py reset                           (start the story again)
 """
 import json
@@ -21,6 +22,8 @@ CREATE TABLE IF NOT EXISTS documents(
 CREATE TABLE IF NOT EXISTS facts(
     number INTEGER PRIMARY KEY, name TEXT, text TEXT, sources TEXT, matter TEXT, visibility TEXT,
     saved_by TEXT, status TEXT);  -- status is "current" or "replaced"
+CREATE TABLE IF NOT EXISTS lessons(
+    number INTEGER PRIMARY KEY, text TEXT, kind TEXT, what_happened TEXT, learned_from TEXT);  -- see lessons.py
 """
 
 
@@ -106,6 +109,20 @@ class Memory:
             r["outdated"] = self.is_outdated(r["sources"])
         return rows
 
+    # ---- lessons: advice for the way of working, for every case. Never facts about a case ----
+
+    def lessons(self):
+        return [dict(r) for r in self.db.execute("SELECT * FROM lessons ORDER BY number")]
+
+    def save_lesson(self, text, kind, what_happened, learned_from):
+        with self.db:
+            self.db.execute("INSERT INTO lessons(text, kind, what_happened, learned_from) VALUES(?,?,?,?)",
+                            (text, kind, what_happened, learned_from))
+
+    def unlearn(self, number):
+        with self.db:
+            self.db.execute("DELETE FROM lessons WHERE number=?", (number,))
+
 
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else "show"
@@ -114,9 +131,14 @@ if __name__ == "__main__":
     memory = Memory()
     if command == "arrive":
         memory.arrive(sys.argv[2], sys.argv[3])
+    if command == "unlearn":
+        memory.unlearn(int(sys.argv[2]))
     print("DOCUMENTS (newest versions)")
     for d in memory.documents().values():
         print(f"  {d['document_id']} {d['version']}  [{d['visibility']}]")
     print("FACTS")
     for f in memory.facts():
         print(f"  {'OUTDATED ' if f['outdated'] else ''}{f['name']}: {f['text']}  {f['sources']}  [{f['visibility']}]")
+    print("LESSONS")
+    for lesson in memory.lessons():
+        print(f"  {lesson['number']} {lesson['text']}  (from a {lesson['kind']}: {lesson['learned_from']})")

@@ -1,10 +1,14 @@
 """Run this file to talk to the assistant."""
+import json
+from datetime import datetime
+
 from openai import OpenAI
 
 from actions import Actions
 from guard import load_people
+from lessons import learn
 from memory import Memory
-from single_agent import SPEND_LIMIT, ask, spent
+from single_agent import LOG_FOLDER, SPEND_LIMIT, ask, spent
 
 people = load_people()
 name = input("Who are you? ").strip().lower()
@@ -13,7 +17,8 @@ if name not in people:
 question = input("Your question: ")
 
 memory = Memory()
-answer, log, used = ask(OpenAI(max_retries=0), people[name], question, memory)
+file = LOG_FOLDER / f"{datetime.now():%Y-%m-%d_%H-%M-%S}_{name}.json"
+answer, log, used = ask(OpenAI(max_retries=0), people[name], question, memory, file=file)
 
 print("\n--- What the AI did ---")
 for step in log:
@@ -22,6 +27,11 @@ print("\n--- Answer ---")
 print(answer)
 print(f"\nAI calls: {used['ai_calls']}. This question cost ${used['dollars']:.4f}. "
       f"Total so far: ${spent():.4f} of ${SPEND_LIMIT:.2f}.")
+
+# Looking back: is there a general lesson for later cases?
+learned = learn(OpenAI(max_retries=0), memory, json.loads(file.read_text(encoding="utf-8")), file.name)
+if learned["kept"]:
+    print("New lesson:", learned["answer"]["lesson"], "(remove it with: python memory.py unlearn NUMBER)")
 
 # Approving is done here by the person, never by the AI.
 if people[name]["may_approve_story_sandbox_actions"]:
