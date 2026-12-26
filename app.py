@@ -96,6 +96,11 @@ with st.sidebar:
             OFFICE.unlink()
             st.session_state.clear()
             st.rerun()
+    st.markdown("""**What you find here**
+- **Ask**: ask a question or choose a message from the story. The answer names its sources.
+- **Approvals**: reminders and lessons wait here for a yes or no. Only Nisha can decide.
+- **New documents**: let the next document arrive. The assistant reads it and says what changes. You can also read all documents that you may see.
+- **Notebook**: what the assistant remembers, where it comes from, and the calendar.""")
     st.caption(f"Spent on the AI so far: \\${spent():.2f} of \\${SPEND_LIMIT:.2f}")
 person = people[name]
 in_team = may_read(person, {"matter": "A", "visibility": "team_internal"})

@@ -65,7 +65,8 @@ From a test of the whole story in a real browser with the real AI, on 26 Decembe
 
 ![The notebook with saved facts](screenshots/6_notebook.png)
 
-During this test the assistant had one small extra text for the AI, the fix for C11 that we undid later. The page itself is the same.
+During this test the assistant had one small extra text for the AI, the fix for C11 that we undid later. The page works the same. Only the short
+explanation of the four areas, on the left side, was added after these pictures.
 
 ### Start again, or go on
 
