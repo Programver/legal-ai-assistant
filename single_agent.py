@@ -97,7 +97,7 @@ def ask(client, person, question, memory, system="single", file=None, tools=None
     try:
         notebook = notebook or json.dumps(tools.run("look_up_facts", {}), ensure_ascii=False)
         run["notebook"] = notebook
-        lessons = memory.lessons()
+        lessons = memory.lessons("approved")
         run["lessons"] = [f"{x['number']} {x['text']}" for x in lessons]
         rules = RULES.format(name=person["name"], role=person["role"]) + more_rules
         if lessons:

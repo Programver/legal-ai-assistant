@@ -9,7 +9,7 @@ save this. A colleague who has only the notebook would not know that the payment
 **Looking back.** After a conversation, one AI call may keep one general lesson. Our code refuses lessons with names, numbers or
 copied sentences, and learns nothing from conversations with private notes. We did not tell the AI about the mistake.
 
-| | What it learned |
+| | What it suggested |
 |---|---|
 | First version | Missed the mistake. Kept a bad lesson: "disclose that documents are labelled synthetic", against the office's own rule |
 | Now (it also gets the rules, and first lists what is in the answer but not in the saved facts) | Found the mistake: "When asked what is proven, save important evidentiary limits separately from the parties' claims, including what supporting records or findings are absent." |
@@ -48,8 +48,8 @@ saving contact details separately. One call costs about $0.0004. Both versions a
 3. In five of the six unfamiliar questions there was almost nothing to gain: without the lesson, 17 of 18 limits were saved
    already.
 4. No answer became worse, and the cost stayed the same. So we keep the lesson.
-5. An AI that looks back at its own work can learn something wrong. The first version did. A person should read new lessons:
-   `python memory.py` shows them, and `python memory.py unlearn 1` removes one.
+5. An AI that looks back at its own work can learn something wrong. The first version did. So since 26 December a new lesson
+   waits until a person says yes, like a reminder. In the runs above the lessons were used without that step.
 
 How the questions were chosen: the first three were too easy (all runs were right). We then added two harder ones, and at last
 the original question and another dispute in the same documents. Each time the rules were saved to git before the run. We

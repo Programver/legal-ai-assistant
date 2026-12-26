@@ -77,7 +77,7 @@ def learn_all():
             done.append(learn(OpenAI(max_retries=0), memory, run, name))
         (FOLDER / "learned.json").write_text(json.dumps({"decisions": done, "lessons": memory.lessons()}, ensure_ascii=False, indent=1))
     for d in done:
-        print(d["learned_from"], "| kept" if d["kept"] else f"| not kept: {d['why_not']}", "|", d["answer"], f"| ${d['used']['dollars']:.5f}")
+        print(d["learned_from"], "| suggested" if d["suggested"] else f"| not suggested: {d['why_not']}", "|", d["answer"], f"| ${d['used']['dollars']:.5f}")
 
 
 def one(job):
@@ -90,7 +90,7 @@ def one(job):
                 memory.arrive(*d)
             if taught:
                 for x in json.loads((FOLDER / "learned.json").read_text())["lessons"]:
-                    memory.save_lesson(x["text"], x["kind"], x["what_happened"], x["learned_from"])
+                    memory.keep_lesson(memory.save_lesson(x["text"], x["kind"], x["what_happened"], x["learned_from"]))
             ask(OpenAI(max_retries=0), load_people()[q["who"]], q["ask"], memory, file=file)
     run = json.loads(file.read_text())
     saved = [s["args"]["text"] for s in run["steps"] if s["tool"] == "save_fact" and str(s["result"]).startswith("Saved")]

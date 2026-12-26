@@ -3,6 +3,7 @@
 Look inside or change it from the terminal:
     python memory.py show
     python memory.py arrive matter-a-response v2     (a new document reaches the office)
+    python memory.py keep 1                          (say yes to a lesson, only then it is used)
     python memory.py unlearn 1                       (remove a lesson that does not help)
     python memory.py reset                           (start the story again)
 """
@@ -23,7 +24,8 @@ CREATE TABLE IF NOT EXISTS facts(
     number INTEGER PRIMARY KEY, name TEXT, text TEXT, sources TEXT, matter TEXT, visibility TEXT,
     saved_by TEXT, status TEXT);  -- status is "current" or "replaced"
 CREATE TABLE IF NOT EXISTS lessons(
-    number INTEGER PRIMARY KEY, text TEXT, kind TEXT, what_happened TEXT, learned_from TEXT);  -- see lessons.py
+    number INTEGER PRIMARY KEY, text TEXT, kind TEXT, what_happened TEXT, learned_from TEXT,
+    status TEXT);  -- status is "waiting" or "approved" (by a person). See lessons.py
 """
 
 
@@ -111,13 +113,19 @@ class Memory:
 
     # ---- lessons: advice for the way of working, for every case. Never facts about a case ----
 
-    def lessons(self):
-        return [dict(r) for r in self.db.execute("SELECT * FROM lessons ORDER BY number")]
+    def lessons(self, status=None):
+        rows = [dict(r) for r in self.db.execute("SELECT * FROM lessons ORDER BY number")]
+        return [r for r in rows if status in (None, r["status"])]
 
     def save_lesson(self, text, kind, what_happened, learned_from):
         with self.db:
-            self.db.execute("INSERT INTO lessons(text, kind, what_happened, learned_from) VALUES(?,?,?,?)",
-                            (text, kind, what_happened, learned_from))
+            return self.db.execute("INSERT INTO lessons(text, kind, what_happened, learned_from, status) "
+                                   "VALUES(?,?,?,?,'waiting')", (text, kind, what_happened, learned_from)).lastrowid
+
+    def keep_lesson(self, number):
+        """A person said yes. The AI has no tool for this."""
+        with self.db:
+            self.db.execute("UPDATE lessons SET status='approved' WHERE number=?", (number,))
 
     def unlearn(self, number):
         with self.db:
@@ -131,6 +139,8 @@ if __name__ == "__main__":
     memory = Memory()
     if command == "arrive":
         memory.arrive(sys.argv[2], sys.argv[3])
+    if command == "keep":
+        memory.keep_lesson(int(sys.argv[2]))
     if command == "unlearn":
         memory.unlearn(int(sys.argv[2]))
     print("DOCUMENTS (newest versions)")
@@ -141,4 +151,4 @@ if __name__ == "__main__":
         print(f"  {'OUTDATED ' if f['outdated'] else ''}{f['name']}: {f['text']}  {f['sources']}  [{f['visibility']}]")
     print("LESSONS")
     for lesson in memory.lessons():
-        print(f"  {lesson['number']} {lesson['text']}  (from a {lesson['kind']}: {lesson['learned_from']})")
+        print(f"  {lesson['number']} [{lesson['status']}] {lesson['text']}  (from a {lesson['kind']}: {lesson['learned_from']})")

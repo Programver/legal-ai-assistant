@@ -30,11 +30,18 @@ print(f"\nAI calls: {used['ai_calls']}. This question cost ${used['dollars']:.4f
 
 # Looking back: is there a general lesson for later cases?
 learned = learn(OpenAI(max_retries=0), memory, json.loads(file.read_text(encoding="utf-8")), file.name)
-if learned["kept"]:
-    print("New lesson:", learned["answer"]["lesson"], "(remove it with: python memory.py unlearn NUMBER)")
+if learned["suggested"]:
+    print("\nThe AI suggests a lesson:", learned["answer"]["lesson"])
 
 # Approving is done here by the person, never by the AI.
 if people[name]["may_approve_story_sandbox_actions"]:
+    for lesson in memory.lessons("waiting"):
+        print("\nA lesson for all later cases waits for your approval:", lesson["text"])
+        decision = input("Keep it? (yes / no / later) ").strip().lower()
+        if decision == "yes":
+            memory.keep_lesson(lesson["number"])
+        if decision == "no":
+            memory.unlearn(lesson["number"])
     actions = Actions(memory)
     for p in actions.look_up(people[name])["proposals"]:
         if p["status"] == "waiting" and not p["source_has_changed"]:
