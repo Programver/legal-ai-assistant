@@ -35,10 +35,10 @@ class Office:
         return "ok"
 
 
-def go(gaps, work, second_review=lambda message: [], max_calls=30, news=lambda: [], draft=lambda: "DRAFT", **more):
+def go(gaps, work, second_review=lambda message: [], max_calls=30, news=lambda: [], draft=lambda: "DRAFT", office=None, **more):
     """Run it with a pretend AI. gaps: what the first review asks for. work(task, n): what a helper replies at its n-th
     call. second_review(message): what a later review asks for."""
-    events, tries, office, reviews = [], {}, Office(), []
+    events, tries, office, reviews, last = [], {}, office or Office(), [], []
     used = {"ai_calls": 0, "input_tokens": 0, "output_tokens": 0, "dollars": 0}
 
     def create(**request):
@@ -49,6 +49,7 @@ def go(gaps, work, second_review=lambda message: [], max_calls=30, news=lambda: 
             steps = gaps if len(reviews) == 1 else second_review(message)
             text = steps if isinstance(steps, str) else json.dumps({"reason": "", "steps": steps})
         elif "write the final answer" in rules:
+            last.append(message)
             text = json.dumps({"answer": "FINAL"})
         else:
             task = rules.split("Do only this step: ")[1].split("\n")[0] if "Do only this step: " in rules else None
@@ -60,7 +61,7 @@ def go(gaps, work, second_review=lambda message: [], max_calls=30, news=lambda: 
 
     answer = planner.plan_and_act(Obj(responses=Obj(create=create)), office, used, [], "RULES", lambda: "GOAL", [TOOL],
                                   max_calls=max_calls, note=lambda e, **w: events.append((e, w)), news=news, **more)
-    return Obj(answer=answer, used=used, events=events, office=office, reviews=reviews,
+    return Obj(answer=answer, used=used, events=events, office=office, reviews=reviews, last=last,
                started=[w["step"] for e, w in events if e == "step_started"])
 
 
@@ -68,6 +69,14 @@ def test_without_gaps_the_draft_is_the_answer_and_no_helper_runs():
     r = go([], None)
     assert r.answer == "DRAFT" and r.started == [] and r.used["ai_calls"] == 2  # the draft and the review
     assert "DRAFT" in r.reviews[0] and "GOAL" in r.reviews[0]
+
+
+def test_the_final_answer_is_written_with_the_list_of_what_was_really_done():
+    """Without it, the assistant once told Dev that no reminder was prepared, although one was waiting."""
+    office = Office()
+    office.log = [{"tool": "propose_reminder", "args": {}, "result": "Proposal 1 is waiting"}]
+    r = go([step("a")], lambda task, n: "Nothing was changed.", office=office)
+    assert r.answer == "FINAL" and "Work log:" in r.last[0] and "Proposal 1 is waiting" in r.last[0]
 
 
 def test_independent_helpers_really_run_at_the_same_time():
@@ -149,7 +158,7 @@ def test_the_reviewer_sees_what_was_found_but_never_opened():
 
 
 def test_the_agent_does_not_know_the_scoring():
-    for file in ("improve.py", "planner.py", "investigate.py", "workflow.py", "lessons.py", "evaluators.py", "memory_ways.py", "single_agent.py", "tools.py", "benchmark.py", "sandbox.py"):
+    for file in ("app.py", "improve.py", "planner.py", "investigate.py", "workflow.py", "lessons.py", "evaluators.py", "memory_ways.py", "single_agent.py", "tools.py", "benchmark.py", "sandbox.py"):
         text = open(file).read()
         assert not any(w in text for w in ("expected.json", "reference_evidence", "experiments", "checks_passed", "Kalathia"))
 

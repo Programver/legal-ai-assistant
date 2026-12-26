@@ -55,10 +55,10 @@ If you get NEWS about a new document, do not work on it. Finish your step and me
 End with a short report: what you found, with the IDs of the sources, what you saved, and what did not work."""
 
 LAST_JOB = """
-Your job now is to write the final answer, only from the reports and what is saved. No more work is possible.
-Say what is missing, if something is."""
+Your job now is to write the final answer, only from the reports, the work log and what is saved. No more work is possible.
+The work log lists every tool used since the program last started. Say what is missing, if something is."""
 FROM_DRAFT = """
-Keep everything in the draft that is right. Correct it and add to it from the reports. Do not mention drafts or reports."""
+Keep everything in the draft that is right. Correct it and add to it from the reports. Do not mention drafts, reports or the work log."""
 
 
 def record(**properties):
@@ -140,7 +140,8 @@ def tidy(steps, results, most):
 
 
 def work_log(tools):
-    """What the reviewer sees of the work: every tool call in short, what was opened, and what was found but not."""
+    """What the reviewer and the writer of the final answer see of the work: every tool call in short since the program
+    started, what was opened, and what was found but not."""
     calls, unopened = [], {}
     for entry in getattr(tools, "log", []):
         calls.append(f"{entry['tool']} {json.dumps(entry['args'], ensure_ascii=False)} -> {str(entry['result'])[:150]}")
@@ -248,7 +249,7 @@ def plan_and_act(client, tools, used, sent_back, rules, context, tool_list, max_
         if used["ai_calls"] >= max_calls:
             raise RuntimeError("No AI calls are left to write the answer.")
         job = LAST_JOB + (FROM_DRAFT if position["draft"] else "")
-        answer = ask_for(record(answer=answer_schema), job, reports(position))["answer"]
+        answer = ask_for(record(answer=answer_schema), job, f"{reports(position)}\n\nWork log:\n{work_log(tools)}")["answer"]
         answer = json.dumps(answer, ensure_ascii=False) if answer_format else answer
         unread = cited_but_not_opened(answer, tools)
         if unread and not answer_format:

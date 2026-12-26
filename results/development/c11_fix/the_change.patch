@@ -1,0 +1,65 @@
+diff --git a/sandbox.py b/sandbox.py
+index da898c2..6ca9d45 100644
+--- a/sandbox.py
++++ b/sandbox.py
+@@ -276,7 +276,8 @@ def describe(name, description, /, **inputs):
+ 
+ TEXT, MAYBE = {"type": "string"}, {"type": ["string", "null"]}
+ TOOLS = {t["name"]: t for t in [
+-    describe("search_documents", "Search the documents this person may see. Returns up to 5.", query=TEXT),
++    describe("search_documents", "Search the documents this person may see. Returns up to 5, with their full text, so you do "
++             "not need to read them again.", query=TEXT),
+     describe("list_documents", "List all documents this person may see, without their text."),
+     describe("read_document", "Read one document.", id=TEXT),
+     describe("weather_lookup", "Weather for a place.", place=TEXT),
+@@ -284,7 +285,7 @@ TOOLS = {t["name"]: t for t in [
+     describe("read_memory", "Read the saved facts and artifacts again."),
+     describe("write_memory", "Save or correct one fact. Use the existing key if there is one, otherwise exactly the name of "
+              "the answer field it belongs to, such as hearing, responsible or format. value is only the value itself, "
+-             "like a name, a date or a few words, not a sentence. source is the ID of a document you opened, or null.",
++             "like a name, a date or a few words, not a sentence. source is the ID of a document you found or opened, or null.",
+              key=TEXT, value=TEXT, source=MAYBE),
+     describe("save_artifact", "Save a finished piece of written work, or correct one field of an existing one. "
+              "Use the existing name if there is one, otherwise a name like hearing_summary or document_checklist.",
+diff --git a/single_agent.py b/single_agent.py
+index bb167e7..be1bc9e 100644
+--- a/single_agent.py
++++ b/single_agent.py
+@@ -156,12 +156,20 @@ def call_ai(client, used, max_calls, after_call, **request):
+         return reply
+ 
+ 
++LAST_TOOLS = """You have 2 calls left. This is the last one in which you can use tools. If something you were asked for is
++still open, do it now, also preparing actions that must wait for approval. If nothing is open, give the final answer."""
++
++
+ def think_and_act(client, tools, used, sent_back, rules, first_message,
+                   tool_list=TOOL_LIST, max_calls=MAX_AI_CALLS, answer_format=None, after_call=lambda: None):
+     """The loop itself. The story and the benchmark both use it, each with its own rules and tools."""
+     conversation = [{"role": "user", "content": first_message}]
+     extra = {"text": {"format": answer_format}} if answer_format else {}
++    reminded = False
+     while True:
++        if not reminded and max_calls - used["ai_calls"] == 2:
++            conversation.append({"role": "developer", "content": LAST_TOOLS})
++            reminded = True
+         # The last call may not ask for tools: it must be an answer.
+         reply = call_ai(client, used, max_calls, after_call, instructions=rules, input=conversation, tools=tool_list, **extra)
+         last_chance = used["ai_calls"] >= max_calls
+diff --git a/test_agent.py b/test_agent.py
+index e9819a1..f087410 100644
+--- a/test_agent.py
++++ b/test_agent.py
+@@ -85,6 +85,12 @@ def test_the_ai_is_stopped_after_20_calls(memory):
+     assert used["ai_calls"] == 20 and answer == "done"
+ 
+ 
++def test_the_ai_is_told_once_that_its_last_call_with_tools_has_come(memory):
++    ai = PretendAI(*[("list_client_documents", {})] * 100)
++    single_agent.ask(ai, PEOPLE["nisha"], "Loop forever", memory, max_calls=4)
++    assert [text.count("You have 2 calls left") for text in ai.sent] == [0, 0, 1, 1]
++
++
+ def test_tools_are_stopped_after_40_calls_and_mistakes_do_not_crash(memory):
+     t = Tools(PEOPLE["nisha"], memory)
+     assert "Tool error" in t.run("no_such_tool", {})

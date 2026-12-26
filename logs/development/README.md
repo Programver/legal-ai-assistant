@@ -75,4 +75,10 @@ The comparison of three versions of the rules is in [results/development/task5](
 
 The test with a smaller budget is in [results/development/budget](../../results/development/budget/README.md): 33 runs.
 
-The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $1.1786. An interrupted first try of the budget test is part of it ($0.0156).
+The 36 final runs are in [results/final](../../results/final/README.md).
+
+The page, tried once in a real browser, and a wrong answer we found there: [results/development/page](../../results/development/page/README.md).
+
+A fix for C11 that we tried and undid: [results/development/c11_fix](../../results/development/c11_fix/README.md).
+
+The very first question we asked ($0.0002) has no file, because logging was added after it. Total spent so far: $1.4265. An interrupted first try of the budget test is part of it ($0.0156).
