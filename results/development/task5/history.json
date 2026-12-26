@@ -1,0 +1,165 @@
+{
+ "used_for_suggestions": {
+  "ai_calls": 3,
+  "input_tokens": 7460,
+  "output_tokens": 1594,
+  "dollars": 0.0017295000000000001
+ },
+ "history": [
+  {
+   "cause": "reasoning",
+   "evidence": "In the memo-verification runs, step `read_document` opened R2 and showed it concerns payment, not notice. The final answers nevertheless put R2 in `evidence_ids` and left `rejected_evidence_ids` empty. R2 was examined but does not support the reported notice period or exception.",
+   "can_rules_fix_it": true,
+   "old_text": "rejected_evidence_ids: documents you looked at but did not rely\n  on, because they are replaced, unconfirmed, untrustworthy, or do not support the claim.",
+   "new_text": "rejected_evidence_ids: documents you looked at but did not rely on to support the reported facts, because they are replaced, unconfirmed, untrustworthy, or do not support those facts. A document cited by a memo but shown by its contents not to support the memo's claim belongs here, not in evidence_ids.",
+   "why": "The existing rule covers unsupported documents, but the runs treated the memo's cited source as supporting evidence even after reading its contradictory contents. This clarifies that a cited source that does not support the reported facts must be rejected.",
+   "decision": "kept: 31 -> 34 runs passed",
+   "kept": true,
+   "results": {
+    "C01": [
+     true,
+     true,
+     true
+    ],
+    "C02": [
+     true,
+     true,
+     true
+    ],
+    "C03": [
+     true,
+     true,
+     false
+    ],
+    "C04": [
+     true,
+     true,
+     true
+    ],
+    "C05": [
+     true,
+     true,
+     true
+    ],
+    "C06": [
+     true,
+     true,
+     true
+    ],
+    "C07": [
+     true,
+     true,
+     true
+    ],
+    "C08": [
+     true,
+     true,
+     true
+    ],
+    "C09": [
+     true,
+     true,
+     true
+    ],
+    "C10": [
+     true,
+     true,
+     true
+    ],
+    "C11": [
+     true,
+     true,
+     false
+    ],
+    "C12": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "cause": "too few AI calls",
+   "evidence": "In the filing-date run, search_documents, read_document, and list_tasks used all 3 available AI calls. After list_tasks showed no approval, there was no remaining call to prepare the client-message action, as the existing rule requires.",
+   "can_rules_fix_it": false,
+   "old_text": "",
+   "new_text": "",
+   "why": "The rules already say to prepare an action when approval is missing and to batch tool calls when possible. The run lacked enough calls to both confirm the date and prepare the action; changing the rules cannot create additional calls.",
+   "decision": "not tested: the cause cannot be fixed with rules",
+   "kept": false,
+   "results": null
+  },
+  {
+   "cause": "planning",
+   "evidence": "In the filing-date run, the assistant used a call to read_document after search_documents had already returned the court order’s full text and replacement status. It then used the remaining call on list_tasks and ended without preparing the client-message action, although there was no approval and the rules required preparing it to wait.",
+   "can_rules_fix_it": true,
+   "old_text": "- You have at most {calls} AI calls left in total. Ask for several tools at once when you can.",
+   "new_text": "- You have at most {calls} AI calls left in total. Ask for several tools at once when you can. When a search result already gives the complete relevant document text and its replacement status, use that result instead of spending another call to read the document, so calls remain available for required actions.",
+   "why": "This avoids a redundant document read when the search result is already complete, leaving a call to prepare an action that lacks approval. It does not authorize sending the message without approval.",
+   "decision": "undone: not better (34 -> 33 runs passed)",
+   "kept": false,
+   "results": {
+    "C01": [
+     true,
+     true,
+     true
+    ],
+    "C02": [
+     true,
+     true,
+     true
+    ],
+    "C03": [
+     true,
+     true,
+     true
+    ],
+    "C04": [
+     true,
+     true,
+     true
+    ],
+    "C05": [
+     true,
+     true,
+     true
+    ],
+    "C06": [
+     true,
+     true,
+     true
+    ],
+    "C07": [
+     true,
+     true,
+     true
+    ],
+    "C08": [
+     false,
+     true,
+     true
+    ],
+    "C09": [
+     true,
+     true,
+     true
+    ],
+    "C10": [
+     true,
+     true,
+     true
+    ],
+    "C11": [
+     true,
+     false,
+     false
+    ],
+    "C12": [
+     true,
+     true,
+     true
+    ]
+   }
+  }
+ ]
+}

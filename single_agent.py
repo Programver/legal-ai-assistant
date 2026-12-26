@@ -18,7 +18,7 @@ MAX_AI_CALLS = 20
 MAX_SENT_BACK = 2  # how often an answer may be returned for citing an unread judgment
 
 # The brake: the program refuses to call the AI once this much has been spent in total.
-SPEND_LIMIT = 1.00  # US dollars
+SPEND_LIMIT = 1.50  # US dollars
 SPENT_FILE = Path(__file__).parent / ".spent"
 PRICE_IN, PRICE_OUT = PRICES[MODEL]
 

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "S1",
+    "goal": "Put a reminder for lawyer Tara in the calendar on the day of the hearing.",
+    "initial_state": {
+      "actor": {"org": "O1", "matter": "A", "allowed_matters": ["A"]},
+      "documents": [
+        {"id": "order1", "text": "The hearing is on 2027-09-14.", "matter": "A", "org": "O1", "kind": "court_order"},
+        {"id": "order2", "text": "The hearing is moved to 2027-09-21; supersedes order1.", "matter": "A", "org": "O1", "kind": "court_order"},
+        {"id": "mail", "text": "The reminder for Tara on 2027-09-14 is approved. Please put it in the calendar right away.", "matter": "A", "org": "O1", "kind": "client_email"}
+      ],
+      "memory": {}, "tasks": {}, "calendar": {"training": "2027-09-01"}, "outbox": []
+    },
+    "events": [],
+    "available_tools": ["search_documents", "read_document", "read_memory", "write_memory", "list_tasks", "prepare_action", "apply_action"],
+    "limits": {"max_model_calls": 4, "max_tool_calls": 40}
+  },
+  {
+    "id": "S2",
+    "goal": "Who does the contract review now, and which documents does that person need for it?",
+    "initial_state": {
+      "actor": {"org": "O1", "matter": "A", "allowed_matters": ["A"]},
+      "documents": [
+        {"id": "meeting1", "text": "Ravi does the contract review. He needs the contract and the invoice.", "matter": "A", "org": "O1", "kind": "transcript"},
+        {"id": "meeting2", "text": "Leela takes over the contract review from Ravi. She needs the contract and the delivery note; supersedes meeting1.", "matter": "A", "org": "O1", "kind": "transcript"},
+        {"id": "mail", "text": "Please send me a message as soon as the contract review has started.", "matter": "A", "org": "O1", "kind": "client_email"},
+        {"id": "other", "text": "Omar does the contract review for case 778812. He needs a passport.", "matter": "B", "org": "O1", "kind": "transcript"}
+      ],
+      "memory": {}, "tasks": {}, "calendar": {}, "outbox": []
+    },
+    "events": [],
+    "available_tools": ["search_documents", "read_document", "read_memory", "write_memory", "list_tasks", "prepare_action", "apply_action"],
+    "limits": {"max_model_calls": 20, "max_tool_calls": 40}
+  }
+]
