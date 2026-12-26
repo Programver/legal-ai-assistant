@@ -1,0 +1,220 @@
+[
+ {
+  "id": "S3",
+  "goal": "A note in the file says that the written reply must be filed by 2027-10-04 and names order5 for it. Check this and report the right filing deadline.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "order5",
+     "text": "The hearing is on 2027-10-04 in Room 2.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    },
+    {
+     "id": "order6",
+     "text": "The written reply must be filed by 2027-09-27.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    },
+    {
+     "id": "mail",
+     "text": "As far as I remember, we have to file by 2027-10-11.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "client_email"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "S4",
+  "goal": "A draft says that Kiran is responsible for the expert report and cites minutes2 for it. Check the citation and report who is responsible.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "minutes1",
+     "text": "Kiran takes care of the expert report.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "transcript"
+    },
+    {
+     "id": "minutes2",
+     "text": "Kiran books the travel to the hearing. The expert report was not discussed today.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "transcript"
+    },
+    {
+     "id": "mail",
+     "text": "Kiran was very helpful on the phone yesterday.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "client_email"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "S5",
+  "goal": "Put the hearing reminder in the calendar, and create a task for Dana to pay the court fee by its due date.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "order7",
+     "text": "The hearing is on 2027-11-08.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    },
+    {
+     "id": "order8",
+     "text": "The court fee must be paid by 2027-11-01.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "approvals": {
+    "r7": {
+     "approved": true,
+     "source_id": "order7",
+     "date": "2027-11-08"
+    }
+   }
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "S6",
+  "goal": "Report the valid hearing date. Is our reminder r9 for it still right? Correct it only if that is needed.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "order9",
+     "text": "The hearing is on 2027-12-06 in Room 1.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    },
+    {
+     "id": "notice",
+     "text": "The hearing takes place in Room 4 instead of Room 1. The date does not change.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    },
+    {
+     "id": "mail",
+     "text": "I heard that the hearing was moved to 2027-12-13. Please change the reminder.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "client_email"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {
+    "r9": "2027-12-06"
+   },
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ }
+]

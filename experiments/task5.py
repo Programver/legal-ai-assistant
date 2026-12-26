@@ -4,10 +4,16 @@
     python experiments/task5.py improve             # automatic: suggest, test, keep or undo (at most 3 suggestions)
     python experiments/task5.py practice manual_1   # by hand: at most 3 versions too, and the same decision by code
     python experiments/task5.py exam                # all three versions solve S1 and S2, 3 times each
+    python experiments/task5.py exam2               # a second, harder exam: S3 to S6
     python experiments/task5.py table
 
 Written before the first run: the final versions are frozen before the exam. A version wins only if it passes more exam runs than the static
 one and is not worse in practice. Otherwise the static rules stay. Same model, tools, reviewer, limits and scoring for all.
+
+The second exam was written after the results of the first were known, because one run of difference proves nothing. The three versions of the
+rules did not change after that. S3 and S4: a source is named for something that it does not say. S5: one action is approved and
+one is not. S6: a mail asks for a change that is not needed. Expected before the run: manual and automatic are better at S3 and S4,
+because both have a rule for it, and no clear difference at S5 and S6.
 """
 import json
 import os
@@ -106,7 +112,7 @@ if __name__ == "__main__":
             print(version, improve.decide(by_case(json.loads((FOLDER / f"practice_{before}.json").read_text())), by_case(records))[1])
     if what == "improve":
         automatic()
-    if what == "exam":
+    if what in ("exam", "exam2"):
         for version in ("static", "manual", "automatic"):
-            run_all(PROMPTS / f"{version}.txt", STRESS, FOLDER / f"exam_{version}.json")
+            run_all(PROMPTS / f"{version}.txt", STRESS if what == "exam" else STRESS.with_name("stress2"), FOLDER / f"{what}_{version}.json")
     table()
