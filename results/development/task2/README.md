@@ -53,7 +53,7 @@ All three cases together:
    difference between the memories.
 6. **A weakness of our notebook:** it did not save that Horizon's reply has no bank statement, nor the date of the Kalathia
    decision. The answers were right because the AI opened the sources again. That makes it more expensive.
-7. **The other model** gave the same points in the answers and kept one more point in the memory, for more than twice the
+7. **The other model** gave the same points in the answers and kept one more point in the memory, for about twice the
    cost. We stay with gpt-6-luna.
 
 ## Corrections of the marking
