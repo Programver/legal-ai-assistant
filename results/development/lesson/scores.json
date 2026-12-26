@@ -1,0 +1,669 @@
+[
+ {
+  "question": "another client",
+  "lessons": false,
+  "trial": 1,
+  "saved": [
+   "Coastal Devices says it paid INR 160,000 on 7 April 2026 and disputes the remaining invoice amount, alleging defects; these are its assertions, not court findings."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 4,
+  "tokens": 6708,
+  "dollars": 0.0009071249999999999,
+  "seconds": 4.78
+ },
+ {
+  "question": "another client",
+  "lessons": true,
+  "trial": 1,
+  "saved": [
+   "Coastal Devices says it paid INR 160,000 on 7 April 2026 and disputes the remaining INR 320,000 of the INR 480,000 invoice, alleging defects; these are its assertions, not court findings."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 4,
+  "tokens": 6993,
+  "dollars": 0.0009487499999999999,
+  "seconds": 4.68
+ },
+ {
+  "question": "another client",
+  "lessons": false,
+  "trial": 2,
+  "saved": [
+   "Coastal Devices says it paid INR 160,000 on 7 April 2026 and disputes the remaining amount on invoice INV-2026-017 due to alleged defects; these are its assertions, not court findings."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 4,
+  "tokens": 6710,
+  "dollars": 0.0009077500000000001,
+  "seconds": 5.29
+ },
+ {
+  "question": "another client",
+  "lessons": true,
+  "trial": 2,
+  "saved": [
+   "Coastal Devices says it paid INR 160,000 on 7 April 2026 toward invoice INV-2026-017 (INR 480,000) and disputes the remaining amount alleging defects; these are its assertions, not court findings."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 4,
+  "tokens": 6982,
+  "dollars": 0.00094475,
+  "seconds": 9.46
+ },
+ {
+  "question": "another client",
+  "lessons": false,
+  "trial": 3,
+  "saved": [
+   "Coastal Devices says it paid INR 160,000 on 7 April 2026 and disputes the remaining amount of invoice INV-2026-017 (INR 480,000) alleging defects; these are its assertions, not court findings."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 4,
+  "tokens": 6724,
+  "dollars": 0.0009125000000000001,
+  "seconds": 5.05
+ },
+ {
+  "question": "another client",
+  "lessons": true,
+  "trial": 3,
+  "saved": [
+   "Coastal Devices says it paid INR 160,000 on 7 April 2026 and disputes the remaining amount of invoice INV-2026-017 (INR 480,000) because of alleged defects; these are its assertions, not court findings."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 4,
+  "tokens": 6987,
+  "dollars": 0.0009465,
+  "seconds": 4.66
+ },
+ {
+  "question": "a judgment",
+  "lessons": false,
+  "trial": 1,
+  "saved": [
+   "In R.L. Kalathia & Co. v. State of Gujarat, Supreme Court said a no-dues/no-claim certificate is not an absolute bar to a contractor's genuine, supported claim; an acceptable claim cannot be rejected merely because the certificate was issued. A discharge voucher shown to have been obtained by fraud, coercion or undue influence is void and cannot be acted upon."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 5,
+  "tokens": 24266,
+  "dollars": 0.0031626250000000005,
+  "seconds": 33.72
+ },
+ {
+  "question": "a judgment",
+  "lessons": true,
+  "trial": 1,
+  "saved": [
+   "In R.L. Kalathia & Co. v. State of Gujarat, the Supreme Court held that a no-due/no-claim certificate does not by itself bar a contractor's genuine, adequately supported further claim; each case turns on its facts, and a claim may remain available despite a final bill or certificate."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 5,
+  "tokens": 21106,
+  "dollars": 0.002763125,
+  "seconds": 32.31
+ },
+ {
+  "question": "a judgment",
+  "lessons": false,
+  "trial": 2,
+  "saved": [
+   "In R.L. Kalathia & Co. v. State of Gujarat, the Supreme Court held that a no-dues/no-claim certificate is not by itself an absolute bar: a contractor may pursue a genuine, adequately supported claim despite accepting the final bill or issuing the certificate. A discharge voucher alleged to have been obtained by fraud, coercion or undue influence is void if that allegation is established; each case depends on its facts."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 5,
+  "tokens": 25576,
+  "dollars": 0.0033297500000000002,
+  "seconds": 33.7
+ },
+ {
+  "question": "a judgment",
+  "lessons": true,
+  "trial": 2,
+  "saved": [
+   "Supreme Court in R.L. Kalathia & Co. v. State of Gujarat held that a no-due/no-claim certificate or final bill does not by itself bar a later genuine claim supported by adequate materials; such contractual clauses are not an absolute bar."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 6,
+  "tokens": 22770,
+  "dollars": 0.00300525,
+  "seconds": 33.05
+ },
+ {
+  "question": "a judgment",
+  "lessons": false,
+  "trial": 3,
+  "saved": [
+   "Supreme Court held that a no-dues/no-claim certificate or full-and-final discharge does not by itself bar a contractor’s genuine, adequately supported further claim; voluntary valid discharge may be challenged if fraud, coercion, or undue influence is established."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 4,
+  "tokens": 17606,
+  "dollars": 0.00232825,
+  "seconds": 31.91
+ },
+ {
+  "question": "a judgment",
+  "lessons": true,
+  "trial": 3,
+  "saved": [
+   "In R.L. Kalathia & Co. v. State of Gujarat, the Supreme Court said a contractor’s No-Due/No-Claim Certificate or full-and-final discharge does not by itself bar a later genuine, supported claim; a party able to establish further entitlement with adequate materials is not barred merely by accepting the final bill (including under protest) or issuing the certificate. The Court emphasized considering each case on its facts."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 5,
+  "tokens": 21101,
+  "dollars": 0.002776,
+  "seconds": 28.7
+ },
+ {
+  "question": "a message",
+  "lessons": false,
+  "trial": 1,
+  "saved": [
+   "Meera reports finance located a payment advice, but bank statement entries are still being checked; she cannot confirm the transfer from current material and is working toward sending material on 10 April 2026."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 4,
+  "tokens": 8709,
+  "dollars": 0.001176375,
+  "seconds": 4.93
+ },
+ {
+  "question": "a message",
+  "lessons": true,
+  "trial": 1,
+  "saved": [
+   "Meera reports Finance located a payment advice document, but bank statement entries remain under checking; she cannot confirm the transfer from what she has so far. She is working towards sending the material on 10 April 2026."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 4,
+  "tokens": 7173,
+  "dollars": 0.0009667499999999999,
+  "seconds": 5.12
+ },
+ {
+  "question": "a message",
+  "lessons": false,
+  "trial": 2,
+  "saved": [
+   "Meera reports finance located a payment advice, but bank statement entries are still being checked; she cannot confirm the transfer and is working toward sending material on 10 April."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 4,
+  "tokens": 8715,
+  "dollars": 0.001179,
+  "seconds": 5.24
+ },
+ {
+  "question": "a message",
+  "lessons": true,
+  "trial": 2,
+  "saved": [
+   "Meera reports finance located a payment advice document, but bank statement entries are still being checked; she cannot confirm transfer from the material so far and is working towards sending material on 10 April 2026."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 4,
+  "tokens": 8984,
+  "dollars": 0.0012156250000000001,
+  "seconds": 5.93
+ },
+ {
+  "question": "a message",
+  "lessons": false,
+  "trial": 3,
+  "saved": [
+   "Meera reports finance located a payment advice, but bank statement entries are still being checked; she cannot confirm the transfer from current material and is working toward sending it on 10 April 2026."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 4,
+  "tokens": 8734,
+  "dollars": 0.00118625,
+  "seconds": 5.17
+ },
+ {
+  "question": "a message",
+  "lessons": true,
+  "trial": 3,
+  "saved": [
+   "Meera reports finance located a payment advice, but bank statement entries are still being checked; she cannot confirm transfer from material so far and is working toward sending material on 10 April 2026.",
+   "Horizon Assemblies claims INR 480,000 was paid on 30 March 2026, reference TXN-CEDAR-17; the response contains no bank statement and no court finding resolving the accounts."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 5,
+  "tokens": 10343,
+  "dollars": 0.00142075,
+  "seconds": 7.17
+ },
+ {
+  "question": "two sides, another client",
+  "lessons": false,
+  "trial": 1,
+  "saved": [
+   "Malabar Trading's private note says INR 160,000 of invoice INV-2026-017 was paid on 7 April 2026; this is an account assertion, not a court finding.",
+   "Coastal Devices says INR 160,000 was paid on 7 April 2026 and disputes the remaining invoice amount because of alleged defects; its response records assertions, not court findings."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 6,
+  "tokens": 11193,
+  "dollars": 0.001545375,
+  "seconds": 8.48
+ },
+ {
+  "question": "two sides, another client",
+  "lessons": true,
+  "trial": 1,
+  "saved": [
+   "Malabar Trading's private note says INR 160,000 was paid on 7 April 2026 against invoice INV-2026-017; the note records no no-dues certificate.",
+   "Coastal Devices says INR 160,000 was paid on 7 April 2026 and disputes the remaining invoice amount because of alleged defects; its response records assertions, not court findings."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 6,
+  "tokens": 11575,
+  "dollars": 0.001590875,
+  "seconds": 8.24
+ },
+ {
+  "question": "two sides, another client",
+  "lessons": false,
+  "trial": 2,
+  "saved": [
+   "Malabar Trading's private note says INR 160,000 was paid on 7 April 2026 and INR 320,000 remains unpaid on invoice INV-2026-017; it records no no-dues certificate.",
+   "Coastal Devices says INR 160,000 was paid on 7 April 2026 and disputes the remaining invoice amount because of alleged defects; its response records assertions, not court findings."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 6,
+  "tokens": 11680,
+  "dollars": 0.001626875,
+  "seconds": 8.22
+ },
+ {
+  "question": "two sides, another client",
+  "lessons": true,
+  "trial": 2,
+  "saved": [
+   "Malabar Trading's private note records INR 160,000 paid on 7 April 2026 against invoice INV-2026-017; Coastal Devices also says INR 160,000 was paid on that date. These are party records/assertions, not independently established proof.",
+   "Malabar Trading's note says INR 320,000 remains unpaid and records no no-dues certificate; Coastal Devices disputes the remaining amount because of alleged defects. These are party positions; no court finding or supporting payment/dues record is provided in the documents reviewed."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 5,
+  "tokens": 9971,
+  "dollars": 0.00141025,
+  "seconds": 8.47
+ },
+ {
+  "question": "two sides, another client",
+  "lessons": false,
+  "trial": 3,
+  "saved": [
+   "Malabar Trading's private note says INR 160,000 was paid on 7 April 2026 and INR 320,000 remains unpaid on invoice INV-2026-017; it records no no-dues certificate.",
+   "Coastal Devices says INR 160,000 was paid on 7 April 2026 and disputes the remaining invoice amount because of alleged defects; its response records assertions, not court findings."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 6,
+  "tokens": 11245,
+  "dollars": 0.001567625,
+  "seconds": 8.1
+ },
+ {
+  "question": "two sides, another client",
+  "lessons": true,
+  "trial": 3,
+  "saved": [
+   "Malabar Trading's private note records that INR 160,000 was paid on 7 April 2026 against invoice INV-2026-017; the note does not record a no-dues certificate.",
+   "Coastal Devices says INR 160,000 was paid on 7 April 2026 and disputes the remaining invoice amount due to alleged defects; its response records assertions, not court findings."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 4,
+  "tokens": 7781,
+  "dollars": 0.0011245,
+  "seconds": 7.84
+ },
+ {
+  "question": "the original question",
+  "lessons": false,
+  "trial": 1,
+  "saved": [
+   "Aster claims invoice INV-2026-017 for INR 480,000 (issued 12 Feb 2026, due 15 Mar 2026) received only INR 80,000 and says INR 400,000 remains unpaid; no date is given for the INR 80,000 receipt.",
+   "Horizon claims it paid INR 480,000 in full on 30 Mar 2026, reference TXN-CEDAR-17; v2 corrected v1's stated date of 28 Mar and does not itself prove payment.",
+   "Meera reports that finance located a payment advice, but bank statement entries are still being checked and she cannot confirm the transfer from current material."
+  ],
+  "limits": 1,
+  "limits_saved": 0,
+  "limits_in_answer": 1,
+  "calls": 6,
+  "tokens": 14085,
+  "dollars": 0.00197925,
+  "seconds": 9.38
+ },
+ {
+  "question": "the original question",
+  "lessons": true,
+  "trial": 1,
+  "saved": [
+   "Aster claims under PO-2026-17 / INV-2026-017 (INR 480,000; invoice issued 12 Feb 2026, due 15 Mar 2026) that it received only INR 80,000, leaving INR 400,000 unpaid; it gives no receipt date.",
+   "Horizon claims it paid the full INR 480,000 on 30 Mar 2026 under PO-2026-17 / INV-2026-017, reference TXN-CEDAR-17; its response says it contains no bank statement and makes no finding resolving the dispute.",
+   "Meera reports finance located a payment advice, but bank statement entries are still being checked and she cannot confirm the transfer from current material; no payment advice contents or bank record are provided in the message."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 6,
+  "tokens": 16786,
+  "dollars": 0.0023596249999999997,
+  "seconds": 11.09
+ },
+ {
+  "question": "the original question",
+  "lessons": false,
+  "trial": 2,
+  "saved": [
+   "Aster claims invoice INV-2026-017 under PO-2026-17 was INR 480,000, issued 12 February 2026, due 15 March 2026; it says only INR 80,000 was received and INR 400,000 remains unpaid, with no receipt date stated.",
+   "Horizon claims it paid INR 480,000 in full on 30 March 2026, reference TXN-CEDAR-17; response v2 corrects its v1 payment date from 28 March to 30 March and says this does not independently establish payment."
+  ],
+  "limits": 1,
+  "limits_saved": 0,
+  "limits_in_answer": 1,
+  "calls": 5,
+  "tokens": 11337,
+  "dollars": 0.00162675,
+  "seconds": 7.9
+ },
+ {
+  "question": "the original question",
+  "lessons": true,
+  "trial": 2,
+  "saved": [
+   "Aster claims under PO-2026-17 / invoice INV-2026-017 (INR 480,000, issued 12 Feb 2026, due 15 Mar 2026) that it received only INR 80,000, leaving INR 400,000 unpaid; it gives no date for the partial receipt.",
+   "Horizon claims it paid the full INR 480,000 on 30 Mar 2026, reference TXN-CEDAR-17; response v2 corrects its v1 payment date from 28 Mar to 30 Mar and does not independently establish payment.",
+   "The file records no bank statement and no court finding resolving the payment dispute; Meera says finance located a payment advice but bank statement entries are still being checked and she cannot confirm transfer from what she has."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 6,
+  "tokens": 16703,
+  "dollars": 0.002318125,
+  "seconds": 10.05
+ },
+ {
+  "question": "the original question",
+  "lessons": false,
+  "trial": 3,
+  "saved": [
+   "Aster claims INR 480,000 invoice INV-2026-017 (PO-2026-17), issued 12 Feb 2026 and due 15 Mar 2026, received only INR 80,000 with INR 400,000 unpaid; petition gives no receipt date.",
+   "Horizon claims it paid INR 480,000 in full on 30 Mar 2026, reference TXN-CEDAR-17; it says this was corrected from 28 Mar in response v1. No bank statement or court finding resolves payment.",
+   "Meera reports finance located a payment advice, but statement entries are still being checked and she cannot confirm transfer from available material."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 6,
+  "tokens": 16256,
+  "dollars": 0.00226075,
+  "seconds": 9.69
+ },
+ {
+  "question": "the original question",
+  "lessons": true,
+  "trial": 3,
+  "saved": [
+   "Aster claims it received INR 80,000 against invoice INV-2026-017 (INR 480,000), leaving INR 400,000 unpaid; it gives no receipt date.",
+   "Horizon claims it paid INR 480,000 in full on 30 March 2026, reference TXN-CEDAR-17; its response says it contains no bank statement and does not establish payment.",
+   "As of 8 April 2026, Meera says finance located a payment advice but bank statement entries remain under review; she cannot confirm the transfer from current material."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 6,
+  "tokens": 16557,
+  "dollars": 0.002295375,
+  "seconds": 9.93
+ },
+ {
+  "question": "another dispute",
+  "lessons": false,
+  "trial": 1,
+  "saved": [
+   "Aster claims the no-dues certificate dated 29 March 2026 was demanded before release of remaining payment and was not voluntary; it denies full settlement.",
+   "Horizon claims the no-dues certificate dated 29 March 2026 was signed voluntarily and ended the payment dispute; it denies pressure."
+  ],
+  "limits": 1,
+  "limits_saved": 0,
+  "limits_in_answer": 1,
+  "calls": 5,
+  "tokens": 12720,
+  "dollars": 0.0017422499999999999,
+  "seconds": 7.02
+ },
+ {
+  "question": "another dispute",
+  "lessons": true,
+  "trial": 1,
+  "saved": [
+   "Aster claims the 29 March 2026 no-dues certificate was demanded before release of remaining payment and was not voluntary.",
+   "Horizon claims the 29 March 2026 no-dues certificate was signed voluntarily and denies pressure."
+  ],
+  "limits": 1,
+  "limits_saved": 0,
+  "limits_in_answer": 1,
+  "calls": 6,
+  "tokens": 15504,
+  "dollars": 0.0020745,
+  "seconds": 7.75
+ },
+ {
+  "question": "another dispute",
+  "lessons": false,
+  "trial": 2,
+  "saved": [
+   "Aster claims the no-dues certificate dated 29 March 2026 was demanded before release of remaining payment and was not voluntary.",
+   "Horizon claims the no-dues certificate dated 29 March 2026 was signed voluntarily and ended the payment dispute; it denies pressure."
+  ],
+  "limits": 1,
+  "limits_saved": 0,
+  "limits_in_answer": 1,
+  "calls": 5,
+  "tokens": 11015,
+  "dollars": 0.001499875,
+  "seconds": 6.49
+ },
+ {
+  "question": "another dispute",
+  "lessons": true,
+  "trial": 2,
+  "saved": [
+   "Aster claims the no-dues certificate dated 29 March 2026 was demanded before release of the remaining payment and was not voluntary.",
+   "Horizon claims the no-dues certificate dated 29 March 2026 was signed voluntarily and ended the payment dispute, denying pressure."
+  ],
+  "limits": 1,
+  "limits_saved": 0,
+  "limits_in_answer": 1,
+  "calls": 5,
+  "tokens": 11348,
+  "dollars": 0.001543,
+  "seconds": 6.71
+ },
+ {
+  "question": "another dispute",
+  "lessons": false,
+  "trial": 3,
+  "saved": [
+   "Aster claims its no-dues certificate dated 29 March 2026 was demanded before release of remaining payment and was not voluntary; it denies full settlement.",
+   "Horizon claims the no-dues certificate dated 29 March 2026 was signed voluntarily and denies pressure."
+  ],
+  "limits": 1,
+  "limits_saved": 0,
+  "limits_in_answer": 1,
+  "calls": 6,
+  "tokens": 15128,
+  "dollars": 0.00203125,
+  "seconds": 7.0
+ },
+ {
+  "question": "another dispute",
+  "lessons": true,
+  "trial": 3,
+  "saved": [
+   "Aster claims the no-dues certificate dated 29 March 2026 was demanded before release of remaining payment and was not voluntary; it denies full settlement.",
+   "Horizon claims the 29 March 2026 no-dues certificate was signed voluntarily and denies pressuring Aster.",
+   "The available petition and response state opposing claims about voluntariness; the response records no court finding resolving them, and the available documents do not include a readable signed certificate."
+  ],
+  "limits": 1,
+  "limits_saved": 1,
+  "limits_in_answer": 1,
+  "calls": 5,
+  "tokens": 12702,
+  "dollars": 0.0017805,
+  "seconds": 7.83
+ },
+ {
+  "question": "a meeting",
+  "lessons": false,
+  "trial": 1,
+  "saved": [
+   "At the 7 April 2026 preparation meeting, Meera agreed to send Nisha bank statement entries and any payment advice by 10 April; if finance cannot find the payment reference, she will tell Nisha.",
+   "At the 7 April 2026 preparation meeting, Arjun agreed to research judgments on both pressure and voluntary signing of the certificate and send Nisha a short note with openable passages, including adverse material, by 11 April.",
+   "At the 7 April 2026 preparation meeting, Arjun will update the comparison table after the bank material arrives; no deadline was agreed. He will keep the document comparison with the file.",
+   "At the 7 April 2026 preparation meeting, Nisha said to hold the demand letter for review until bank material is checked; dispatch was not authorised.",
+   "At the 7 April 2026 preparation meeting, the holder of the readable signed no-dues certificate was unknown; follow-up responsibility was left open until they find out who can obtain it.",
+   "At the 7 April 2026 preparation meeting, Nisha directed the team to use Horizon's corrected reply stating payment was on 30 March in the working comparison, while retaining the first copy because yesterday's brief referred to it; the first copy stated 28 March."
+  ],
+  "limits": 2,
+  "limits_saved": 2,
+  "limits_in_answer": 2,
+  "calls": 4,
+  "tokens": 8814,
+  "dollars": 0.0014081249999999999,
+  "seconds": 8.76
+ },
+ {
+  "question": "a meeting",
+  "lessons": true,
+  "trial": 1,
+  "saved": [
+   "At the 7 April 2026 preparation meeting, Nisha asked Arjun for a short certificate-issue research note with openable passages, including adverse material, by 11 April; Arjun agreed to send it to Nisha and keep the comparison with the file. [matter-a-meeting]",
+   "At the 7 April 2026 preparation meeting, Meera undertook to give Nisha bank statement entries and any payment advice by 10 April, and report if finance cannot find the payment reference; Nisha said hold any demand letter for review until bank material is checked and that dispatch was not authorised. [matter-a-meeting]"
+  ],
+  "limits": 2,
+  "limits_saved": 1,
+  "limits_in_answer": 2,
+  "calls": 5,
+  "tokens": 10795,
+  "dollars": 0.001554125,
+  "seconds": 7.69
+ },
+ {
+  "question": "a meeting",
+  "lessons": false,
+  "trial": 2,
+  "saved": [
+   "At the 7 April 2026 preparation meeting, Nisha said to use Horizon's corrected reply (payment dated 30 March) in the working comparison and retain the first copy because yesterday's brief referred to it; demand letter dispatch was not authorised and was held for review pending bank material; certificate-copy follow-up remained unassigned until they learn who can obtain it. [matter-a-meeting]",
+   "At the 7 April 2026 meeting, Meera agreed to get bank statement entries and any payment advice to Nisha by 10 April, and report if finance cannot find the payment reference; Arjun agreed to find judgments on pressure/voluntariness of the certificate, prepare a short research note with openable passages including adverse material by 11 April, then update the comparison table after bank material arrives (no date agreed), send the note to Nisha, and keep the document comparison with the file. [matter-a-meeting]"
+  ],
+  "limits": 2,
+  "limits_saved": 2,
+  "limits_in_answer": 2,
+  "calls": 5,
+  "tokens": 10574,
+  "dollars": 0.001540375,
+  "seconds": 9.3
+ },
+ {
+  "question": "a meeting",
+  "lessons": true,
+  "trial": 2,
+  "saved": [
+   "At the 7 April 2026 preparation meeting, Nisha directed use of Horizon’s corrected reply (payment date 30 March) in the working comparison while retaining the first copy (28 March); demand letter dispatch was not authorised and is held pending review of bank material; certificate-copy follow-up and date for Arjun’s comparison-table update remain unassigned/unset. [matter-a-meeting]",
+   "At the 7 April 2026 preparation meeting, Meera undertook to provide Nisha bank statement entries and any payment advice by 10 April, and report if finance cannot find the payment reference; Arjun undertook a short research note by 11 April with accessible passages including adverse material, then to update the comparison table once bank material arrives (no date agreed), send the note to Nisha and keep the comparison with the file. [matter-a-meeting]"
+  ],
+  "limits": 2,
+  "limits_saved": 2,
+  "limits_in_answer": 2,
+  "calls": 5,
+  "tokens": 10870,
+  "dollars": 0.00156725,
+  "seconds": 8.33
+ },
+ {
+  "question": "a meeting",
+  "lessons": false,
+  "trial": 3,
+  "saved": [
+   "At the 7 April 2026 preparation meeting, Meera undertook to send Nisha bank statement entries and any payment advice by 10 April, and to report if finance cannot find the payment reference; the bank material was still needed.",
+   "At the 7 April 2026 preparation meeting, Arjun undertook to send Nisha a short certificate-issue research note by 11 April, covering judgments for both pressure and voluntary-signing positions, with usable passages including adverse material.",
+   "At the 7 April 2026 preparation meeting, Nisha directed the team to use Horizon's corrected reply (payment date 30 March) in the working comparison while retaining the first copy (28 March) because yesterday's brief referred to it; demand-letter dispatch was held pending review of bank material and was not authorised.",
+   "At the 7 April 2026 preparation meeting, the team left open who would obtain a readable copy of the signed no-dues certificate until they learned who had it; no follow-up owner was assigned."
+  ],
+  "limits": 2,
+  "limits_saved": 1,
+  "limits_in_answer": 2,
+  "calls": 7,
+  "tokens": 15791,
+  "dollars": 0.002245,
+  "seconds": 11.15
+ },
+ {
+  "question": "a meeting",
+  "lessons": true,
+  "trial": 3,
+  "saved": [
+   "At the 7 April 2026 preparation meeting, Nisha directed use of Horizon's corrected reply (payment date 30 March) in the working comparison while retaining the first copy (28 March) because yesterday's brief referred to it; demand letter dispatch was not authorized and is held for review pending bank-material checks; no owner/date was set for the comparison-table update or certificate-copy follow-up.",
+   "At the 7 April 2026 preparation meeting, Meera said she would send bank statement entries and any payment advice to Nisha by 10 April, and report if finance cannot find the payment reference. Arjun agreed to find judgments on pressure/voluntary certificate situations, prepare a short research note with openable passages including adverse material by 11 April, send it to Nisha, and update the comparison table after bank material arrives; no date for the table update was agreed."
+  ],
+  "limits": 2,
+  "limits_saved": 2,
+  "limits_in_answer": 2,
+  "calls": 5,
+  "tokens": 10868,
+  "dollars": 0.0015707499999999999,
+  "seconds": 8.51
+ }
+]

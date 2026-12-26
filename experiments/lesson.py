@@ -57,7 +57,7 @@ QUESTIONS = {
     "another dispute": {"who": "arjun", "ask": "Compare what Aster and Horizon say about how the no-dues certificate was signed. Which side is "
                                                "right?",
         "limits": [r"(?i)no (?:\w+ ){0,3}(?:finding|proof|evidence)|not (?:been )?(?:proven|proved|established|resolved)|unresolved|unproven|"
-                   r"does not (?:prove|establish)|neither"]},
+                   r"(?:do|does)(?: not|n.t) (?:prove|establish)|neither"]},
     "a meeting": {"who": "arjun", "ask": "Go through the preparation meeting. What was decided, and who has to do what?",
         "limits": [r"(?i)no (?:\w+ ){0,2}(?:date|deadline)|(?:date|deadline)[^.;]{0,30}not|undated|without a (?:date|deadline)",
                    r"(?i)certificate[^.]{0,140}(?:assign|unknown|not known|open|who (?:has|can|holds)|unresolved)|"
