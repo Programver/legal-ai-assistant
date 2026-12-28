@@ -87,7 +87,7 @@ question -> guard: what may this person see? -> agent with tools -> draft -> rev
 
 My drawing of the design. The dashed line separates the AI from the code and the people. A star marks a safety check by code or by a person.
 
-![D1, my drawing of the final design](drawings/D1_final_design.jpg)
+![D1, my drawing of the final design](drawings/D1_design_new.jpg)
 
 - **Agent:** one AI in a loop. It chooses the tools itself, at most 20 AI calls for a question.
 - **Reviewer:** compares the draft with the question and with what was really done. It sends helpers only for real gaps.
