@@ -5,6 +5,8 @@ court judgments, remembers facts with their sources, prepares reminders for appr
 
 The assistant uses the OpenAI model `gpt-6-luna`. All people, clients and documents in the story are fictional. This is a prototype and gives no legal advice.
 
+**Demo video:** https://youtu.be/GcnWIPb2wEI
+
 ## Start
 
 You need Python 3.11 or newer (made with 3.13) and an OpenAI key. A normal computer without a graphics card is enough. We used Linux with 4 CPU
