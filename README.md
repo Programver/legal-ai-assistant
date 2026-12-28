@@ -83,6 +83,10 @@ question -> guard: what may this person see? -> agent with tools -> draft -> rev
                                                                        +-> gaps: up to 4 helpers -> final answer
 ```
 
+My drawing of the design. The dashed line separates the AI from the code and the people. A star marks a safety check by code or by a person.
+
+![D1, my drawing of the final design](drawings/D1_final_design.jpg)
+
 - **Agent:** one AI in a loop. It chooses the tools itself, at most 20 AI calls for a question.
 - **Reviewer:** compares the draft with the question and with what was really done. It sends helpers only for real gaps.
 - **Guard:** code, not the AI, checks the case and the secrecy level of everything that is read.
@@ -117,6 +121,7 @@ question -> guard: what may this person see? -> agent with tools -> draft -> rev
 | `prompts/` | the versions of the rules for the benchmark |
 | `experiments/`, `results/`, `logs/` | the experiments, their results, and early practice questions |
 | `screenshots/` | the pictures above |
+| `drawings/` | the hand-drawn design |
 | `tests/` | 139 tests with a pretend AI. They need no key and cost nothing: `python -m pytest -q` |
 | `VAIDH_Agentic_AI_Data_230/` | the data of the assignment, unchanged |
 
